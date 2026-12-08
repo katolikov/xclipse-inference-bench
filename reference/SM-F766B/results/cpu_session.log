@@ -1,0 +1,60 @@
+calib mnn_cpu|mobilenet_v2: 4.364 ms (gate 2s)
+calib mnn_cpu|mobilenet_v3_large: 7.75 ms (gate 14s)
+calib mnn_cpu|resnet50: 33.419 ms (gate 14s)
+calib mnn_cpu|unet16_512: 36.719 ms (gate 14s)
+calib mnn_cpu|srx2_360p: 40.491 ms (gate 14s)
+calib ncnn_cpu|mobilenet_v2: 5.97 ms (gate 14s)
+calib ncnn_cpu|mobilenet_v3_large: 5.43 ms (gate 14s)
+calib ncnn_cpu|resnet50: 24.9 ms (gate 14s)
+calib ncnn_cpu|unet16_512: 52.53 ms (gate 14s)
+calib ncnn_cpu|srx2_360p: 52.07 ms (gate 14s)
+calib et_xnnpack|mobilenet_v2: 8.1653 ms (gate 14s)
+calib et_xnnpack|mobilenet_v3_large: 6.3594 ms (gate 14s)
+calib et_xnnpack|resnet50: 93.3485 ms (gate 14s)
+calib et_xnnpack|unet16_512: 216.0349 ms (gate 14s)
+calib et_xnnpack|srx2_360p: 117.4268 ms (gate 14s)
+calib litert_cpu|mobilenet_v2: 7.0755 ms (gate 14s)
+calib litert_cpu|mobilenet_v3_large: 5.809 ms (gate 14s)
+calib litert_cpu|resnet50: 91.7626 ms (gate 14s)
+calib litert_cpu|unet16_512: 229.703 ms (gate 14s)
+calib litert_cpu|srx2_360p: 103.539 ms (gate 14s)
+r1 1/20 mnn_cpu              srx2_360p            avg=37.98 min=32.43 ms  gpu=0.0MHz busy=0.0% cpu=137.583ms/inf T=36.0->45.0C gate=5s
+r1 2/20 litert_cpu           resnet50             avg=96.45 min=93.22 ms  gpu=0.0MHz busy=0.0% cpu=95.677ms/inf T=36.0->43.0C gate=14s
+r1 3/20 ncnn_cpu             mobilenet_v2         avg=3.34 min=3.27 ms  gpu=0.0MHz busy=0.0% cpu=13.2ms/inf T=36.0->46.0C gate=14s
+r1 4/20 ncnn_cpu             resnet50             avg=24.91 min=24.79 ms  gpu=0.0MHz busy=0.0% cpu=98.544ms/inf T=36.0->50.0C gate=14s
+r1 5/20 ncnn_cpu             mobilenet_v3_large   avg=2.89 min=2.82 ms  gpu=0.0MHz busy=0.0% cpu=11.418ms/inf T=36.0->45.0C gate=24s
+r1 6/20 mnn_cpu              resnet50             avg=21.37 min=21.25 ms  gpu=0.0MHz busy=0.0% cpu=84.421ms/inf T=36.0->47.0C gate=14s
+r1 7/20 mnn_cpu              mobilenet_v3_large   avg=2.48 min=2.37 ms  gpu=0.0MHz busy=0.0% cpu=9.517ms/inf T=36.0->43.0C gate=21s
+r1 8/20 litert_cpu           mobilenet_v3_large   avg=6.47 min=6.14 ms  gpu=0.0MHz busy=0.0% cpu=6.383ms/inf T=36.0->44.0C gate=14s
+r1 9/20 litert_cpu           srx2_360p            avg=122.30 min=119.05 ms  gpu=0.0MHz busy=0.0% cpu=121.081ms/inf T=36.0->45.0C gate=17s
+r1 10/20 et_xnnpack           srx2_360p            avg=87.28 min=72.81 ms  gpu=0.0MHz busy=0.0% cpu=215.572ms/inf T=36.0->46.0C gate=24s
+r1 11/20 litert_cpu           unet16_512           avg=235.52 min=229.08 ms  gpu=0.0MHz busy=0.0% cpu=232.698ms/inf T=36.0->44.0C gate=21s
+r1 12/20 mnn_cpu              unet16_512           avg=32.28 min=29.68 ms  gpu=0.0MHz busy=0.0% cpu=124.295ms/inf T=36.0->47.0C gate=24s
+r1 13/20 mnn_cpu              mobilenet_v2         avg=2.94 min=2.86 ms  gpu=0.0MHz busy=0.0% cpu=11.311ms/inf T=36.0->46.0C gate=24s
+r1 14/20 et_xnnpack           resnet50             avg=54.14 min=51.85 ms  gpu=0.0MHz busy=0.0% cpu=158.952ms/inf T=36.0->46.0C gate=24s
+r1 15/20 litert_cpu           mobilenet_v2         avg=7.99 min=7.58 ms  gpu=0.0MHz busy=0.0% cpu=7.903ms/inf T=36.0->44.0C gate=21s
+r1 16/20 et_xnnpack           mobilenet_v2         avg=4.65 min=4.33 ms  gpu=0.0MHz busy=0.0% cpu=13.392ms/inf T=36.0->46.0C gate=21s
+r1 17/20 ncnn_cpu             unet16_512           avg=57.79 min=57.00 ms  gpu=0.0MHz busy=0.0% cpu=228.559ms/inf T=36.0->53.0C gate=24s
+r1 18/20 et_xnnpack           unet16_512           avg=236.66 min=230.73 ms  gpu=0.0MHz busy=0.0% cpu=234.052ms/inf T=36.0->45.0C gate=33s
+r1 19/20 et_xnnpack           mobilenet_v3_large   avg=4.08 min=3.87 ms  gpu=0.0MHz busy=0.0% cpu=11.781ms/inf T=36.0->47.0C gate=27s
+r1 20/20 ncnn_cpu             srx2_360p            avg=53.21 min=51.92 ms  gpu=0.0MHz busy=0.0% cpu=211.031ms/inf T=36.0->52.0C gate=21s
+r2 1/20 et_xnnpack           srx2_360p            avg=122.47 min=117.84 ms  gpu=0.0MHz busy=0.0% cpu=121.24ms/inf T=36.0->45.0C gate=36s
+r2 2/20 mnn_cpu              mobilenet_v2         avg=2.91 min=2.79 ms  gpu=0.0MHz busy=0.0% cpu=11.161ms/inf T=36.0->46.0C gate=27s
+r2 3/20 litert_cpu           mobilenet_v3_large   avg=4.14 min=3.74 ms  gpu=0.0MHz busy=0.0% cpu=12.292ms/inf T=36.0->48.0C gate=27s
+r2 4/20 mnn_cpu              unet16_512           avg=33.72 min=33.31 ms  gpu=0.0MHz busy=0.0% cpu=130.451ms/inf T=36.0->47.0C gate=27s
+r2 5/20 litert_cpu           unet16_512           avg=236.52 min=231.30 ms  gpu=0.0MHz busy=0.0% cpu=233.92ms/inf T=36.0->45.0C gate=24s
+r2 6/20 et_xnnpack           resnet50             avg=99.39 min=93.33 ms  gpu=0.0MHz busy=0.0% cpu=98.102ms/inf T=36.0->44.0C gate=27s
+r2 7/20 ncnn_cpu             unet16_512           avg=54.24 min=53.58 ms  gpu=0.0MHz busy=0.0% cpu=214.573ms/inf T=36.0->52.0C gate=30s
+r2 8/20 et_xnnpack           unet16_512           avg=237.37 min=231.17 ms  gpu=0.0MHz busy=0.0% cpu=234.999ms/inf T=36.0->45.0C gate=33s
+r2 9/20 ncnn_cpu             mobilenet_v2         avg=3.18 min=3.12 ms  gpu=0.0MHz busy=0.0% cpu=12.586ms/inf T=36.0->47.0C gate=30s
+r2 10/20 mnn_cpu              mobilenet_v3_large   avg=2.55 min=2.38 ms  gpu=0.0MHz busy=0.0% cpu=9.673ms/inf T=36.0->43.0C gate=24s
+r2 11/20 et_xnnpack           mobilenet_v3_large   avg=4.17 min=3.79 ms  gpu=0.0MHz busy=0.0% cpu=11.973ms/inf T=36.0->47.0C gate=17s
+r2 12/20 mnn_cpu              srx2_360p            avg=34.61 min=32.40 ms  gpu=0.0MHz busy=0.0% cpu=126.964ms/inf T=36.0->46.0C gate=27s
+r2 13/20 ncnn_cpu             mobilenet_v3_large   avg=2.97 min=2.91 ms  gpu=0.0MHz busy=0.0% cpu=11.755ms/inf T=36.0->46.0C gate=27s
+r2 14/20 mnn_cpu              resnet50             avg=23.55 min=23.04 ms  gpu=0.0MHz busy=0.0% cpu=92.917ms/inf T=36.0->47.0C gate=24s
+r2 15/20 et_xnnpack           mobilenet_v2         avg=4.78 min=4.28 ms  gpu=0.0MHz busy=0.0% cpu=13.792ms/inf T=36.0->46.0C gate=27s
+r2 16/20 ncnn_cpu             resnet50             avg=25.09 min=24.96 ms  gpu=0.0MHz busy=0.0% cpu=99.256ms/inf T=36.0->50.0C gate=24s
+r2 17/20 litert_cpu           srx2_360p            avg=79.90 min=71.62 ms  gpu=0.0MHz busy=0.0% cpu=215.57ms/inf T=36.0->47.0C gate=30s
+r2 18/20 litert_cpu           mobilenet_v2         avg=5.31 min=4.37 ms  gpu=0.0MHz busy=0.0% cpu=12.885ms/inf T=36.0->47.0C gate=27s
+r2 19/20 ncnn_cpu             srx2_360p            avg=52.66 min=52.02 ms  gpu=0.0MHz busy=0.0% cpu=208.692ms/inf T=36.0->53.0C gate=24s
+r2 20/20 litert_cpu           resnet50             avg=97.81 min=93.01 ms  gpu=0.0MHz busy=0.0% cpu=96.829ms/inf T=36.0->44.0C gate=33s

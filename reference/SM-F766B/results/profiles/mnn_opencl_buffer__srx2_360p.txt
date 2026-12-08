@@ -1,0 +1,121 @@
+MNN benchmark
+Forward type: OpenCL thread=68 precision=2 sparsity=0 sparseBlockOC=1 testQuantizedModel=0 enableKleidiAI=0
+--------> Benchmarking... loop = 3, warmup = 2
+[-INFO-]: precision=2, use fp16 inference if your device supports and open MNN_ARM82=ON.
+CPU Group: [ 0  1 ], 400000 - 1805000
+CPU Group: [ 2  3  4  5  6 ], 576000 - 2362000
+CPU Group: [ 7  8 ], 768000 - 2746000
+CPU Group: [ 9 ], 768000 - 3303000
+(last_midr & (CPUINFO_ARM_MIDR_IMPLEMENTER_MASK | CPUINFO_ARM_MIDR_PART_MASK))=0x 4100d850 in _getInfoArm, 1250 
+The device supports: i8sdot:1, fp16:1, i8mm: 1, sve2: 1, sme2: 0, perfCores: 0
+kernel time = 56    us Raster0
+kernel time = 181    us Raster1
+kernel time = 266    us ConvBuf2D-ori-b1ci3hi360wi640co16ho360wo640kh3kw3-total:99.532800*10^6
+kernel time = 852    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 913    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 404    us BinaryOp0
+kernel time = 855    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 907    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 413    us BinaryOp0
+kernel time = 854    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 879    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 380    us BinaryOp0
+kernel time = 816    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 881    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 377    us BinaryOp0
+kernel time = 376    us BinaryOp0
+kernel time = 830    us ConvBuf2D-ori-b1ci16hi360wi640co12ho360wo640kh3kw3-total:398.131200*10^6
+kernel time = 181    us Raster0
+kernel time = 467    us Raster1
+kernel time = 455    us Raster2
+kernel time = 547    us Raster0
+total kernel time = 11890  us, conv time = 8053 us (gemm2:0 us, gemm1:0 us, 1x1:0 us, ori:8053 us, wino: 0 us, other: 0 us), while gemm time = 0 us (core gemm time: 0 us, softmax:0 us), ori softmax: 0 us, raster[6] time: 1887 us
+kernel time = 50    us Raster0
+kernel time = 170    us Raster1
+kernel time = 257    us ConvBuf2D-ori-b1ci3hi360wi640co16ho360wo640kh3kw3-total:99.532800*10^6
+kernel time = 818    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 880    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 367    us BinaryOp0
+kernel time = 816    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 880    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 383    us BinaryOp0
+kernel time = 812    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 879    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 376    us BinaryOp0
+kernel time = 816    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 879    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 373    us BinaryOp0
+kernel time = 375    us BinaryOp0
+kernel time = 831    us ConvBuf2D-ori-b1ci16hi360wi640co12ho360wo640kh3kw3-total:398.131200*10^6
+kernel time = 181    us Raster0
+kernel time = 439    us Raster1
+kernel time = 455    us Raster2
+kernel time = 542    us Raster0
+total kernel time = 11579  us, conv time = 7868 us (gemm2:0 us, gemm1:0 us, 1x1:0 us, ori:7868 us, wino: 0 us, other: 0 us), while gemm time = 0 us (core gemm time: 0 us, softmax:0 us), ori softmax: 0 us, raster[6] time: 1837 us
+kernel time = 50    us Raster0
+kernel time = 170    us Raster1
+kernel time = 257    us ConvBuf2D-ori-b1ci3hi360wi640co16ho360wo640kh3kw3-total:99.532800*10^6
+kernel time = 814    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 882    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 375    us BinaryOp0
+kernel time = 813    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 880    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 374    us BinaryOp0
+kernel time = 818    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 882    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 375    us BinaryOp0
+kernel time = 816    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 878    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 376    us BinaryOp0
+kernel time = 379    us BinaryOp0
+kernel time = 832    us ConvBuf2D-ori-b1ci16hi360wi640co12ho360wo640kh3kw3-total:398.131200*10^6
+kernel time = 180    us Raster0
+kernel time = 432    us Raster1
+kernel time = 450    us Raster2
+kernel time = 546    us Raster0
+total kernel time = 11579  us, conv time = 7872 us (gemm2:0 us, gemm1:0 us, 1x1:0 us, ori:7872 us, wino: 0 us, other: 0 us), while gemm time = 0 us (core gemm time: 0 us, softmax:0 us), ori softmax: 0 us, raster[6] time: 1828 us
+kernel time = 51    us Raster0
+kernel time = 170    us Raster1
+kernel time = 257    us ConvBuf2D-ori-b1ci3hi360wi640co16ho360wo640kh3kw3-total:99.532800*10^6
+kernel time = 813    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 879    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 373    us BinaryOp0
+kernel time = 812    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 880    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 376    us BinaryOp0
+kernel time = 816    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 881    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 375    us BinaryOp0
+kernel time = 814    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 881    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 380    us BinaryOp0
+kernel time = 368    us BinaryOp0
+kernel time = 831    us ConvBuf2D-ori-b1ci16hi360wi640co12ho360wo640kh3kw3-total:398.131200*10^6
+kernel time = 181    us Raster0
+kernel time = 475    us Raster1
+kernel time = 446    us Raster2
+kernel time = 547    us Raster0
+total kernel time = 11606  us, conv time = 7864 us (gemm2:0 us, gemm1:0 us, 1x1:0 us, ori:7864 us, wino: 0 us, other: 0 us), while gemm time = 0 us (core gemm time: 0 us, softmax:0 us), ori softmax: 0 us, raster[6] time: 1870 us
+kernel time = 50    us Raster0
+kernel time = 169    us Raster1
+kernel time = 255    us ConvBuf2D-ori-b1ci3hi360wi640co16ho360wo640kh3kw3-total:99.532800*10^6
+kernel time = 813    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 881    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 367    us BinaryOp0
+kernel time = 815    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 882    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 374    us BinaryOp0
+kernel time = 824    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 881    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 373    us BinaryOp0
+kernel time = 817    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 879    us ConvBuf2D-ori-b1ci16hi360wi640co16ho360wo640kh3kw3-total:530.841600*10^6
+kernel time = 374    us BinaryOp0
+kernel time = 376    us BinaryOp0
+kernel time = 834    us ConvBuf2D-ori-b1ci16hi360wi640co12ho360wo640kh3kw3-total:398.131200*10^6
+kernel time = 181    us Raster0
+kernel time = 440    us Raster1
+kernel time = 458    us Raster2
+kernel time = 544    us Raster0
+total kernel time = 11587  us, conv time = 7881 us (gemm2:0 us, gemm1:0 us, 1x1:0 us, ori:7881 us, wino: 0 us, other: 0 us), while gemm time = 0 us (core gemm time: 0 us, softmax:0 us), ori softmax: 0 us, raster[6] time: 1842 us
+[ - ] srx2_360p.mnn               max =   41.098 ms  min =   27.088 ms  avg =   33.497 ms

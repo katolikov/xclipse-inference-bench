@@ -1,0 +1,30 @@
+diff --git a/tflite/CMakeLists.txt b/tflite/CMakeLists.txt
+index d2d3e52..3ceaca4 100644
+--- a/tflite/CMakeLists.txt
++++ b/tflite/CMakeLists.txt
+@@ -374,6 +374,25 @@ if(TFLITE_ENABLE_GPU)
+     ${TFLITE_SOURCE_DIR}/tools/versioning/op_signature.cc
+     ${TFLITE_SOURCE_DIR}/converter/tools/versioning/op_signature.cc
+   )
++  if("${CMAKE_SYSTEM_NAME}" STREQUAL "Android")
++    # benchmark build fix: delegate.cc's Android async path references these files,
++    # which the stock CMake source list omits (the Bazel build includes them).
++    list(APPEND TFLITE_DELEGATES_GPU_SRCS
++      ${TFLITE_SOURCE_DIR}/async/backend_async_kernel_interface.cc
++      ${TFLITE_SOURCE_DIR}/delegates/gpu/android_hardware_buffer.cc
++      ${TFLITE_SOURCE_DIR}/delegates/gpu/async_buffers.cc
++      ${TFLITE_SOURCE_DIR}/delegates/gpu/gl/android_sync.cc
++      ${TFLITE_SOURCE_DIR}/delegates/gpu/gl/egl_context.cc
++      ${TFLITE_SOURCE_DIR}/delegates/gpu/gl/egl_environment.cc
++      ${TFLITE_SOURCE_DIR}/delegates/gpu/gl/egl_surface.cc
++      ${TFLITE_SOURCE_DIR}/delegates/gpu/gl/gl_errors.cc
++      ${TFLITE_SOURCE_DIR}/delegates/gpu/gl/request_gpu_info.cc
++      ${TFLITE_SOURCE_DIR}/delegates/utils/async_type_helpers.cc
++      ${TFLITE_SOURCE_DIR}/delegates/utils/sync_fence.cc
++      ${TFLITE_SOURCE_DIR}/delegates/utils/utils.cc
++    )
++    list(APPEND TFLITE_TARGET_DEPENDENCIES EGL GLESv3 android nativewindow)
++  endif()
+   include_directories(
+     AFTER
+     ${TFLITE_SOURCE_DIR}/delegates/gpu/common

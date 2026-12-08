@@ -1,0 +1,16 @@
+[submodule "frameworks/MNN"]
+	path = frameworks/MNN
+	url = https://github.com/alibaba/MNN.git
+	shallow = true
+[submodule "frameworks/ncnn"]
+	path = frameworks/ncnn
+	url = https://github.com/Tencent/ncnn.git
+	shallow = true
+[submodule "frameworks/executorch"]
+	path = frameworks/executorch
+	url = https://github.com/pytorch/executorch.git
+	shallow = true
+[submodule "frameworks/LiteRT"]
+	path = frameworks/LiteRT
+	url = https://github.com/google-ai-edge/LiteRT.git
+	shallow = true

@@ -1,0 +1,19 @@
+I 00:00:00.014294 executorch:cpuinfo_utils.cpp:81] Reading file /sys/devices/soc0/image_version
+I 00:00:00.014425 executorch:cpuinfo_utils.cpp:97] Failed to open midr file /sys/devices/soc0/image_version
+I 00:00:00.014449 executorch:cpuinfo_utils.cpp:185] Number of efficient cores 2
+I 00:00:00.014466 executorch:executor_runner.cpp:423] Resetting threadpool with num threads = 8
+I 00:00:00.014485 executorch:cpuinfo_utils.cpp:81] Reading file /sys/devices/soc0/image_version
+I 00:00:00.014510 executorch:cpuinfo_utils.cpp:97] Failed to open midr file /sys/devices/soc0/image_version
+I 00:00:00.014525 executorch:cpuinfo_utils.cpp:185] Number of efficient cores 2
+I 00:00:00.016330 executorch:threadpool.cpp:66] Resetting threadpool to 8 threads.
+I 00:00:00.016428 executorch:executor_runner.cpp:482] Loading inputs from input file(s).
+I 00:00:00.028410 executorch:executor_runner.cpp:565] Model file /data/local/tmp/fwcmp/models/srx2_360p/et_vulkan_fp16.pte is loaded.
+I 00:00:00.028790 executorch:executor_runner.cpp:575] Using method forward
+I 00:00:00.028869 executorch:executor_runner.cpp:649] Setting up CPU planned buffer 0, size 13824000.
+I 00:00:00.207735 executorch:executor_runner.cpp:718] Model loaded in 179.449922 ms.
+I 00:00:00.233012 executorch:executor_runner.cpp:880] Iteration 1 of 3: 23.889258 ms
+I 00:00:00.256243 executorch:executor_runner.cpp:880] Iteration 2 of 3: 20.889805 ms
+I 00:00:00.282675 executorch:executor_runner.cpp:880] Iteration 3 of 3: 22.968907 ms
+I 00:00:00.283644 executorch:executor_runner.cpp:889] Model executed successfully 3 time(s) in 67.747970 ms.
+I 00:00:00.283743 executorch:executor_runner.cpp:893] 1 outputs: 
+I 00:00:00.284293 executorch:executor_runner.cpp:275] ETDump written to file '/data/local/tmp/fwcmp/out/prof.etdump'.

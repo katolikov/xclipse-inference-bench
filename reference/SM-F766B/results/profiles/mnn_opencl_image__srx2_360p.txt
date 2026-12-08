@@ -1,0 +1,151 @@
+MNN benchmark
+Forward type: OpenCL thread=132 precision=2 sparsity=0 sparseBlockOC=1 testQuantizedModel=0 enableKleidiAI=0
+--------> Benchmarking... loop = 3, warmup = 2
+[-INFO-]: precision=2, use fp16 inference if your device supports and open MNN_ARM82=ON.
+CPU Group: [ 0  1 ], 400000 - 1805000
+CPU Group: [ 2  3  4  5  6 ], 576000 - 2362000
+CPU Group: [ 7  8 ], 768000 - 2746000
+CPU Group: [ 9 ], 768000 - 3303000
+(last_midr & (CPUINFO_ARM_MIDR_IMPLEMENTER_MASK | CPUINFO_ARM_MIDR_PART_MASK))=0x 4100d850 in _getInfoArm, 1250 
+The device supports: i8sdot:1, fp16:1, i8mm: 1, sve2: 1, sme2: 0, perfCores: 0
+kernel time = 62    us Raster0
+kernel time = 50    us Raster1
+kernel time = 63    us Raster2
+kernel time = 205    us Convolution0
+kernel time = 522    us Convolution0
+kernel time = 566    us Convolution0
+kernel time = 383    us BinaryOp0
+kernel time = 515    us Convolution0
+kernel time = 567    us Convolution0
+kernel time = 418    us BinaryOp0
+kernel time = 504    us Convolution0
+kernel time = 606    us Convolution0
+kernel time = 376    us BinaryOp0
+kernel time = 548    us Convolution0
+kernel time = 607    us Convolution0
+kernel time = 388    us BinaryOp0
+kernel time = 383    us BinaryOp0
+kernel time = 553    us Convolution0
+kernel time = 217    us Raster0
+kernel time = 123    us Raster1
+kernel time = 120    us Raster2
+kernel time = 116    us Raster3
+kernel time = 115    us Raster4
+kernel time = 254    us Raster5
+kernel time = 240    us Raster0
+kernel time = 190    us Raster1
+kernel time = 258    us Raster2
+total kernel time = 8949  us, conv time = 5193 us (gemm2:0 us, gemm1:0 us, 1x1:0 us, ori:0 us, wino: 0 us, other: 5193 us), while gemm time = 0 us (core gemm time: 0 us, softmax:0 us), ori softmax: 0 us, raster[12] time: 1808 us
+kernel time = 57    us Raster0
+kernel time = 46    us Raster1
+kernel time = 58    us Raster2
+kernel time = 195    us Convolution0
+kernel time = 551    us Convolution0
+kernel time = 608    us Convolution0
+kernel time = 382    us BinaryOp0
+kernel time = 547    us Convolution0
+kernel time = 608    us Convolution0
+kernel time = 380    us BinaryOp0
+kernel time = 549    us Convolution0
+kernel time = 608    us Convolution0
+kernel time = 379    us BinaryOp0
+kernel time = 546    us Convolution0
+kernel time = 606    us Convolution0
+kernel time = 382    us BinaryOp0
+kernel time = 386    us BinaryOp0
+kernel time = 551    us Convolution0
+kernel time = 217    us Raster0
+kernel time = 117    us Raster1
+kernel time = 118    us Raster2
+kernel time = 115    us Raster3
+kernel time = 116    us Raster4
+kernel time = 253    us Raster5
+kernel time = 241    us Raster0
+kernel time = 191    us Raster1
+kernel time = 260    us Raster2
+total kernel time = 9067  us, conv time = 5369 us (gemm2:0 us, gemm1:0 us, 1x1:0 us, ori:0 us, wino: 0 us, other: 5369 us), while gemm time = 0 us (core gemm time: 0 us, softmax:0 us), ori softmax: 0 us, raster[12] time: 1789 us
+kernel time = 58    us Raster0
+kernel time = 46    us Raster1
+kernel time = 62    us Raster2
+kernel time = 193    us Convolution0
+kernel time = 552    us Convolution0
+kernel time = 607    us Convolution0
+kernel time = 375    us BinaryOp0
+kernel time = 546    us Convolution0
+kernel time = 607    us Convolution0
+kernel time = 375    us BinaryOp0
+kernel time = 547    us Convolution0
+kernel time = 606    us Convolution0
+kernel time = 373    us BinaryOp0
+kernel time = 547    us Convolution0
+kernel time = 605    us Convolution0
+kernel time = 379    us BinaryOp0
+kernel time = 380    us BinaryOp0
+kernel time = 549    us Convolution0
+kernel time = 214    us Raster0
+kernel time = 121    us Raster1
+kernel time = 116    us Raster2
+kernel time = 115    us Raster3
+kernel time = 117    us Raster4
+kernel time = 258    us Raster5
+kernel time = 239    us Raster0
+kernel time = 191    us Raster1
+kernel time = 257    us Raster2
+total kernel time = 9035  us, conv time = 5359 us (gemm2:0 us, gemm1:0 us, 1x1:0 us, ori:0 us, wino: 0 us, other: 5359 us), while gemm time = 0 us (core gemm time: 0 us, softmax:0 us), ori softmax: 0 us, raster[12] time: 1794 us
+kernel time = 56    us Raster0
+kernel time = 45    us Raster1
+kernel time = 57    us Raster2
+kernel time = 195    us Convolution0
+kernel time = 551    us Convolution0
+kernel time = 607    us Convolution0
+kernel time = 377    us BinaryOp0
+kernel time = 547    us Convolution0
+kernel time = 606    us Convolution0
+kernel time = 375    us BinaryOp0
+kernel time = 547    us Convolution0
+kernel time = 606    us Convolution0
+kernel time = 375    us BinaryOp0
+kernel time = 546    us Convolution0
+kernel time = 606    us Convolution0
+kernel time = 382    us BinaryOp0
+kernel time = 382    us BinaryOp0
+kernel time = 551    us Convolution0
+kernel time = 213    us Raster0
+kernel time = 120    us Raster1
+kernel time = 118    us Raster2
+kernel time = 116    us Raster3
+kernel time = 117    us Raster4
+kernel time = 253    us Raster5
+kernel time = 238    us Raster0
+kernel time = 191    us Raster1
+kernel time = 255    us Raster2
+total kernel time = 9032  us, conv time = 5362 us (gemm2:0 us, gemm1:0 us, 1x1:0 us, ori:0 us, wino: 0 us, other: 5362 us), while gemm time = 0 us (core gemm time: 0 us, softmax:0 us), ori softmax: 0 us, raster[12] time: 1779 us
+kernel time = 57    us Raster0
+kernel time = 46    us Raster1
+kernel time = 58    us Raster2
+kernel time = 198    us Convolution0
+kernel time = 554    us Convolution0
+kernel time = 606    us Convolution0
+kernel time = 376    us BinaryOp0
+kernel time = 548    us Convolution0
+kernel time = 607    us Convolution0
+kernel time = 378    us BinaryOp0
+kernel time = 547    us Convolution0
+kernel time = 606    us Convolution0
+kernel time = 378    us BinaryOp0
+kernel time = 547    us Convolution0
+kernel time = 606    us Convolution0
+kernel time = 381    us BinaryOp0
+kernel time = 385    us BinaryOp0
+kernel time = 551    us Convolution0
+kernel time = 216    us Raster0
+kernel time = 123    us Raster1
+kernel time = 117    us Raster2
+kernel time = 115    us Raster3
+kernel time = 116    us Raster4
+kernel time = 255    us Raster5
+kernel time = 238    us Raster0
+kernel time = 190    us Raster1
+kernel time = 257    us Raster2
+total kernel time = 9056  us, conv time = 5370 us (gemm2:0 us, gemm1:0 us, 1x1:0 us, ori:0 us, wino: 0 us, other: 5370 us), while gemm time = 0 us (core gemm time: 0 us, softmax:0 us), ori softmax: 0 us, raster[12] time: 1788 us
+[ - ] srx2_360p.mnn               max =   25.755 ms  min =   23.231 ms  avg =   24.778 ms

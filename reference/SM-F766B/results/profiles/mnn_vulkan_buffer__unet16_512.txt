@@ -1,0 +1,226 @@
+MNN benchmark
+Forward type: Vulkan thread=4 precision=2 sparsity=0 sparseBlockOC=1 testQuantizedModel=0 enableKleidiAI=0
+--------> Benchmarking... loop = 3, warmup = 2
+[-INFO-]: precision=2, use fp16 inference if your device supports and open MNN_ARM82=ON.
+CPU Group: [ 0  1 ], 400000 - 1805000
+CPU Group: [ 2  3  4  5  6 ], 576000 - 2362000
+CPU Group: [ 7  8 ], 768000 - 2746000
+CPU Group: [ 9 ], 768000 - 3303000
+(last_midr & (CPUINFO_ARM_MIDR_IMPLEMENTER_MASK | CPUINFO_ARM_MIDR_PART_MASK))=0x 4100d850 in _getInfoArm, 1250 
+The device supports: i8sdot:1, fp16:1, i8mm: 1, sve2: 1, sme2: 0, perfCores: 0
+
+=============== Vulkan Time Profiling (Begin) ===============
+
+[Execution Profiling (start)]
+Raster                         time is 0.082 ms.
+Convolution                    time is 1.461 ms.
+Convolution                    time is 3.024 ms.
+Pooling                        time is 0.200 ms.
+Convolution                    time is 1.518 ms.
+Convolution                    time is 8.339 ms.
+Pooling                        time is 0.140 ms.
+Convolution                    time is 1.296 ms.
+Convolution                    time is 4.698 ms.
+Pooling                        time is 0.043 ms.
+Convolution                    time is 1.187 ms.
+Convolution                    time is 2.262 ms.
+Deconvolution                  time is 0.761 ms.
+Raster                         time is 0.285 ms.
+Convolution                    time is 11.809 ms.
+Convolution                    time is 6.557 ms.
+Deconvolution                  time is 0.736 ms.
+Raster                         time is 0.399 ms.
+Convolution                    time is 13.439 ms.
+Convolution                    time is 8.469 ms.
+Deconvolution                  time is 0.946 ms.
+Raster                         time is 0.610 ms.
+Convolution                    time is 12.354 ms.
+Convolution                    time is 2.466 ms.
+Convolution                    time is 0.192 ms.
+Raster                         time is 0.064 ms.
+
+Summary:
+Convolution                    time is 79.070 ms.
+Deconvolution                  time is 2.443 ms.
+Raster                         time is 1.440 ms.
+Pooling                        time is 0.382 ms.
+
+Total time summed up is 83.335 ms
+
+[Execution Profiling (end)]
+Total time calculated by CPU is  86.52 ms.
+
+================ Vulkan Time Profiling (End) ================
+
+=============== Vulkan Time Profiling (Begin) ===============
+
+[Execution Profiling (start)]
+Raster                         time is 0.091 ms.
+Convolution                    time is 1.252 ms.
+Convolution                    time is 2.595 ms.
+Pooling                        time is 0.309 ms.
+Convolution                    time is 1.305 ms.
+Convolution                    time is 7.389 ms.
+Pooling                        time is 0.088 ms.
+Convolution                    time is 1.104 ms.
+Convolution                    time is 4.442 ms.
+Pooling                        time is 0.042 ms.
+Convolution                    time is 1.017 ms.
+Convolution                    time is 1.938 ms.
+Deconvolution                  time is 0.650 ms.
+Raster                         time is 0.214 ms.
+Convolution                    time is 11.937 ms.
+Convolution                    time is 4.950 ms.
+Deconvolution                  time is 0.806 ms.
+Raster                         time is 0.429 ms.
+Convolution                    time is 13.009 ms.
+Convolution                    time is 5.640 ms.
+Deconvolution                  time is 0.801 ms.
+Raster                         time is 0.618 ms.
+Convolution                    time is 13.148 ms.
+Convolution                    time is 2.169 ms.
+Convolution                    time is 0.192 ms.
+Raster                         time is 0.057 ms.
+
+Summary:
+Convolution                    time is 72.089 ms.
+Deconvolution                  time is 2.256 ms.
+Raster                         time is 1.408 ms.
+Pooling                        time is 0.439 ms.
+
+Total time summed up is 76.192 ms
+
+[Execution Profiling (end)]
+Total time calculated by CPU is  78.29 ms.
+
+================ Vulkan Time Profiling (End) ================
+
+=============== Vulkan Time Profiling (Begin) ===============
+
+[Execution Profiling (start)]
+Raster                         time is 0.080 ms.
+Convolution                    time is 1.048 ms.
+Convolution                    time is 2.173 ms.
+Pooling                        time is 0.272 ms.
+Convolution                    time is 1.096 ms.
+Convolution                    time is 7.148 ms.
+Pooling                        time is 0.131 ms.
+Convolution                    time is 0.974 ms.
+Convolution                    time is 5.601 ms.
+Pooling                        time is 0.049 ms.
+Convolution                    time is 0.867 ms.
+Convolution                    time is 1.621 ms.
+Deconvolution                  time is 0.561 ms.
+Raster                         time is 0.189 ms.
+Convolution                    time is 13.839 ms.
+Convolution                    time is 5.006 ms.
+Deconvolution                  time is 0.712 ms.
+Raster                         time is 0.397 ms.
+Convolution                    time is 16.353 ms.
+Convolution                    time is 7.696 ms.
+Deconvolution                  time is 0.697 ms.
+Raster                         time is 0.814 ms.
+Convolution                    time is 9.216 ms.
+Convolution                    time is 1.894 ms.
+Convolution                    time is 0.256 ms.
+Raster                         time is 0.057 ms.
+
+Summary:
+Convolution                    time is 74.789 ms.
+Deconvolution                  time is 1.971 ms.
+Raster                         time is 1.536 ms.
+Pooling                        time is 0.452 ms.
+
+Total time summed up is 78.748 ms
+
+[Execution Profiling (end)]
+Total time calculated by CPU is  80.32 ms.
+
+================ Vulkan Time Profiling (End) ================
+
+=============== Vulkan Time Profiling (Begin) ===============
+
+[Execution Profiling (start)]
+Raster                         time is 0.081 ms.
+Convolution                    time is 0.913 ms.
+Convolution                    time is 1.894 ms.
+Pooling                        time is 0.273 ms.
+Convolution                    time is 0.958 ms.
+Convolution                    time is 6.522 ms.
+Pooling                        time is 0.114 ms.
+Convolution                    time is 0.815 ms.
+Convolution                    time is 4.936 ms.
+Pooling                        time is 0.048 ms.
+Convolution                    time is 0.707 ms.
+Convolution                    time is 1.353 ms.
+Deconvolution                  time is 0.481 ms.
+Raster                         time is 0.185 ms.
+Convolution                    time is 11.733 ms.
+Convolution                    time is 4.100 ms.
+Deconvolution                  time is 0.584 ms.
+Raster                         time is 0.307 ms.
+Convolution                    time is 11.727 ms.
+Convolution                    time is 5.584 ms.
+Deconvolution                  time is 0.597 ms.
+Raster                         time is 0.610 ms.
+Convolution                    time is 11.194 ms.
+Convolution                    time is 1.612 ms.
+Convolution                    time is 0.189 ms.
+Raster                         time is 0.048 ms.
+
+Summary:
+Convolution                    time is 64.235 ms.
+Deconvolution                  time is 1.663 ms.
+Raster                         time is 1.231 ms.
+Pooling                        time is 0.436 ms.
+
+Total time summed up is 67.565 ms
+
+[Execution Profiling (end)]
+Total time calculated by CPU is  68.72 ms.
+
+================ Vulkan Time Profiling (End) ================
+
+=============== Vulkan Time Profiling (Begin) ===============
+
+[Execution Profiling (start)]
+Raster                         time is 0.065 ms.
+Convolution                    time is 0.825 ms.
+Convolution                    time is 1.712 ms.
+Pooling                        time is 0.200 ms.
+Convolution                    time is 0.864 ms.
+Convolution                    time is 5.482 ms.
+Pooling                        time is 0.090 ms.
+Convolution                    time is 0.735 ms.
+Convolution                    time is 4.162 ms.
+Pooling                        time is 0.039 ms.
+Convolution                    time is 0.674 ms.
+Convolution                    time is 1.282 ms.
+Deconvolution                  time is 0.444 ms.
+Raster                         time is 0.146 ms.
+Convolution                    time is 10.046 ms.
+Convolution                    time is 4.116 ms.
+Deconvolution                  time is 0.580 ms.
+Raster                         time is 0.305 ms.
+Convolution                    time is 11.695 ms.
+Convolution                    time is 5.581 ms.
+Deconvolution                  time is 0.598 ms.
+Raster                         time is 0.615 ms.
+Convolution                    time is 11.155 ms.
+Convolution                    time is 1.613 ms.
+Convolution                    time is 0.189 ms.
+Raster                         time is 0.046 ms.
+
+Summary:
+Convolution                    time is 60.132 ms.
+Deconvolution                  time is 1.622 ms.
+Raster                         time is 1.177 ms.
+Pooling                        time is 0.330 ms.
+
+Total time summed up is 63.260 ms
+
+[Execution Profiling (end)]
+Total time calculated by CPU is  65.88 ms.
+
+================ Vulkan Time Profiling (End) ================
+[ - ] unet16_512.mnn              max =  162.364 ms  min =  144.552 ms  avg =  153.361 ms

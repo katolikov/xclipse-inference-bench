@@ -1,0 +1,181 @@
+MNN benchmark
+Forward type: Vulkan thread=4 precision=2 sparsity=0 sparseBlockOC=1 testQuantizedModel=0 enableKleidiAI=0
+--------> Benchmarking... loop = 3, warmup = 2
+[-INFO-]: precision=2, use fp16 inference if your device supports and open MNN_ARM82=ON.
+CPU Group: [ 0  1 ], 400000 - 1805000
+CPU Group: [ 2  3  4  5  6 ], 576000 - 2362000
+CPU Group: [ 7  8 ], 768000 - 2746000
+CPU Group: [ 9 ], 768000 - 3303000
+(last_midr & (CPUINFO_ARM_MIDR_IMPLEMENTER_MASK | CPUINFO_ARM_MIDR_PART_MASK))=0x 4100d850 in _getInfoArm, 1250 
+The device supports: i8sdot:1, fp16:1, i8mm: 1, sve2: 1, sme2: 0, perfCores: 0
+
+=============== Vulkan Time Profiling (Begin) ===============
+
+[Execution Profiling (start)]
+Raster                         time is 0.068 ms.
+Convolution                    time is 1.218 ms.
+Convolution                    time is 2.431 ms.
+Convolution                    time is 2.607 ms.
+BinaryOp                       time is 0.384 ms.
+Convolution                    time is 2.447 ms.
+Convolution                    time is 2.612 ms.
+BinaryOp                       time is 0.535 ms.
+Convolution                    time is 2.423 ms.
+Convolution                    time is 2.521 ms.
+BinaryOp                       time is 0.544 ms.
+Convolution                    time is 2.383 ms.
+Convolution                    time is 2.540 ms.
+BinaryOp                       time is 0.806 ms.
+BinaryOp                       time is 0.802 ms.
+Convolution                    time is 1.913 ms.
+Raster                         time is 1.299 ms.
+Raster                         time is 0.309 ms.
+
+Summary:
+Convolution                    time is 23.095 ms.
+BinaryOp                       time is 3.071 ms.
+Raster                         time is 1.675 ms.
+
+Total time summed up is 27.841 ms
+
+[Execution Profiling (end)]
+Total time calculated by CPU is  30.16 ms.
+
+================ Vulkan Time Profiling (End) ================
+
+=============== Vulkan Time Profiling (Begin) ===============
+
+[Execution Profiling (start)]
+Raster                         time is 0.067 ms.
+Convolution                    time is 1.179 ms.
+Convolution                    time is 2.348 ms.
+Convolution                    time is 2.537 ms.
+BinaryOp                       time is 0.815 ms.
+Convolution                    time is 2.378 ms.
+Convolution                    time is 2.535 ms.
+BinaryOp                       time is 0.714 ms.
+Convolution                    time is 2.372 ms.
+Convolution                    time is 2.527 ms.
+BinaryOp                       time is 0.627 ms.
+Convolution                    time is 2.354 ms.
+Convolution                    time is 2.530 ms.
+BinaryOp                       time is 0.696 ms.
+BinaryOp                       time is 0.826 ms.
+Convolution                    time is 1.906 ms.
+Raster                         time is 1.493 ms.
+Raster                         time is 0.349 ms.
+
+Summary:
+Convolution                    time is 22.666 ms.
+BinaryOp                       time is 3.678 ms.
+Raster                         time is 1.908 ms.
+
+Total time summed up is 28.252 ms
+
+[Execution Profiling (end)]
+Total time calculated by CPU is  29.94 ms.
+
+================ Vulkan Time Profiling (End) ================
+
+=============== Vulkan Time Profiling (Begin) ===============
+
+[Execution Profiling (start)]
+Raster                         time is 0.067 ms.
+Convolution                    time is 1.179 ms.
+Convolution                    time is 2.350 ms.
+Convolution                    time is 2.520 ms.
+BinaryOp                       time is 0.381 ms.
+Convolution                    time is 2.348 ms.
+Convolution                    time is 2.520 ms.
+BinaryOp                       time is 0.378 ms.
+Convolution                    time is 2.386 ms.
+Convolution                    time is 2.527 ms.
+BinaryOp                       time is 0.624 ms.
+Convolution                    time is 2.357 ms.
+Convolution                    time is 2.532 ms.
+BinaryOp                       time is 0.607 ms.
+BinaryOp                       time is 0.615 ms.
+Convolution                    time is 1.909 ms.
+Raster                         time is 1.475 ms.
+Raster                         time is 0.347 ms.
+
+Summary:
+Convolution                    time is 22.628 ms.
+BinaryOp                       time is 2.605 ms.
+Raster                         time is 1.889 ms.
+
+Total time summed up is 27.122 ms
+
+[Execution Profiling (end)]
+Total time calculated by CPU is  29.07 ms.
+
+================ Vulkan Time Profiling (End) ================
+
+=============== Vulkan Time Profiling (Begin) ===============
+
+[Execution Profiling (start)]
+Raster                         time is 0.067 ms.
+Convolution                    time is 1.177 ms.
+Convolution                    time is 2.349 ms.
+Convolution                    time is 2.520 ms.
+BinaryOp                       time is 0.379 ms.
+Convolution                    time is 2.349 ms.
+Convolution                    time is 2.538 ms.
+BinaryOp                       time is 0.800 ms.
+Convolution                    time is 2.406 ms.
+Convolution                    time is 2.535 ms.
+BinaryOp                       time is 0.830 ms.
+Convolution                    time is 2.376 ms.
+Convolution                    time is 2.535 ms.
+BinaryOp                       time is 0.735 ms.
+BinaryOp                       time is 0.718 ms.
+Convolution                    time is 1.906 ms.
+Raster                         time is 1.473 ms.
+Raster                         time is 0.352 ms.
+
+Summary:
+Convolution                    time is 22.689 ms.
+BinaryOp                       time is 3.463 ms.
+Raster                         time is 1.891 ms.
+
+Total time summed up is 28.043 ms
+
+[Execution Profiling (end)]
+Total time calculated by CPU is  30.46 ms.
+
+================ Vulkan Time Profiling (End) ================
+
+=============== Vulkan Time Profiling (Begin) ===============
+
+[Execution Profiling (start)]
+Raster                         time is 0.067 ms.
+Convolution                    time is 1.178 ms.
+Convolution                    time is 2.348 ms.
+Convolution                    time is 2.538 ms.
+BinaryOp                       time is 0.807 ms.
+Convolution                    time is 2.377 ms.
+Convolution                    time is 2.537 ms.
+BinaryOp                       time is 0.716 ms.
+Convolution                    time is 2.374 ms.
+Convolution                    time is 2.527 ms.
+BinaryOp                       time is 0.623 ms.
+Convolution                    time is 2.355 ms.
+Convolution                    time is 2.531 ms.
+BinaryOp                       time is 0.616 ms.
+BinaryOp                       time is 0.621 ms.
+Convolution                    time is 1.841 ms.
+Raster                         time is 0.991 ms.
+Raster                         time is 0.253 ms.
+
+Summary:
+Convolution                    time is 22.606 ms.
+BinaryOp                       time is 3.382 ms.
+Raster                         time is 1.310 ms.
+
+Total time summed up is 27.298 ms
+
+[Execution Profiling (end)]
+Total time calculated by CPU is  29.61 ms.
+
+================ Vulkan Time Profiling (End) ================
+[ - ] srx2_360p.mnn               max =  202.584 ms  min =  186.082 ms  avg =  191.682 ms

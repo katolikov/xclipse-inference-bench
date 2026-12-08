@@ -1,0 +1,409 @@
+{
+ "et_vulkan_fp16|mobilenet_v2": {
+  "kernel_ms": 3.641,
+  "by_type": {
+   "conv2d_pw_tiled_half": 2.686,
+   "conv2d_dw_output_tile_3x3_clamp_half": 0.394,
+   "linear_vec_bias_tile_row_1_texture3d_texture2d_half": 0.307,
+   "conv2d_dw_sned_output_tile_3x3_clamp_half": 0.084,
+   "conv2d_clamp_half": 0.072,
+   "binary_add_texture3d_half": 0.04,
+   "view_texture_half": 0.023,
+   "nchw_to_image_texture3d_half_float": 0.02,
+   "mean2d_half": 0.011,
+   "image_to_nchw_texture3d_half_float": 0.003
+  },
+  "phases_ms": {
+   "ETVK_COPY_INPUTS": 0.023,
+   "ETVK_COMPUTE_GRAPH_EXECUTE": 4.609,
+   "ETVK_COPY_OUTPUTS": 0.003,
+   "Method::execute": 4.795
+  }
+ },
+ "et_vulkan_fp16|resnet50": {
+  "kernel_ms": 30.316,
+  "by_type": {
+   "conv2d_gemm_texture2d_half": 15.713,
+   "conv2d_pw_tiled_half": 10.554,
+   "conv2d_clamp_half": 2.224,
+   "conv2d_im2col_texture2d_half": 0.576,
+   "linear_vec_bias_tile_row_1_texture3d_texture2d_half": 0.469,
+   "binary_add_texture3d_half": 0.387,
+   "clamp_half_texture3d": 0.232,
+   "max_pool2d_half": 0.108,
+   "nchw_to_image_texture3d_half_float": 0.021,
+   "view_texture_half": 0.018,
+   "mean2d_half": 0.009,
+   "image_to_nchw_texture3d_half_float": 0.004
+  },
+  "phases_ms": {
+   "ETVK_COPY_INPUTS": 0.093,
+   "ETVK_COMPUTE_GRAPH_EXECUTE": 32.328,
+   "ETVK_COPY_OUTPUTS": 0.012,
+   "Method::execute": 33.146
+  }
+ },
+ "et_vulkan_fp16|srx2_360p": {
+  "kernel_ms": 18.827,
+  "by_type": {
+   "conv2d_half": 8.965,
+   "conv2d_clamp_half": 6.82,
+   "binary_add_texture3d_half": 2.506,
+   "image_to_nchw_texture3d_half_float": 0.319,
+   "pixel_shuffle_texture3d_half": 0.152,
+   "nchw_to_image_texture3d_half_float": 0.065
+  },
+  "phases_ms": {
+   "ETVK_COPY_INPUTS": 0.302,
+   "ETVK_COMPUTE_GRAPH_EXECUTE": 20.192,
+   "ETVK_COPY_OUTPUTS": 1.93,
+   "Method::execute": 22.577
+  }
+ },
+ "et_vulkan_fp16|unet16_512": {
+  "kernel_ms": 34.798,
+  "by_type": {
+   "conv2d_clamp_half": 27.703,
+   "conv2d_gemm_texture2d_half": 2.198,
+   "concat_2_texture3d_half": 1.997,
+   "conv_transpose2d_half": 1.438,
+   "max_pool2d_half": 0.741,
+   "conv2d_im2col_texture2d_half": 0.447,
+   "conv2d_pw_tiled_half": 0.154,
+   "nchw_to_image_texture3d_half_float": 0.069,
+   "image_to_nchw_texture3d_half_float": 0.045,
+   "set_zero_int32": 0.006
+  },
+  "phases_ms": {
+   "ETVK_COPY_INPUTS": 0.541,
+   "ETVK_COMPUTE_GRAPH_EXECUTE": 36.332,
+   "ETVK_COPY_OUTPUTS": 0.467,
+   "Method::execute": 37.607
+  }
+ },
+ "et_vulkan_fp32|mobilenet_v2": {
+  "kernel_ms": 13.52,
+  "by_type": {
+   "conv2d_pw_tiled_float": 8.896,
+   "conv2d_dw_output_tile_3x3_clamp_float": 2.527,
+   "conv2d_dw_sned_output_tile_3x3_clamp_float": 0.829,
+   "linear_vec_bias_tile_row_1_texture3d_texture2d_float": 0.703,
+   "conv2d_clamp_float": 0.248,
+   "binary_add_texture3d_float": 0.144,
+   "nchw_to_image_texture3d_float_float": 0.07,
+   "view_texture_float": 0.066,
+   "mean2d_float": 0.029,
+   "image_to_nchw_texture3d_float_float": 0.009
+  },
+  "phases_ms": {
+   "ETVK_COPY_INPUTS": 0.071,
+   "ETVK_COMPUTE_GRAPH_EXECUTE": 14.8,
+   "ETVK_COPY_OUTPUTS": 0.008,
+   "Method::execute": 15.227
+  }
+ },
+ "et_vulkan_fp32|resnet50": {
+  "kernel_ms": 50.577,
+  "by_type": {
+   "conv2d_pw_tiled_float": 22.003,
+   "conv2d_gemm_texture2d_float": 20.453,
+   "conv2d_clamp_float": 3.757,
+   "binary_add_texture3d_float": 1.477,
+   "clamp_float_texture3d": 0.985,
+   "conv2d_im2col_texture2d_float": 0.868,
+   "linear_vec_bias_tile_row_1_texture3d_texture2d_float": 0.55,
+   "max_pool2d_float": 0.418,
+   "nchw_to_image_texture3d_float_float": 0.033,
+   "view_texture_float": 0.019,
+   "mean2d_float": 0.011,
+   "image_to_nchw_texture3d_float_float": 0.004
+  },
+  "phases_ms": {
+   "ETVK_COPY_INPUTS": 0.108,
+   "ETVK_COMPUTE_GRAPH_EXECUTE": 52.362,
+   "ETVK_COPY_OUTPUTS": 0.019,
+   "Method::execute": 54.287
+  }
+ },
+ "et_vulkan_fp32|srx2_360p": {
+  "kernel_ms": 25.028,
+  "by_type": {
+   "conv2d_float": 10.166,
+   "conv2d_clamp_float": 7.769,
+   "binary_add_texture3d_float": 5.68,
+   "image_to_nchw_texture3d_float_float": 0.725,
+   "pixel_shuffle_texture3d_float": 0.601,
+   "nchw_to_image_texture3d_float_float": 0.087
+  },
+  "phases_ms": {
+   "ETVK_COPY_INPUTS": 0.304,
+   "ETVK_COMPUTE_GRAPH_EXECUTE": 26.601,
+   "ETVK_COPY_OUTPUTS": 2.599,
+   "Method::execute": 29.699
+  }
+ },
+ "et_vulkan_fp32|unet16_512": {
+  "kernel_ms": 48.469,
+  "by_type": {
+   "conv2d_clamp_float": 30.511,
+   "conv2d_gemm_texture2d_float": 5.824,
+   "concat_2_texture3d_float": 5.118,
+   "conv_transpose2d_float": 2.83,
+   "max_pool2d_float": 1.921,
+   "conv2d_im2col_texture2d_float": 1.222,
+   "conv2d_pw_tiled_float": 0.84,
+   "image_to_nchw_texture3d_float_float": 0.106,
+   "nchw_to_image_texture3d_float_float": 0.09,
+   "set_zero_int32": 0.007
+  },
+  "phases_ms": {
+   "ETVK_COPY_INPUTS": 0.237,
+   "ETVK_COMPUTE_GRAPH_EXECUTE": 50.429,
+   "ETVK_COPY_OUTPUTS": 0.552,
+   "Method::execute": 51.749
+  }
+ },
+ "litert_gpu_legacy|mobilenet_v2": {
+  "kernel_ms": 1.14,
+  "by_type": {
+   "convolution_2d": 0.805,
+   "depthwise_convolution": 0.232,
+   "fully_connected": 0.091,
+   "mean": 0.012
+  }
+ },
+ "litert_gpu_legacy|resnet50": {
+  "kernel_ms": 6.797,
+  "by_type": {
+   "convolution_2d": 5.988,
+   "convolution_winograd_4x4_6x6": 0.351,
+   "fully_connected": 0.164,
+   "winograd_4x4_to_36": 0.141,
+   "winograd_36_to_4x4": 0.109,
+   "pooling_2d": 0.032,
+   "mean": 0.012
+  }
+ },
+ "litert_gpu_legacy|srx2_360p": {
+  "kernel_ms": 11.469,
+  "by_type": {
+   "convolution_2d": 7.224,
+   "transpose": 3.09,
+   "reshape": 1.155
+  }
+ },
+ "litert_gpu_legacy|unet16_512": {
+  "kernel_ms": 12.469,
+  "by_type": {
+   "convolution_2d": 6.893,
+   "convolution_winograd_4x4_6x6": 1.496,
+   "winograd_4x4_to_36": 1.308,
+   "concat": 1.18,
+   "winograd_36_to_4x4": 0.736,
+   "convolution_transposed": 0.546,
+   "pooling_2d": 0.31
+  }
+ },
+ "mnn_opencl_buffer|mobilenet_v2": {
+  "kernel_ms": 2.359,
+  "by_type": {
+   "ConvBuf2D-conv1x1": 1.863,
+   "ConvolutionDepthwise": 0.319,
+   "BinaryOp": 0.071,
+   "Raster": 0.061,
+   "ConvBuf2D-ori": 0.038,
+   "Pooling": 0.007
+  }
+ },
+ "mnn_opencl_buffer|resnet50": {
+  "kernel_ms": 17.438,
+  "by_type": {
+   "Conv-winograd-batchgemm": 5.93,
+   "Strassen": 3.951,
+   "ConvBuf2D-ori": 3.11,
+   "ConvBuf2D-conv1x1": 3.084,
+   "BinaryOp": 0.585,
+   "Conv-winograd-rearrange": 0.509,
+   "ConvBuf2D-gemm2-": 0.165,
+   "Raster": 0.063,
+   "Pooling": 0.041
+  }
+ },
+ "mnn_opencl_buffer|srx2_360p": {
+  "kernel_ms": 11.587,
+  "by_type": {
+   "ConvBuf2D-ori": 7.881,
+   "BinaryOp": 1.864,
+   "Raster": 1.842
+  }
+ },
+ "mnn_opencl_buffer|unet16_512": {
+  "kernel_ms": 32.735,
+  "by_type": {
+   "ConvBuf2D-ori": 12.338,
+   "Conv-winograd-batchgemm": 7.748,
+   "Conv-winograd-rearrange": 4.689,
+   "Raster": 3.815,
+   "Deconvolution": 2.775,
+   "Pooling": 0.853,
+   "ConvBuf2D-conv1x1": 0.517
+  }
+ },
+ "mnn_opencl_image|mobilenet_v2": {
+  "kernel_ms": 2.346,
+  "by_type": {
+   "Convolution": 1.901,
+   "ConvolutionDepthwise": 0.345,
+   "Raster": 0.055,
+   "BinaryOp": 0.037,
+   "Pooling": 0.008
+  }
+ },
+ "mnn_opencl_image|resnet50": {
+  "kernel_ms": 9.829,
+  "by_type": {
+   "Convolution": 9.159,
+   "BinaryOp": 0.531,
+   "Pooling": 0.081,
+   "Raster": 0.058
+  }
+ },
+ "mnn_opencl_image|srx2_360p": {
+  "kernel_ms": 9.056,
+  "by_type": {
+   "Convolution": 5.37,
+   "BinaryOp": 1.898,
+   "Raster": 1.788
+  }
+ },
+ "mnn_opencl_image|unet16_512": {
+  "kernel_ms": 16.898,
+  "by_type": {
+   "Convolution": 13.324,
+   "Raster": 1.397,
+   "Deconvolution": 1.344,
+   "Pooling": 0.833
+  }
+ },
+ "mnn_vulkan_buffer|mobilenet_v2": {
+  "kernel_ms": 9.823,
+  "by_type": {
+   "Convolution": 7.411,
+   "ConvolutionDepthwise": 1.984,
+   "BinaryOp": 0.248,
+   "Raster": 0.108,
+   "Pooling": 0.072
+  },
+  "submit_wait_ms": 11.93
+ },
+ "mnn_vulkan_buffer|resnet50": {
+  "kernel_ms": 23.567,
+  "by_type": {
+   "Convolution": 22.431,
+   "BinaryOp": 0.994,
+   "Pooling": 0.109,
+   "Raster": 0.034
+  },
+  "submit_wait_ms": 25.49
+ },
+ "mnn_vulkan_buffer|srx2_360p": {
+  "kernel_ms": 27.298,
+  "by_type": {
+   "Convolution": 22.606,
+   "BinaryOp": 3.382,
+   "Raster": 1.31
+  },
+  "submit_wait_ms": 29.61
+ },
+ "mnn_vulkan_buffer|unet16_512": {
+  "kernel_ms": 63.26,
+  "by_type": {
+   "Convolution": 60.132,
+   "Deconvolution": 1.622,
+   "Raster": 1.177,
+   "Pooling": 0.33
+  },
+  "submit_wait_ms": 65.88
+ },
+ "mnn_vulkan_image|mobilenet_v2": {
+  "kernel_ms": 9.691,
+  "by_type": {
+   "Convolution": 7.179,
+   "ConvolutionDepthwise": 1.859,
+   "Raster": 0.321,
+   "BinaryOp": 0.255,
+   "Pooling": 0.077
+  },
+  "submit_wait_ms": 13.36
+ },
+ "mnn_vulkan_image|resnet50": {
+  "kernel_ms": 15.701,
+  "by_type": {
+   "Convolution": 14.348,
+   "BinaryOp": 1.074,
+   "Pooling": 0.161,
+   "Raster": 0.118
+  },
+  "submit_wait_ms": 18.39
+ },
+ "mnn_vulkan_image|srx2_360p": {
+  "kernel_ms": 35.607,
+  "by_type": {
+   "Convolution": 29.431,
+   "Raster": 3.416,
+   "BinaryOp": 2.761
+  },
+  "submit_wait_ms": 37.51
+ },
+ "mnn_vulkan_image|unet16_512": {
+  "kernel_ms": 43.166,
+  "by_type": {
+   "Convolution": 37.242,
+   "Raster": 2.721,
+   "Deconvolution": 2.296,
+   "Pooling": 0.907
+  },
+  "submit_wait_ms": 46.17
+ },
+ "ncnn_vulkan|mobilenet_v2": {
+  "kernel_ms": 2.105,
+  "by_type": {
+   "Convolution": 1.486,
+   "ConvolutionDepthWise": 0.457,
+   "InnerProduct": 0.111,
+   "BinaryOp": 0.036,
+   "Pooling": 0.009,
+   "Split": 0.006
+  }
+ },
+ "ncnn_vulkan|resnet50": {
+  "kernel_ms": 9.373,
+  "by_type": {
+   "Convolution": 8.373,
+   "BinaryOp": 0.508,
+   "ReLU": 0.227,
+   "InnerProduct": 0.161,
+   "Pooling": 0.094,
+   "Split": 0.01
+  }
+ },
+ "ncnn_vulkan|srx2_360p": {
+  "kernel_ms": 20.119,
+  "by_type": {
+   "Convolution": 17.89,
+   "BinaryOp": 2.033,
+   "PixelShuffle": 0.194,
+   "Split": 0.002
+  }
+ },
+ "ncnn_vulkan|unet16_512": {
+  "kernel_ms": 20.8,
+  "by_type": {
+   "Convolution": 17.648,
+   "Deconvolution": 1.649,
+   "Concat": 1.175,
+   "Pooling": 0.326,
+   "Split": 0.002
+  }
+ }
+}

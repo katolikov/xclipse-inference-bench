@@ -1,0 +1,471 @@
+MNN benchmark
+Forward type: Vulkan thread=4 precision=2 sparsity=0 sparseBlockOC=1 testQuantizedModel=0 enableKleidiAI=0
+--------> Benchmarking... loop = 3, warmup = 2
+[-INFO-]: precision=2, use fp16 inference if your device supports and open MNN_ARM82=ON.
+CPU Group: [ 0  1 ], 400000 - 1805000
+CPU Group: [ 2  3  4  5  6 ], 576000 - 2362000
+CPU Group: [ 7  8 ], 768000 - 2746000
+CPU Group: [ 9 ], 768000 - 3303000
+(last_midr & (CPUINFO_ARM_MIDR_IMPLEMENTER_MASK | CPUINFO_ARM_MIDR_PART_MASK))=0x 4100d850 in _getInfoArm, 1250 
+The device supports: i8sdot:1, fp16:1, i8mm: 1, sve2: 1, sme2: 0, perfCores: 0
+
+=============== Vulkan Time Profiling (Begin) ===============
+
+[Execution Profiling (start)]
+Raster                         time is 0.050 ms.
+Convolution                    time is 2.254 ms.
+Pooling                        time is 0.095 ms.
+Convolution                    time is 0.178 ms.
+Convolution                    time is 1.033 ms.
+Convolution                    time is 0.666 ms.
+Convolution                    time is 0.665 ms.
+BinaryOp                       time is 0.155 ms.
+Convolution                    time is 0.734 ms.
+Convolution                    time is 1.031 ms.
+Convolution                    time is 0.666 ms.
+BinaryOp                       time is 0.308 ms.
+Convolution                    time is 0.720 ms.
+Convolution                    time is 1.032 ms.
+Convolution                    time is 0.666 ms.
+BinaryOp                       time is 0.318 ms.
+Convolution                    time is 2.071 ms.
+Convolution                    time is 1.200 ms.
+Convolution                    time is 0.565 ms.
+Convolution                    time is 1.092 ms.
+BinaryOp                       time is 0.118 ms.
+Convolution                    time is 0.507 ms.
+Convolution                    time is 0.909 ms.
+Convolution                    time is 0.301 ms.
+BinaryOp                       time is 0.069 ms.
+Convolution                    time is 0.272 ms.
+Convolution                    time is 0.583 ms.
+Convolution                    time is 0.301 ms.
+BinaryOp                       time is 0.068 ms.
+Convolution                    time is 0.273 ms.
+Convolution                    time is 0.578 ms.
+Convolution                    time is 0.302 ms.
+BinaryOp                       time is 0.068 ms.
+Convolution                    time is 0.486 ms.
+Convolution                    time is 0.697 ms.
+Convolution                    time is 0.286 ms.
+Convolution                    time is 0.559 ms.
+BinaryOp                       time is 0.035 ms.
+Convolution                    time is 0.336 ms.
+Convolution                    time is 0.702 ms.
+Convolution                    time is 0.283 ms.
+BinaryOp                       time is 0.040 ms.
+Convolution                    time is 0.334 ms.
+Convolution                    time is 0.690 ms.
+Convolution                    time is 0.284 ms.
+BinaryOp                       time is 0.037 ms.
+Convolution                    time is 0.344 ms.
+Convolution                    time is 0.689 ms.
+Convolution                    time is 0.285 ms.
+BinaryOp                       time is 0.037 ms.
+Convolution                    time is 0.359 ms.
+Convolution                    time is 0.699 ms.
+Convolution                    time is 0.287 ms.
+BinaryOp                       time is 0.035 ms.
+Convolution                    time is 0.345 ms.
+Convolution                    time is 0.661 ms.
+Convolution                    time is 0.267 ms.
+BinaryOp                       time is 0.037 ms.
+Convolution                    time is 0.503 ms.
+Convolution                    time is 1.344 ms.
+Convolution                    time is 0.287 ms.
+Convolution                    time is 0.558 ms.
+BinaryOp                       time is 0.021 ms.
+Convolution                    time is 0.544 ms.
+Convolution                    time is 1.230 ms.
+Convolution                    time is 0.287 ms.
+BinaryOp                       time is 0.019 ms.
+Convolution                    time is 0.525 ms.
+Convolution                    time is 1.242 ms.
+Convolution                    time is 0.292 ms.
+BinaryOp                       time is 0.021 ms.
+Pooling                        time is 0.046 ms.
+Raster                         time is 0.006 ms.
+Convolution                    time is 0.564 ms.
+Raster                         time is 0.007 ms.
+
+Summary:
+Convolution                    time is 34.569 ms.
+BinaryOp                       time is 1.387 ms.
+Pooling                        time is 0.141 ms.
+Raster                         time is 0.062 ms.
+
+Total time summed up is 36.159 ms
+
+[Execution Profiling (end)]
+Total time calculated by CPU is  39.35 ms.
+
+================ Vulkan Time Profiling (End) ================
+
+=============== Vulkan Time Profiling (Begin) ===============
+
+[Execution Profiling (start)]
+Raster                         time is 0.027 ms.
+Convolution                    time is 1.129 ms.
+Pooling                        time is 0.076 ms.
+Convolution                    time is 0.089 ms.
+Convolution                    time is 0.519 ms.
+Convolution                    time is 0.334 ms.
+Convolution                    time is 0.333 ms.
+BinaryOp                       time is 0.159 ms.
+Convolution                    time is 0.320 ms.
+Convolution                    time is 0.515 ms.
+Convolution                    time is 0.333 ms.
+BinaryOp                       time is 0.155 ms.
+Convolution                    time is 0.328 ms.
+Convolution                    time is 0.522 ms.
+Convolution                    time is 0.334 ms.
+BinaryOp                       time is 0.164 ms.
+Convolution                    time is 1.114 ms.
+Convolution                    time is 0.595 ms.
+Convolution                    time is 0.284 ms.
+Convolution                    time is 0.546 ms.
+BinaryOp                       time is 0.068 ms.
+Convolution                    time is 0.253 ms.
+Convolution                    time is 0.552 ms.
+Convolution                    time is 0.285 ms.
+BinaryOp                       time is 0.069 ms.
+Convolution                    time is 0.256 ms.
+Convolution                    time is 0.550 ms.
+Convolution                    time is 0.282 ms.
+BinaryOp                       time is 0.067 ms.
+Convolution                    time is 0.257 ms.
+Convolution                    time is 0.545 ms.
+Convolution                    time is 0.284 ms.
+BinaryOp                       time is 0.068 ms.
+Convolution                    time is 0.458 ms.
+Convolution                    time is 0.644 ms.
+Convolution                    time is 0.267 ms.
+Convolution                    time is 0.526 ms.
+BinaryOp                       time is 0.035 ms.
+Convolution                    time is 0.325 ms.
+Convolution                    time is 0.640 ms.
+Convolution                    time is 0.269 ms.
+BinaryOp                       time is 0.039 ms.
+Convolution                    time is 0.305 ms.
+Convolution                    time is 0.646 ms.
+Convolution                    time is 0.267 ms.
+BinaryOp                       time is 0.036 ms.
+Convolution                    time is 0.311 ms.
+Convolution                    time is 0.638 ms.
+Convolution                    time is 0.269 ms.
+BinaryOp                       time is 0.037 ms.
+Convolution                    time is 0.322 ms.
+Convolution                    time is 0.644 ms.
+Convolution                    time is 0.268 ms.
+BinaryOp                       time is 0.035 ms.
+Convolution                    time is 0.328 ms.
+Convolution                    time is 0.651 ms.
+Convolution                    time is 0.268 ms.
+BinaryOp                       time is 0.037 ms.
+Convolution                    time is 0.504 ms.
+Convolution                    time is 1.341 ms.
+Convolution                    time is 0.288 ms.
+Convolution                    time is 0.565 ms.
+BinaryOp                       time is 0.021 ms.
+Convolution                    time is 0.568 ms.
+Convolution                    time is 1.239 ms.
+Convolution                    time is 0.284 ms.
+BinaryOp                       time is 0.020 ms.
+Convolution                    time is 0.529 ms.
+Convolution                    time is 1.222 ms.
+Convolution                    time is 0.276 ms.
+BinaryOp                       time is 0.020 ms.
+Pooling                        time is 0.042 ms.
+Raster                         time is 0.006 ms.
+Convolution                    time is 0.538 ms.
+Raster                         time is 0.006 ms.
+
+Summary:
+Convolution                    time is 25.961 ms.
+BinaryOp                       time is 1.028 ms.
+Pooling                        time is 0.119 ms.
+Raster                         time is 0.039 ms.
+
+Total time summed up is 27.145 ms
+
+[Execution Profiling (end)]
+Total time calculated by CPU is  29.61 ms.
+
+================ Vulkan Time Profiling (End) ================
+
+=============== Vulkan Time Profiling (Begin) ===============
+
+[Execution Profiling (start)]
+Raster                         time is 0.026 ms.
+Convolution                    time is 1.066 ms.
+Pooling                        time is 0.072 ms.
+Convolution                    time is 0.084 ms.
+Convolution                    time is 0.487 ms.
+Convolution                    time is 0.316 ms.
+Convolution                    time is 0.314 ms.
+BinaryOp                       time is 0.160 ms.
+Convolution                    time is 0.308 ms.
+Convolution                    time is 0.496 ms.
+Convolution                    time is 0.314 ms.
+BinaryOp                       time is 0.154 ms.
+Convolution                    time is 0.313 ms.
+Convolution                    time is 0.491 ms.
+Convolution                    time is 0.314 ms.
+BinaryOp                       time is 0.165 ms.
+Convolution                    time is 0.890 ms.
+Convolution                    time is 0.573 ms.
+Convolution                    time is 0.268 ms.
+Convolution                    time is 0.512 ms.
+BinaryOp                       time is 0.064 ms.
+Convolution                    time is 0.239 ms.
+Convolution                    time is 0.516 ms.
+Convolution                    time is 0.269 ms.
+BinaryOp                       time is 0.068 ms.
+Convolution                    time is 0.244 ms.
+Convolution                    time is 0.518 ms.
+Convolution                    time is 0.266 ms.
+BinaryOp                       time is 0.065 ms.
+Convolution                    time is 0.244 ms.
+Convolution                    time is 0.511 ms.
+Convolution                    time is 0.268 ms.
+BinaryOp                       time is 0.066 ms.
+Convolution                    time is 0.436 ms.
+Convolution                    time is 0.613 ms.
+Convolution                    time is 0.253 ms.
+Convolution                    time is 0.496 ms.
+BinaryOp                       time is 0.033 ms.
+Convolution                    time is 0.307 ms.
+Convolution                    time is 0.613 ms.
+Convolution                    time is 0.254 ms.
+BinaryOp                       time is 0.039 ms.
+Convolution                    time is 0.287 ms.
+Convolution                    time is 0.601 ms.
+Convolution                    time is 0.254 ms.
+BinaryOp                       time is 0.034 ms.
+Convolution                    time is 0.299 ms.
+Convolution                    time is 0.610 ms.
+Convolution                    time is 0.253 ms.
+BinaryOp                       time is 0.037 ms.
+Convolution                    time is 0.318 ms.
+Convolution                    time is 0.601 ms.
+Convolution                    time is 0.253 ms.
+BinaryOp                       time is 0.032 ms.
+Convolution                    time is 0.312 ms.
+Convolution                    time is 0.603 ms.
+Convolution                    time is 0.252 ms.
+BinaryOp                       time is 0.036 ms.
+Convolution                    time is 0.463 ms.
+Convolution                    time is 1.303 ms.
+Convolution                    time is 0.276 ms.
+Convolution                    time is 0.538 ms.
+BinaryOp                       time is 0.019 ms.
+Convolution                    time is 0.525 ms.
+Convolution                    time is 1.151 ms.
+Convolution                    time is 0.259 ms.
+BinaryOp                       time is 0.018 ms.
+Convolution                    time is 0.486 ms.
+Convolution                    time is 1.161 ms.
+Convolution                    time is 0.264 ms.
+BinaryOp                       time is 0.019 ms.
+Pooling                        time is 0.041 ms.
+Raster                         time is 0.005 ms.
+Convolution                    time is 0.520 ms.
+Raster                         time is 0.007 ms.
+
+Summary:
+Convolution                    time is 24.385 ms.
+BinaryOp                       time is 1.009 ms.
+Pooling                        time is 0.113 ms.
+Raster                         time is 0.038 ms.
+
+Total time summed up is 25.545 ms
+
+[Execution Profiling (end)]
+Total time calculated by CPU is  28.47 ms.
+
+================ Vulkan Time Profiling (End) ================
+
+=============== Vulkan Time Profiling (Begin) ===============
+
+[Execution Profiling (start)]
+Raster                         time is 0.024 ms.
+Convolution                    time is 1.017 ms.
+Pooling                        time is 0.071 ms.
+Convolution                    time is 0.080 ms.
+Convolution                    time is 0.468 ms.
+Convolution                    time is 0.301 ms.
+Convolution                    time is 0.300 ms.
+BinaryOp                       time is 0.161 ms.
+Convolution                    time is 0.295 ms.
+Convolution                    time is 0.469 ms.
+Convolution                    time is 0.301 ms.
+BinaryOp                       time is 0.155 ms.
+Convolution                    time is 0.303 ms.
+Convolution                    time is 0.466 ms.
+Convolution                    time is 0.300 ms.
+BinaryOp                       time is 0.162 ms.
+Convolution                    time is 0.881 ms.
+Convolution                    time is 0.544 ms.
+Convolution                    time is 0.256 ms.
+Convolution                    time is 0.486 ms.
+BinaryOp                       time is 0.062 ms.
+Convolution                    time is 0.231 ms.
+Convolution                    time is 0.493 ms.
+Convolution                    time is 0.257 ms.
+BinaryOp                       time is 0.067 ms.
+Convolution                    time is 0.229 ms.
+Convolution                    time is 0.491 ms.
+Convolution                    time is 0.255 ms.
+BinaryOp                       time is 0.065 ms.
+Convolution                    time is 0.233 ms.
+Convolution                    time is 0.485 ms.
+Convolution                    time is 0.256 ms.
+BinaryOp                       time is 0.062 ms.
+Convolution                    time is 0.417 ms.
+Convolution                    time is 0.597 ms.
+Convolution                    time is 0.242 ms.
+Convolution                    time is 0.465 ms.
+BinaryOp                       time is 0.032 ms.
+Convolution                    time is 0.296 ms.
+Convolution                    time is 0.581 ms.
+Convolution                    time is 0.241 ms.
+BinaryOp                       time is 0.037 ms.
+Convolution                    time is 0.278 ms.
+Convolution                    time is 0.582 ms.
+Convolution                    time is 0.243 ms.
+BinaryOp                       time is 0.033 ms.
+Convolution                    time is 0.287 ms.
+Convolution                    time is 0.583 ms.
+Convolution                    time is 0.240 ms.
+BinaryOp                       time is 0.037 ms.
+Convolution                    time is 0.277 ms.
+Convolution                    time is 0.570 ms.
+Convolution                    time is 0.230 ms.
+BinaryOp                       time is 0.032 ms.
+Convolution                    time is 0.281 ms.
+Convolution                    time is 0.580 ms.
+Convolution                    time is 0.231 ms.
+BinaryOp                       time is 0.037 ms.
+Convolution                    time is 0.443 ms.
+Convolution                    time is 1.216 ms.
+Convolution                    time is 0.255 ms.
+Convolution                    time is 0.502 ms.
+BinaryOp                       time is 0.019 ms.
+Convolution                    time is 0.496 ms.
+Convolution                    time is 1.114 ms.
+Convolution                    time is 0.249 ms.
+BinaryOp                       time is 0.018 ms.
+Convolution                    time is 0.471 ms.
+Convolution                    time is 1.148 ms.
+Convolution                    time is 0.251 ms.
+BinaryOp                       time is 0.019 ms.
+Pooling                        time is 0.040 ms.
+Raster                         time is 0.005 ms.
+Convolution                    time is 0.505 ms.
+Raster                         time is 0.008 ms.
+
+Summary:
+Convolution                    time is 23.267 ms.
+BinaryOp                       time is 0.997 ms.
+Pooling                        time is 0.110 ms.
+Raster                         time is 0.037 ms.
+
+Total time summed up is 24.412 ms
+
+[Execution Profiling (end)]
+Total time calculated by CPU is  26.46 ms.
+
+================ Vulkan Time Profiling (End) ================
+
+=============== Vulkan Time Profiling (Begin) ===============
+
+[Execution Profiling (start)]
+Raster                         time is 0.024 ms.
+Convolution                    time is 0.973 ms.
+Pooling                        time is 0.071 ms.
+Convolution                    time is 0.077 ms.
+Convolution                    time is 0.447 ms.
+Convolution                    time is 0.288 ms.
+Convolution                    time is 0.287 ms.
+BinaryOp                       time is 0.159 ms.
+Convolution                    time is 0.290 ms.
+Convolution                    time is 0.444 ms.
+Convolution                    time is 0.287 ms.
+BinaryOp                       time is 0.150 ms.
+Convolution                    time is 0.298 ms.
+Convolution                    time is 0.446 ms.
+Convolution                    time is 0.288 ms.
+BinaryOp                       time is 0.164 ms.
+Convolution                    time is 0.906 ms.
+Convolution                    time is 0.522 ms.
+Convolution                    time is 0.245 ms.
+Convolution                    time is 0.468 ms.
+BinaryOp                       time is 0.063 ms.
+Convolution                    time is 0.220 ms.
+Convolution                    time is 0.473 ms.
+Convolution                    time is 0.244 ms.
+BinaryOp                       time is 0.067 ms.
+Convolution                    time is 0.223 ms.
+Convolution                    time is 0.467 ms.
+Convolution                    time is 0.245 ms.
+BinaryOp                       time is 0.063 ms.
+Convolution                    time is 0.220 ms.
+Convolution                    time is 0.472 ms.
+Convolution                    time is 0.244 ms.
+BinaryOp                       time is 0.062 ms.
+Convolution                    time is 0.397 ms.
+Convolution                    time is 0.576 ms.
+Convolution                    time is 0.230 ms.
+Convolution                    time is 0.442 ms.
+BinaryOp                       time is 0.035 ms.
+Convolution                    time is 0.272 ms.
+Convolution                    time is 0.539 ms.
+Convolution                    time is 0.223 ms.
+BinaryOp                       time is 0.037 ms.
+Convolution                    time is 0.257 ms.
+Convolution                    time is 0.529 ms.
+Convolution                    time is 0.224 ms.
+BinaryOp                       time is 0.033 ms.
+Convolution                    time is 0.269 ms.
+Convolution                    time is 0.541 ms.
+Convolution                    time is 0.226 ms.
+BinaryOp                       time is 0.036 ms.
+Convolution                    time is 0.265 ms.
+Convolution                    time is 0.537 ms.
+Convolution                    time is 0.224 ms.
+BinaryOp                       time is 0.032 ms.
+Convolution                    time is 0.271 ms.
+Convolution                    time is 0.542 ms.
+Convolution                    time is 0.224 ms.
+BinaryOp                       time is 0.037 ms.
+Convolution                    time is 0.431 ms.
+Convolution                    time is 1.230 ms.
+Convolution                    time is 0.248 ms.
+Convolution                    time is 0.483 ms.
+BinaryOp                       time is 0.019 ms.
+Convolution                    time is 0.492 ms.
+Convolution                    time is 1.113 ms.
+Convolution                    time is 0.243 ms.
+BinaryOp                       time is 0.018 ms.
+Convolution                    time is 0.465 ms.
+Convolution                    time is 1.124 ms.
+Convolution                    time is 0.248 ms.
+BinaryOp                       time is 0.019 ms.
+Pooling                        time is 0.038 ms.
+Raster                         time is 0.005 ms.
+Convolution                    time is 0.491 ms.
+Raster                         time is 0.005 ms.
+
+Summary:
+Convolution                    time is 22.431 ms.
+BinaryOp                       time is 0.994 ms.
+Pooling                        time is 0.109 ms.
+Raster                         time is 0.034 ms.
+
+Total time summed up is 23.567 ms
+
+[Execution Profiling (end)]
+Total time calculated by CPU is  25.49 ms.
+
+================ Vulkan Time Profiling (End) ================
+[ - ] resnet50.mnn                max =   33.209 ms  min =   30.981 ms  avg =   32.261 ms

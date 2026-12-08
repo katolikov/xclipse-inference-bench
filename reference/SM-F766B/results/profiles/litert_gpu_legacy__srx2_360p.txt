@@ -1,0 +1,117 @@
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [5]
+INFO: Min runs duration (seconds): [0]
+INFO: Num threads: [4]
+INFO: Min warmup runs: [2]
+INFO: Min warmup runs duration (seconds): [0]
+INFO: Graph: [/data/local/tmp/fwcmp/models/srx2_360p/model.tflite]
+INFO: Signature to run: []
+INFO: Enable op profiling: [1]
+INFO: #threads used for CPU inference: [4]
+INFO: Use gpu: [1]
+INFO: Allow lower precision in gpu: [1]
+INFO: Loaded model /data/local/tmp/fwcmp/models/srx2_360p/model.tflite
+INFO: GPU delegate created.
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite delegate for GPU.
+INFO: Loaded OpenCL library with dlopen.
+VERBOSE: Replacing 22 out of 22 node(s) with delegate (TfLiteGpuDelegateV2) node, yielding 1 partitions for subgraph 0 (main).
+INFO: Initialized OpenCL-based API.
+INFO: Created 1 GPU delegate kernels.
+INFO: Explicitly applied GPU delegate, and the model graph will be completely executed by the delegate.
+INFO: The input model file size (MB): 0.094056
+INFO: Initialized session in 827.012ms.
+INFO: Running benchmark for at least 2 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+INFO: count=2 first=85266 curr=35572 min=35572 max=85266 avg=60419 std=24847 p5=35572 median=85266 p95=85266
+
+INFO: Running benchmark for at least 5 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+INFO: count=5 first=30409 curr=35401 min=30409 max=36099 avg=34146 std=2171 p5=30409 median=35401 p95=36099
+
+INFO: Inference timings in us: Init: 827012, First inference: 85266, Warmup (avg): 60419, Inference (avg): 34146
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=64.3203 overall=71.5078
+INFO: Profiling Info for Benchmark Initialization:
+============================== Run Order ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                 ModifyGraphWithDelegate	  826.564	  826.564	 99.984%	 99.984%	 64712.000	        1	ModifyGraphWithDelegate/0
+	                         AllocateTensors	    0.134	    0.134	  0.016%	100.000%	     0.000	        1	AllocateTensors/0
+
+============================== Top by Computation Time ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                 ModifyGraphWithDelegate	  826.564	  826.564	 99.984%	 99.984%	 64712.000	        1	ModifyGraphWithDelegate/0
+	                         AllocateTensors	    0.134	    0.134	  0.016%	100.000%	     0.000	        1	AllocateTensors/0
+
+Number of nodes executed: 2
+============================== Summary by node type ==============================
+	                             [Node type]	  [count]	  [avg ms]	    [avg %]	    [cdf %]	  [mem KB]	[times called]
+	                 ModifyGraphWithDelegate	        1	   826.564	    99.984%	    99.984%	 64712.000	        1
+	                         AllocateTensors	        1	     0.134	     0.016%	   100.000%	     0.000	        1
+
+Timings (microseconds): count=1 curr=826698
+Memory (bytes): count=0
+2 nodes observed
+
+
+
+INFO: Operator-wise Profiling Info for Regular Benchmark Runs:
+============================== Run Order ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                        convolution_2d 0	    0.239	    0.239	  2.084%	  2.084%	     0.000	        1	Delegate/convolution_2d 0:0
+	              convolution_2d 1 -> relu 2	    0.775	    0.774	  6.741%	  8.825%	     0.000	        1	Delegate/convolution_2d 1 -> relu 2:1
+	               convolution_2d 3 -> add 4	    0.807	    0.808	  7.039%	 15.864%	     0.000	        1	Delegate/convolution_2d 3 -> add 4:2
+	              convolution_2d 5 -> relu 6	    0.770	    0.768	  6.694%	 22.558%	     0.000	        1	Delegate/convolution_2d 5 -> relu 6:3
+	               convolution_2d 7 -> add 8	    0.805	    0.804	  7.002%	 29.560%	     0.000	        1	Delegate/convolution_2d 7 -> add 8:4
+	             convolution_2d 9 -> relu 10	    0.768	    0.769	  6.699%	 36.259%	     0.000	        1	Delegate/convolution_2d 9 -> relu 10:5
+	             convolution_2d 11 -> add 12	    0.803	    0.804	  7.006%	 43.264%	     0.000	        1	Delegate/convolution_2d 11 -> add 12:6
+	            convolution_2d 13 -> relu 14	    0.770	    0.770	  6.706%	 49.970%	     0.000	        1	Delegate/convolution_2d 13 -> relu 14:7
+	   convolution_2d 15 -> add 16 -> add 17	    0.842	    0.844	  7.351%	 57.321%	     0.000	        1	Delegate/convolution_2d 15 -> add 16 -> add 17:8
+	                       convolution_2d 18	    0.651	    0.650	  5.667%	 62.988%	     0.000	        1	Delegate/convolution_2d 18:9
+	                            transpose 19	    1.690	    1.782	 15.531%	 78.519%	     0.000	        1	Delegate/transpose 19:10
+	                              reshape 20	    0.223	    0.223	  1.943%	 80.463%	     0.000	        1	Delegate/reshape 20:11
+	                            transpose 21	    0.552	    0.552	  4.808%	 85.271%	     0.000	        1	Delegate/transpose 21:12
+	                              reshape 22	    0.731	    0.736	  6.411%	 91.682%	     0.000	        1	Delegate/reshape 22:13
+	                            transpose 23	    0.201	    0.200	  1.739%	 93.421%	     0.000	        1	Delegate/transpose 23:14
+	                              reshape 24	    0.198	    0.197	  1.717%	 95.138%	     0.000	        1	Delegate/reshape 24:15
+	                            transpose 25	    0.557	    0.558	  4.862%	100.000%	     0.000	        1	Delegate/transpose 25:16
+
+============================== Top by Computation Time ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                            transpose 19	    1.690	    1.782	 15.531%	 15.531%	     0.000	        1	Delegate/transpose 19:10
+	   convolution_2d 15 -> add 16 -> add 17	    0.842	    0.844	  7.351%	 22.882%	     0.000	        1	Delegate/convolution_2d 15 -> add 16 -> add 17:8
+	               convolution_2d 3 -> add 4	    0.807	    0.808	  7.039%	 29.921%	     0.000	        1	Delegate/convolution_2d 3 -> add 4:2
+	             convolution_2d 11 -> add 12	    0.803	    0.804	  7.006%	 36.926%	     0.000	        1	Delegate/convolution_2d 11 -> add 12:6
+	               convolution_2d 7 -> add 8	    0.805	    0.804	  7.002%	 43.928%	     0.000	        1	Delegate/convolution_2d 7 -> add 8:4
+	              convolution_2d 1 -> relu 2	    0.775	    0.774	  6.741%	 50.669%	     0.000	        1	Delegate/convolution_2d 1 -> relu 2:1
+	            convolution_2d 13 -> relu 14	    0.770	    0.770	  6.706%	 57.375%	     0.000	        1	Delegate/convolution_2d 13 -> relu 14:7
+	             convolution_2d 9 -> relu 10	    0.768	    0.769	  6.699%	 64.074%	     0.000	        1	Delegate/convolution_2d 9 -> relu 10:5
+	              convolution_2d 5 -> relu 6	    0.770	    0.768	  6.694%	 70.768%	     0.000	        1	Delegate/convolution_2d 5 -> relu 6:3
+	                              reshape 22	    0.731	    0.736	  6.411%	 77.179%	     0.000	        1	Delegate/reshape 22:13
+
+Number of nodes executed: 17
+============================== Summary by node type ==============================
+	                             [Node type]	  [count]	  [avg ms]	    [avg %]	    [cdf %]	  [mem KB]	[times called]
+	                            transpose 19	        1	     1.782	    15.538%	    15.538%	     0.000	        1
+	   convolution_2d 15 -> add 16 -> add 17	        1	     0.843	     7.350%	    22.888%	     0.000	        1
+	               convolution_2d 3 -> add 4	        1	     0.807	     7.036%	    29.924%	     0.000	        1
+	             convolution_2d 11 -> add 12	        1	     0.804	     7.010%	    36.934%	     0.000	        1
+	               convolution_2d 7 -> add 8	        1	     0.803	     7.001%	    43.936%	     0.000	        1
+	              convolution_2d 1 -> relu 2	        1	     0.773	     6.740%	    50.676%	     0.000	        1
+	            convolution_2d 13 -> relu 14	        1	     0.769	     6.705%	    57.381%	     0.000	        1
+	             convolution_2d 9 -> relu 10	        1	     0.768	     6.696%	    64.077%	     0.000	        1
+	              convolution_2d 5 -> relu 6	        1	     0.768	     6.696%	    70.773%	     0.000	        1
+	                              reshape 22	        1	     0.735	     6.409%	    77.182%	     0.000	        1
+	                       convolution_2d 18	        1	     0.650	     5.667%	    82.849%	     0.000	        1
+	                            transpose 25	        1	     0.558	     4.865%	    87.715%	     0.000	        1
+	                            transpose 21	        1	     0.551	     4.804%	    92.519%	     0.000	        1
+	                        convolution_2d 0	        1	     0.239	     2.084%	    94.603%	     0.000	        1
+	                              reshape 20	        1	     0.223	     1.944%	    96.547%	     0.000	        1
+	                            transpose 23	        1	     0.199	     1.735%	    98.282%	     0.000	        1
+	                              reshape 24	        1	     0.197	     1.718%	   100.000%	     0.000	        1
+
+Timings (microseconds): count=5 first=11382 curr=11542 min=11382 max=11542 avg=11476.4 std=60
+Memory (bytes): count=0
+17 nodes observed
+
+
+

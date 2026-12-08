@@ -1,0 +1,219 @@
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [5]
+INFO: Min runs duration (seconds): [0]
+INFO: Num threads: [4]
+INFO: Min warmup runs: [2]
+INFO: Min warmup runs duration (seconds): [0]
+INFO: Graph: [/data/local/tmp/fwcmp/models/resnet50/model.tflite]
+INFO: Signature to run: []
+INFO: Enable op profiling: [1]
+INFO: #threads used for CPU inference: [4]
+INFO: Use gpu: [1]
+INFO: Allow lower precision in gpu: [1]
+INFO: Loaded model /data/local/tmp/fwcmp/models/resnet50/model.tflite
+INFO: GPU delegate created.
+INFO: Loaded OpenCL library with dlopen.
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite delegate for GPU.
+VERBOSE: Replacing 77 out of 77 node(s) with delegate (TfLiteGpuDelegateV2) node, yielding 1 partitions for subgraph 0 (main).
+INFO: Initialized OpenCL-based API.
+INFO: Created 1 GPU delegate kernels.
+INFO: Explicitly applied GPU delegate, and the model graph will be completely executed by the delegate.
+INFO: The input model file size (MB): 102.251
+INFO: Initialized session in 1765.2ms.
+INFO: Running benchmark for at least 2 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+INFO: count=2 first=89619 curr=57918 min=57918 max=89619 avg=73768.5 std=15850 p5=57918 median=89619 p95=89619
+
+INFO: Running benchmark for at least 5 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+INFO: count=5 first=40224 curr=35427 min=35427 max=40224 avg=38018.2 std=1845 p5=35427 median=38967 p95=40224
+
+INFO: Inference timings in us: Init: 1765204, First inference: 89619, Warmup (avg): 73768.5, Inference (avg): 38018.2
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=364.145 overall=364.145
+INFO: Profiling Info for Benchmark Initialization:
+============================== Run Order ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                 ModifyGraphWithDelegate	 1764.383	 1764.383	 99.994%	 99.994%	368532.000	        1	ModifyGraphWithDelegate/0
+	                         AllocateTensors	    0.110	    0.110	  0.006%	100.000%	     0.000	        1	AllocateTensors/0
+
+============================== Top by Computation Time ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                 ModifyGraphWithDelegate	 1764.383	 1764.383	 99.994%	 99.994%	368532.000	        1	ModifyGraphWithDelegate/0
+	                         AllocateTensors	    0.110	    0.110	  0.006%	100.000%	     0.000	        1	AllocateTensors/0
+
+Number of nodes executed: 2
+============================== Summary by node type ==============================
+	                             [Node type]	  [count]	  [avg ms]	    [avg %]	    [cdf %]	  [mem KB]	[times called]
+	                 ModifyGraphWithDelegate	        1	  1764.383	    99.994%	    99.994%	368532.000	        1
+	                         AllocateTensors	        1	     0.110	     0.006%	   100.000%	     0.000	        1
+
+Timings (microseconds): count=1 curr=1764493
+Memory (bytes): count=0
+2 nodes observed
+
+
+
+INFO: Operator-wise Profiling Info for Regular Benchmark Runs:
+============================== Run Order ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	              convolution_2d 1 -> relu 2	    0.194	    0.195	  2.855%	  2.855%	     0.000	        1	Delegate/convolution_2d 1 -> relu 2:0
+	                            pooling_2d 4	    0.032	    0.032	  0.472%	  3.326%	     0.000	        1	Delegate/pooling_2d 4:1
+	              convolution_2d 5 -> relu 6	    0.026	    0.026	  0.378%	  3.704%	     0.000	        1	Delegate/convolution_2d 5 -> relu 6:2
+	                    winograd_4x4_to_36 7	    0.028	    0.028	  0.404%	  4.109%	     0.000	        1	Delegate/winograd_4x4_to_36 7:3
+	          convolution_winograd_4x4_6x6 7	    0.055	    0.055	  0.806%	  4.915%	     0.000	        1	Delegate/convolution_winograd_4x4_6x6 7:4
+	          winograd_36_to_4x4 7 -> relu 8	    0.024	    0.023	  0.343%	  5.258%	     0.000	        1	Delegate/winograd_36_to_4x4 7 -> relu 8:5
+	                        convolution_2d 9	    0.065	    0.065	  0.958%	  6.216%	     0.000	        1	Delegate/convolution_2d 9:6
+	  convolution_2d 10 -> add 11 -> relu 12	    0.091	    0.090	  1.325%	  7.541%	     0.000	        1	Delegate/convolution_2d 10 -> add 11 -> relu 12:7
+	            convolution_2d 13 -> relu 14	    0.073	    0.074	  1.087%	  8.628%	     0.000	        1	Delegate/convolution_2d 13 -> relu 14:8
+	                   winograd_4x4_to_36 15	    0.025	    0.025	  0.369%	  8.997%	     0.000	        1	Delegate/winograd_4x4_to_36 15:9
+	         convolution_winograd_4x4_6x6 15	    0.056	    0.060	  0.882%	  9.880%	     0.000	        1	Delegate/convolution_winograd_4x4_6x6 15:10
+	        winograd_36_to_4x4 15 -> relu 16	    0.024	    0.019	  0.281%	 10.161%	     0.000	        1	Delegate/winograd_36_to_4x4 15 -> relu 16:11
+	  convolution_2d 17 -> add 18 -> relu 19	    0.094	    0.094	  1.377%	 11.538%	     0.000	        1	Delegate/convolution_2d 17 -> add 18 -> relu 19:12
+	            convolution_2d 20 -> relu 21	    0.073	    0.072	  1.061%	 12.599%	     0.000	        1	Delegate/convolution_2d 20 -> relu 21:13
+	                   winograd_4x4_to_36 22	    0.025	    0.025	  0.360%	 12.960%	     0.000	        1	Delegate/winograd_4x4_to_36 22:14
+	         convolution_winograd_4x4_6x6 22	    0.054	    0.054	  0.797%	 13.757%	     0.000	        1	Delegate/convolution_winograd_4x4_6x6 22:15
+	        winograd_36_to_4x4 22 -> relu 23	    0.023	    0.023	  0.334%	 14.091%	     0.000	        1	Delegate/winograd_36_to_4x4 22 -> relu 23:16
+	  convolution_2d 24 -> add 25 -> relu 26	    0.088	    0.089	  1.307%	 15.398%	     0.000	        1	Delegate/convolution_2d 24 -> add 25 -> relu 26:17
+	            convolution_2d 27 -> relu 28	    0.128	    0.127	  1.867%	 17.265%	     0.000	        1	Delegate/convolution_2d 27 -> relu 28:18
+	            convolution_2d 30 -> relu 31	    0.213	    0.213	  3.118%	 20.383%	     0.000	        1	Delegate/convolution_2d 30 -> relu 31:19
+	                       convolution_2d 32	    0.069	    0.069	  1.005%	 21.389%	     0.000	        1	Delegate/convolution_2d 32:20
+	  convolution_2d 33 -> add 34 -> relu 35	    0.148	    0.147	  2.160%	 23.549%	     0.000	        1	Delegate/convolution_2d 33 -> add 34 -> relu 35:21
+	            convolution_2d 36 -> relu 37	    0.097	    0.098	  1.430%	 24.979%	     0.000	        1	Delegate/convolution_2d 36 -> relu 37:22
+	                   winograd_4x4_to_36 38	    0.025	    0.025	  0.363%	 25.342%	     0.000	        1	Delegate/winograd_4x4_to_36 38:23
+	         convolution_winograd_4x4_6x6 38	    0.061	    0.062	  0.909%	 26.251%	     0.000	        1	Delegate/convolution_winograd_4x4_6x6 38:24
+	        winograd_36_to_4x4 38 -> relu 39	    0.017	    0.017	  0.246%	 26.497%	     0.000	        1	Delegate/winograd_36_to_4x4 38 -> relu 39:25
+	  convolution_2d 40 -> add 41 -> relu 42	    0.077	    0.077	  1.122%	 27.619%	     0.000	        1	Delegate/convolution_2d 40 -> add 41 -> relu 42:26
+	            convolution_2d 43 -> relu 44	    0.095	    0.095	  1.392%	 29.011%	     0.000	        1	Delegate/convolution_2d 43 -> relu 44:27
+	                   winograd_4x4_to_36 45	    0.021	    0.021	  0.305%	 29.316%	     0.000	        1	Delegate/winograd_4x4_to_36 45:28
+	         convolution_winograd_4x4_6x6 45	    0.059	    0.060	  0.885%	 30.201%	     0.000	        1	Delegate/convolution_winograd_4x4_6x6 45:29
+	        winograd_36_to_4x4 45 -> relu 46	    0.015	    0.015	  0.226%	 30.427%	     0.000	        1	Delegate/winograd_36_to_4x4 45 -> relu 46:30
+	  convolution_2d 47 -> add 48 -> relu 49	    0.076	    0.076	  1.117%	 31.544%	     0.000	        1	Delegate/convolution_2d 47 -> add 48 -> relu 49:31
+	            convolution_2d 50 -> relu 51	    0.095	    0.095	  1.395%	 32.939%	     0.000	        1	Delegate/convolution_2d 50 -> relu 51:32
+	                   winograd_4x4_to_36 52	    0.021	    0.021	  0.308%	 33.246%	     0.000	        1	Delegate/winograd_4x4_to_36 52:33
+	         convolution_winograd_4x4_6x6 52	    0.060	    0.061	  0.888%	 34.134%	     0.000	        1	Delegate/convolution_winograd_4x4_6x6 52:34
+	        winograd_36_to_4x4 52 -> relu 53	    0.015	    0.015	  0.217%	 34.351%	     0.000	        1	Delegate/winograd_36_to_4x4 52 -> relu 53:35
+	  convolution_2d 54 -> add 55 -> relu 56	    0.074	    0.076	  1.111%	 35.462%	     0.000	        1	Delegate/convolution_2d 54 -> add 55 -> relu 56:36
+	            convolution_2d 57 -> relu 58	    0.135	    0.134	  1.969%	 37.431%	     0.000	        1	Delegate/convolution_2d 57 -> relu 58:37
+	            convolution_2d 60 -> relu 61	    0.225	    0.226	  3.309%	 40.740%	     0.000	        1	Delegate/convolution_2d 60 -> relu 61:38
+	                       convolution_2d 62	    0.077	    0.076	  1.114%	 41.854%	     0.000	        1	Delegate/convolution_2d 62:39
+	  convolution_2d 63 -> add 64 -> relu 65	    0.180	    0.180	  2.644%	 44.498%	     0.000	        1	Delegate/convolution_2d 63 -> add 64 -> relu 65:40
+	            convolution_2d 66 -> relu 67	    0.095	    0.095	  1.395%	 45.893%	     0.000	        1	Delegate/convolution_2d 66 -> relu 67:41
+	            convolution_2d 68 -> relu 69	    0.208	    0.209	  3.057%	 48.949%	     0.000	        1	Delegate/convolution_2d 68 -> relu 69:42
+	  convolution_2d 70 -> add 71 -> relu 72	    0.079	    0.078	  1.149%	 50.098%	     0.000	        1	Delegate/convolution_2d 70 -> add 71 -> relu 72:43
+	            convolution_2d 73 -> relu 74	    0.094	    0.094	  1.375%	 51.473%	     0.000	        1	Delegate/convolution_2d 73 -> relu 74:44
+	            convolution_2d 75 -> relu 76	    0.207	    0.208	  3.054%	 54.527%	     0.000	        1	Delegate/convolution_2d 75 -> relu 76:45
+	  convolution_2d 77 -> add 78 -> relu 79	    0.077	    0.078	  1.137%	 55.664%	     0.000	        1	Delegate/convolution_2d 77 -> add 78 -> relu 79:46
+	            convolution_2d 80 -> relu 81	    0.095	    0.094	  1.380%	 57.044%	     0.000	        1	Delegate/convolution_2d 80 -> relu 81:47
+	            convolution_2d 82 -> relu 83	    0.208	    0.208	  3.051%	 60.095%	     0.000	        1	Delegate/convolution_2d 82 -> relu 83:48
+	  convolution_2d 84 -> add 85 -> relu 86	    0.078	    0.078	  1.146%	 61.241%	     0.000	        1	Delegate/convolution_2d 84 -> add 85 -> relu 86:49
+	            convolution_2d 87 -> relu 88	    0.093	    0.094	  1.372%	 62.612%	     0.000	        1	Delegate/convolution_2d 87 -> relu 88:50
+	            convolution_2d 89 -> relu 90	    0.208	    0.209	  3.066%	 65.678%	     0.000	        1	Delegate/convolution_2d 89 -> relu 90:51
+	  convolution_2d 91 -> add 92 -> relu 93	    0.078	    0.079	  1.155%	 66.833%	     0.000	        1	Delegate/convolution_2d 91 -> add 92 -> relu 93:52
+	            convolution_2d 94 -> relu 95	    0.092	    0.092	  1.351%	 68.184%	     0.000	        1	Delegate/convolution_2d 94 -> relu 95:53
+	            convolution_2d 96 -> relu 97	    0.208	    0.208	  3.054%	 71.238%	     0.000	        1	Delegate/convolution_2d 96 -> relu 97:54
+	 convolution_2d 98 -> add 99 -> relu 100	    0.079	    0.078	  1.143%	 72.381%	     0.000	        1	Delegate/convolution_2d 98 -> add 99 -> relu 100:55
+	          convolution_2d 101 -> relu 102	    0.192	    0.192	  2.819%	 75.200%	     0.000	        1	Delegate/convolution_2d 101 -> relu 102:56
+	          convolution_2d 104 -> relu 105	    0.238	    0.238	  3.485%	 78.685%	     0.000	        1	Delegate/convolution_2d 104 -> relu 105:57
+	                      convolution_2d 106	    0.122	    0.122	  1.785%	 80.470%	     0.000	        1	Delegate/convolution_2d 106:58
+	convolution_2d 107 -> add 108 -> relu 109	    0.227	    0.230	  3.370%	 83.840%	     0.000	        1	Delegate/convolution_2d 107 -> add 108 -> relu 109:59
+	          convolution_2d 110 -> relu 111	    0.110	    0.110	  1.612%	 85.452%	     0.000	        1	Delegate/convolution_2d 110 -> relu 111:60
+	          convolution_2d 112 -> relu 113	    0.229	    0.229	  3.362%	 88.813%	     0.000	        1	Delegate/convolution_2d 112 -> relu 113:61
+	convolution_2d 114 -> add 115 -> relu 116	    0.127	    0.128	  1.876%	 90.689%	     0.000	        1	Delegate/convolution_2d 114 -> add 115 -> relu 116:62
+	          convolution_2d 117 -> relu 118	    0.107	    0.107	  1.568%	 92.257%	     0.000	        1	Delegate/convolution_2d 117 -> relu 118:63
+	          convolution_2d 119 -> relu 120	    0.227	    0.229	  3.356%	 95.613%	     0.000	        1	Delegate/convolution_2d 119 -> relu 120:64
+	convolution_2d 121 -> add 122 -> relu 123	    0.123	    0.123	  1.799%	 97.412%	     0.000	        1	Delegate/convolution_2d 121 -> add 122 -> relu 123:65
+	                                mean 124	    0.012	    0.012	  0.176%	 97.588%	     0.000	        1	Delegate/mean 124:66
+	                     fully_connected 125	    0.165	    0.165	  2.412%	100.000%	     0.000	        1	Delegate/fully_connected 125:67
+
+============================== Top by Computation Time ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	          convolution_2d 104 -> relu 105	    0.238	    0.238	  3.485%	  3.485%	     0.000	        1	Delegate/convolution_2d 104 -> relu 105:57
+	convolution_2d 107 -> add 108 -> relu 109	    0.227	    0.230	  3.370%	  6.855%	     0.000	        1	Delegate/convolution_2d 107 -> add 108 -> relu 109:59
+	          convolution_2d 112 -> relu 113	    0.229	    0.229	  3.362%	 10.217%	     0.000	        1	Delegate/convolution_2d 112 -> relu 113:61
+	          convolution_2d 119 -> relu 120	    0.227	    0.229	  3.356%	 13.572%	     0.000	        1	Delegate/convolution_2d 119 -> relu 120:64
+	            convolution_2d 60 -> relu 61	    0.225	    0.226	  3.309%	 16.881%	     0.000	        1	Delegate/convolution_2d 60 -> relu 61:38
+	            convolution_2d 30 -> relu 31	    0.213	    0.213	  3.118%	 19.999%	     0.000	        1	Delegate/convolution_2d 30 -> relu 31:19
+	            convolution_2d 89 -> relu 90	    0.208	    0.209	  3.066%	 23.065%	     0.000	        1	Delegate/convolution_2d 89 -> relu 90:51
+	            convolution_2d 68 -> relu 69	    0.208	    0.209	  3.057%	 26.122%	     0.000	        1	Delegate/convolution_2d 68 -> relu 69:42
+	            convolution_2d 96 -> relu 97	    0.208	    0.208	  3.054%	 29.176%	     0.000	        1	Delegate/convolution_2d 96 -> relu 97:54
+	            convolution_2d 75 -> relu 76	    0.207	    0.208	  3.054%	 32.229%	     0.000	        1	Delegate/convolution_2d 75 -> relu 76:45
+
+Number of nodes executed: 68
+============================== Summary by node type ==============================
+	                             [Node type]	  [count]	  [avg ms]	    [avg %]	    [cdf %]	  [mem KB]	[times called]
+	          convolution_2d 104 -> relu 105	        1	     0.237	     3.487%	     3.487%	     0.000	        1
+	convolution_2d 107 -> add 108 -> relu 109	        1	     0.230	     3.384%	     6.871%	     0.000	        1
+	          convolution_2d 119 -> relu 120	        1	     0.229	     3.369%	    10.240%	     0.000	        1
+	          convolution_2d 112 -> relu 113	        1	     0.229	     3.369%	    13.609%	     0.000	        1
+	            convolution_2d 60 -> relu 61	        1	     0.225	     3.310%	    16.919%	     0.000	        1
+	            convolution_2d 30 -> relu 31	        1	     0.212	     3.119%	    20.038%	     0.000	        1
+	            convolution_2d 89 -> relu 90	        1	     0.209	     3.075%	    23.113%	     0.000	        1
+	            convolution_2d 96 -> relu 97	        1	     0.208	     3.060%	    26.173%	     0.000	        1
+	            convolution_2d 82 -> relu 83	        1	     0.208	     3.060%	    29.233%	     0.000	        1
+	            convolution_2d 75 -> relu 76	        1	     0.208	     3.060%	    32.294%	     0.000	        1
+	            convolution_2d 68 -> relu 69	        1	     0.208	     3.060%	    35.354%	     0.000	        1
+	              convolution_2d 1 -> relu 2	        1	     0.194	     2.854%	    38.208%	     0.000	        1
+	          convolution_2d 101 -> relu 102	        1	     0.192	     2.825%	    41.033%	     0.000	        1
+	  convolution_2d 63 -> add 64 -> relu 65	        1	     0.180	     2.648%	    43.681%	     0.000	        1
+	                     fully_connected 125	        1	     0.164	     2.413%	    46.094%	     0.000	        1
+	  convolution_2d 33 -> add 34 -> relu 35	        1	     0.147	     2.163%	    48.257%	     0.000	        1
+	            convolution_2d 57 -> relu 58	        1	     0.134	     1.971%	    50.228%	     0.000	        1
+	convolution_2d 114 -> add 115 -> relu 116	        1	     0.128	     1.883%	    52.111%	     0.000	        1
+	            convolution_2d 27 -> relu 28	        1	     0.127	     1.868%	    53.980%	     0.000	        1
+	convolution_2d 121 -> add 122 -> relu 123	        1	     0.122	     1.795%	    55.775%	     0.000	        1
+	                      convolution_2d 106	        1	     0.121	     1.780%	    57.555%	     0.000	        1
+	          convolution_2d 110 -> relu 111	        1	     0.110	     1.618%	    59.173%	     0.000	        1
+	          convolution_2d 117 -> relu 118	        1	     0.107	     1.574%	    60.747%	     0.000	        1
+	            convolution_2d 36 -> relu 37	        1	     0.097	     1.427%	    62.174%	     0.000	        1
+	            convolution_2d 66 -> relu 67	        1	     0.095	     1.398%	    63.572%	     0.000	        1
+	            convolution_2d 50 -> relu 51	        1	     0.095	     1.398%	    64.970%	     0.000	        1
+	            convolution_2d 43 -> relu 44	        1	     0.095	     1.398%	    66.368%	     0.000	        1
+	            convolution_2d 80 -> relu 81	        1	     0.094	     1.383%	    67.750%	     0.000	        1
+	  convolution_2d 17 -> add 18 -> relu 19	        1	     0.094	     1.383%	    69.133%	     0.000	        1
+	            convolution_2d 87 -> relu 88	        1	     0.093	     1.368%	    70.502%	     0.000	        1
+	            convolution_2d 73 -> relu 74	        1	     0.093	     1.368%	    71.870%	     0.000	        1
+	            convolution_2d 94 -> relu 95	        1	     0.092	     1.354%	    73.223%	     0.000	        1
+	  convolution_2d 10 -> add 11 -> relu 12	        1	     0.090	     1.324%	    74.548%	     0.000	        1
+	  convolution_2d 24 -> add 25 -> relu 26	        1	     0.089	     1.309%	    75.857%	     0.000	        1
+	 convolution_2d 98 -> add 99 -> relu 100	        1	     0.078	     1.148%	    77.005%	     0.000	        1
+	  convolution_2d 91 -> add 92 -> relu 93	        1	     0.078	     1.148%	    78.152%	     0.000	        1
+	  convolution_2d 84 -> add 85 -> relu 86	        1	     0.078	     1.148%	    79.300%	     0.000	        1
+	  convolution_2d 70 -> add 71 -> relu 72	        1	     0.078	     1.148%	    80.447%	     0.000	        1
+	  convolution_2d 77 -> add 78 -> relu 79	        1	     0.077	     1.133%	    81.580%	     0.000	        1
+	                       convolution_2d 62	        1	     0.076	     1.118%	    82.698%	     0.000	        1
+	  convolution_2d 47 -> add 48 -> relu 49	        1	     0.076	     1.118%	    83.816%	     0.000	        1
+	  convolution_2d 40 -> add 41 -> relu 42	        1	     0.076	     1.118%	    84.935%	     0.000	        1
+	  convolution_2d 54 -> add 55 -> relu 56	        1	     0.075	     1.103%	    86.038%	     0.000	        1
+	            convolution_2d 13 -> relu 14	        1	     0.074	     1.089%	    87.127%	     0.000	        1
+	            convolution_2d 20 -> relu 21	        1	     0.072	     1.059%	    88.186%	     0.000	        1
+	                       convolution_2d 32	        1	     0.068	     1.000%	    89.186%	     0.000	        1
+	                        convolution_2d 9	        1	     0.065	     0.956%	    90.143%	     0.000	        1
+	         convolution_winograd_4x4_6x6 38	        1	     0.062	     0.912%	    91.055%	     0.000	        1
+	         convolution_winograd_4x4_6x6 52	        1	     0.060	     0.883%	    91.938%	     0.000	        1
+	         convolution_winograd_4x4_6x6 45	        1	     0.060	     0.883%	    92.820%	     0.000	        1
+	         convolution_winograd_4x4_6x6 15	        1	     0.060	     0.883%	    93.703%	     0.000	        1
+	          convolution_winograd_4x4_6x6 7	        1	     0.055	     0.809%	    94.512%	     0.000	        1
+	         convolution_winograd_4x4_6x6 22	        1	     0.054	     0.794%	    95.307%	     0.000	        1
+	                            pooling_2d 4	        1	     0.032	     0.471%	    95.778%	     0.000	        1
+	                    winograd_4x4_to_36 7	        1	     0.027	     0.397%	    96.175%	     0.000	        1
+	                   winograd_4x4_to_36 15	        1	     0.025	     0.368%	    96.543%	     0.000	        1
+	              convolution_2d 5 -> relu 6	        1	     0.025	     0.368%	    96.910%	     0.000	        1
+	                   winograd_4x4_to_36 38	        1	     0.024	     0.353%	    97.264%	     0.000	        1
+	                   winograd_4x4_to_36 22	        1	     0.024	     0.353%	    97.617%	     0.000	        1
+	          winograd_36_to_4x4 7 -> relu 8	        1	     0.023	     0.338%	    97.955%	     0.000	        1
+	        winograd_36_to_4x4 22 -> relu 23	        1	     0.022	     0.324%	    98.279%	     0.000	        1
+	                   winograd_4x4_to_36 52	        1	     0.021	     0.309%	    98.588%	     0.000	        1
+	                   winograd_4x4_to_36 45	        1	     0.020	     0.294%	    98.882%	     0.000	        1
+	        winograd_36_to_4x4 15 -> relu 16	        1	     0.019	     0.280%	    99.161%	     0.000	        1
+	        winograd_36_to_4x4 38 -> relu 39	        1	     0.016	     0.235%	    99.397%	     0.000	        1
+	        winograd_36_to_4x4 45 -> relu 46	        1	     0.015	     0.221%	    99.618%	     0.000	        1
+	        winograd_36_to_4x4 52 -> relu 53	        1	     0.014	     0.206%	    99.823%	     0.000	        1
+	                                mean 124	        1	     0.012	     0.177%	   100.000%	     0.000	        1
+
+Timings (microseconds): count=5 first=6811 curr=6811 min=6811 max=6859 avg=6824.2 std=17
+Memory (bytes): count=0
+68 nodes observed
+
+
+
