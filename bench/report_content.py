@@ -93,10 +93,13 @@ def verdict(ctx):
     et_slower = sum(1 for v in e.values() if v < 1)
     cpu_txt, where = "", "Run it on OpenCL with image memory."
     c = [f.cpu_lat("mnn_cpu", m) for m in small_models]
-    if all(c) and all(c[i] < f.best_gpu(m) for i, m in enumerate(small_models)):
-        where = "Run large networks on its OpenCL backend with image memory and small ones on its CPU backend."
-        cpu_txt = (f" MNN's CPU backend closes that gap: at {c[0]:.1f} and {c[1]:.1f} ms on four cores it runs both MobileNets faster than "
-                   f"every GPU configuration measured, at a cost of about {f.cpu_lat('mnn_cpu', m2, 'cpu_ms'):.0f} ms of CPU time per inference.")
+    bg = [f.best_gpu(m) for m in small_models]
+    # small-model GPU latency moves by about 15% between sessions, so only claim parity, with both numbers shown
+    if all(c) and all(c[i] <= 1.15 * bg[i] for i in range(len(c))):
+        where = "Run large networks on its OpenCL backend with image memory; small ones can stay on its CPU backend."
+        cpu_txt = (f" MNN's CPU backend closes that gap: at {c[0]:.1f} and {c[1]:.1f} ms on four cores it is on a par with or faster than "
+                   f"the fastest GPU configuration on both MobileNets ({bg[0]:.1f} and {bg[1]:.1f} ms), at a cost of about "
+                   f"{f.cpu_lat('mnn_cpu', m2, 'cpu_ms'):.0f} ms of CPU time per inference.")
     return f"""
 <p><b>Stay on MNN.</b> {where}
 One framework is faster on the GPU, LiteRT on OpenCL, but not by enough to pay for a migration.

@@ -94,11 +94,11 @@ table.feat td{min-width:190px}
 <p class="byline">CNN inference on Galaxy Z Flip7 (Exynos 2500) · measured 2026-12-08 · upstream releases, built from source</p>
 
 <section class="verdict" id="verdict">
-<p><b>Stay on MNN.</b> Run large networks on its OpenCL backend with image memory and small ones on its CPU backend.
+<p><b>Stay on MNN.</b> Run large networks on its OpenCL backend with image memory; small ones can stay on its CPU backend.
 One framework is faster on the GPU, LiteRT on OpenCL, but not by enough to pay for a migration.
 Timed the same way as MNN, LiteRT's GPU delegate is 1.3× faster on the U-Net and 1.3× on ResNet-50, while MNN is ahead on the super-resolution network (14.7 ms against 15.9 ms).</p>
 <p>On the MobileNets LiteRT's GPU path is 2.1× to 3.6× faster than MNN's, because MNN loses to host-side CPU overhead there
-(8.4 ms of CPU per MobileNetV2 inference against 1.8 ms), not to slower kernels. MNN's CPU backend closes that gap: at 2.9 and 2.5 ms on four cores it runs both MobileNets faster than every GPU configuration measured, at a cost of about 11 ms of CPU time per inference.</p>
+(8.4 ms of CPU per MobileNetV2 inference against 1.8 ms), not to slower kernels. MNN's CPU backend closes that gap: at 2.9 and 2.5 ms on four cores it is on a par with or faster than the fastest GPU configuration on both MobileNets (3.3 and 3.4 ms), at a cost of about 11 ms of CPU time per inference.</p>
 <p>If a 33% gain on U-Net-class networks, or running small models on the GPU with little CPU, is worth a migration,
 the framework to prototype is LiteRT CompiledModel: as fast as the GPU delegate, actively developed, with a documented route for custom GPU ops and an external-buffer API.
 That migration would redo the zero-copy and custom-op work already in MNN.</p>

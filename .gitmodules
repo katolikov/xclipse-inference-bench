@@ -2,15 +2,19 @@
 	path = frameworks/MNN
 	url = https://github.com/alibaba/MNN.git
 	shallow = true
+	ignore = dirty
 [submodule "frameworks/ncnn"]
 	path = frameworks/ncnn
 	url = https://github.com/Tencent/ncnn.git
 	shallow = true
+	ignore = dirty
 [submodule "frameworks/executorch"]
 	path = frameworks/executorch
 	url = https://github.com/pytorch/executorch.git
 	shallow = true
+	ignore = dirty
 [submodule "frameworks/LiteRT"]
 	path = frameworks/LiteRT
 	url = https://github.com/google-ai-edge/LiteRT.git
 	shallow = true
+	ignore = dirty
