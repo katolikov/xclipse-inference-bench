@@ -8,6 +8,7 @@ Inputs (all under results/):
   profiles.json     per-kernel GPU-time summary from parse_profiles.py (optional)
   device.json       facts about the phone from device_info.py
   protocol.json     thermal gate limits, round counts and loop lengths used (written by run.sh)
+  state_check.jsonl screen-on against screen-off spot check from state_check.py (optional)
 Prose, feature matrices and device facts come from report_content.py.
 
 Usage: make_report.py <results_dir> <out_html>
@@ -68,8 +69,9 @@ def bar_chart(model, rows, max_ms, validation):
     for cfg, s in rows:
         w = 100.0 * s["latency_ms"] / max_ms
         v = validation.get(f"{cfg}|{model}", {})
-        wrong = "cosine" in v and v["cosine"] < 0.998
-        flag = ' <span class="chip bad">✗ wrong output</span>' if wrong else ""
+        flag = ""
+        if v and not C.output_ok(v):
+            flag = f' <span class="chip bad">✗ {"wrong output" if "cosine" in v else "output not checked"}</span>'
         tip = (f"{LABEL[cfg]}: {s['latency_ms']:.2f} ms median of {s['rounds_ok']} rounds "
                f"({s['latency_min']:.2f}–{s['latency_max']:.2f}); GPU {fmt(s.get('gpu_clock_mhz'), 0)} MHz, "
                f"{fmt(s.get('gpu_busy_pct'), 0)}% busy; CPU {fmt(s.get('cpu_ms'), 2)} ms per inference")
@@ -93,7 +95,7 @@ def model_table(model, rows, validation):
     for cfg, s in rows:
         v = validation.get(f"{cfg}|{model}", {})
         if "cosine" in v:
-            ok = v["cosine"] >= 0.999 and not v.get("nan_inf")
+            ok = C.output_ok(v)
             cos = f'<span class="chip {"ok" if ok else "bad"}">{"✓" if ok else "✗"} {v["cosine"]:.5f}</span>'
         elif v.get("error"):
             cos = '<span class="chip bad">✗ no output</span>'
@@ -116,13 +118,11 @@ def results_section(summary, validation, configs):
     for model in summary["models"]:
         rows = [(c, summary["summary"][f"{c}|{model}"]) for c in configs
                 if summary["summary"].get(f"{c}|{model}", {}).get("latency_ms") is not None]
-        failed = [c for c in configs if f"{c}|{model}" in summary["summary"]
-                  and summary["summary"][f"{c}|{model}"].get("latency_ms") is None]
+        # a pair with no latency failed in its session or already in calibration: say so, never drop it silently
+        failed = [c for c in configs if summary["summary"].get(f"{c}|{model}", {}).get("latency_ms") is None]
         rows.sort(key=lambda r: r[1]["latency_ms"])
-        if not rows:
-            continue
         name, desc = MODEL_INFO[model]
-        max_ms = max(r[1]["latency_ms"] for r in rows)
+        max_ms = max((r[1]["latency_ms"] for r in rows), default=1.0)
         note = ""
         if failed:
             note = "<p class='note'>Did not run: " + ", ".join(esc(LABEL[c]) for c in failed) + ".</p>"
@@ -166,10 +166,13 @@ def main():
     profiles = json.loads((res / "profiles.json").read_text()) if (res / "profiles.json").exists() else {}
     device = json.loads((res / "device.json").read_text()) if (res / "device.json").exists() else {}
     protocol = json.loads((res / "protocol.json").read_text()) if (res / "protocol.json").exists() else {}
+    state_check = ([json.loads(l) for l in (res / "state_check.jsonl").read_text().splitlines() if l.strip()]
+                   if (res / "state_check.jsonl").exists() else [])
     order = list(LABEL)  # fixed display order: MNN, ncnn, ExecuTorch, LiteRT
-    summary["configs"] = sorted(summary["configs"], key=order.index)
+    # configurations the session was asked to run (protocol.json) stay listed even when none of their runs succeeded
+    summary["configs"] = sorted(set(summary["configs"]) | {c for c in protocol.get("gpu_configs", []) if c in LABEL}, key=order.index)
     if cpu:
-        cpu["configs"] = sorted(cpu["configs"], key=order.index)
+        cpu["configs"] = sorted(set(cpu["configs"]) | {c for c in protocol.get("cpu_configs", []) if c in LABEL}, key=order.index)
     gpu_cfgs = summary["configs"]
     ctx = dict(
         results=results_section(summary, validation, gpu_cfgs),
@@ -179,7 +182,13 @@ def main():
         clock_matrix=overview_table(summary, gpu_cfgs, "gpu_clock_mhz", 0, mark=False),
         cpu_backend_matrix=overview_table(cpu, cpu["configs"], "latency_ms", 1) if cpu else "",
         cpu_cores_matrix=overview_table(cpu, cpu["configs"], "cpu_cores", 1, mark=False) if cpu else "",
+        # CPU clock columns exist only in sessions recorded with the CPU clock sampler
+        cpu_clock_matrix=(overview_table(summary, gpu_cfgs, "cpu_clock_pct", 0, mark=False)
+                          if any(v.get("cpu_clock_pct") is not None for v in summary["summary"].values()) else ""),
+        cpu_backend_clock_matrix=(overview_table(cpu, cpu["configs"], "cpu_clock_pct", 0, mark=False)
+                                  if cpu and any(v.get("cpu_clock_pct") is not None for v in cpu["summary"].values()) else ""),
         summary=summary, cpu=cpu, validation=validation, profiles=profiles, device=device, protocol=protocol,
+        state_check=state_check,
         LABEL=LABEL, MODEL_INFO=MODEL_INFO, fmt=fmt, esc=esc, fam=fam,
     )
     out.parent.mkdir(parents=True, exist_ok=True)

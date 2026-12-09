@@ -12,6 +12,8 @@ Per pair, across rounds:
                       the key keeps its name on other phones)
                       (an estimate of kernel cost that removes the governor's frequency choice)
   cpu_ms              process CPU time per inference = CPU utilisation x latency
+  cpu_clock_pct       clock of the core the benchmark's main thread ran on, % of that core's maximum
+                      (cpu_clock_mhz is the same in MHz; both are absent in sessions recorded before the sampler had it)
 
 Usage: analyze.py results/runs.jsonl [more.jsonl ...] [--json results/summary.json]
 """
@@ -54,10 +56,13 @@ def main():
                 gpu_busy_ms=med([x.get("gpu_busy_ms_per_inf") for x in steady]),
                 cpu_ms=med([x.get("cpu_ms_per_inf") for x in steady]),
                 cpu_cores=med([x.get("cpu_util_cores") for x in steady]),
+                cpu_clock_mhz=med([x.get("cpu_clock_main_mhz") for x in steady]),
+                cpu_clock_pct=med([x.get("cpu_clock_main_pct") for x in steady]),
                 start_gpu_c=med([r["pre"]["gpu"] for r in ok]),
                 peak_gpu_c=med([r.get("gpu_temp_max_c") for r in ok]),
                 loops=ok[0]["loops"], warmup=ok[0]["warmup"],
                 delegated_nodes=ok[0].get("delegated_nodes"),
+                affinity=sorted({a for r in ok for a in (r.get("affinity") or [])}) or None,
             )
             norm = [x["gpu_busy_ms_per_inf"] * x["gpu_clock_on_mean_mhz"] / a.top_mhz for x in steady
                     if x.get("gpu_busy_ms_per_inf") is not None and x.get("gpu_clock_on_mean_mhz")]
@@ -88,6 +93,7 @@ def main():
     table("GPU busy time per inference, ms", "gpu_busy_ms")
     table("GPU busy time per inference scaled to 999 MHz, ms", "gpu_ms_at_999")
     table("process CPU time per inference, ms", "cpu_ms")
+    table("CPU clock on the main thread's core, % of its maximum", "cpu_clock_pct", "%.0f")
 
     # fairness diagnostics
     ok = [r for r in runs if r.get("ok")]
@@ -107,7 +113,10 @@ def main():
         if s.get("rounds_ok", 0) >= 2:
             s["spread_pct"] = round(100.0 * (s["latency_max"] - s["latency_min"]) / s["latency_ms"], 1)
             spreads.append(s["spread_pct"])
+    loop_s = sorted(r.get("n_timed", r["loops"]) * r["avg_ms"] / 1000.0 for r in ok)  # length of the measured loops
     fairness = dict(
+        loop_s_min=round(loop_s[0], 1) if loop_s else None, loop_s_med=round(st.median(loop_s), 1) if loop_s else None,
+        loop_s_max=round(loop_s[-1], 1) if loop_s else None,
         runs=len(runs), failed=len(runs) - len(ok), gate_timeouts=sum(1 for r in runs if r.get("gate_timed_out")),
         start_min=min(r["pre"]["gpu"] for r in runs), start_max=max(r["pre"]["gpu"] for r in runs),
         start_med=st.median(r["pre"]["gpu"] for r in runs),

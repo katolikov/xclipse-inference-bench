@@ -1,11 +1,14 @@
 """Derive benchncnn_real.cpp from ncnn's stock benchmark/benchncnn.cpp.
 
-Stock benchncnn loads only the .param and fills every weight with zeros. This adds four
+Stock benchncnn loads only the .param and fills every weight with zeros. This adds five
 optional key=value arguments and changes nothing else (same options, same timed loop):
-  bin=<file>     load real weights instead of zeros
-  in=<file>      raw float32 CHW input instead of the constant 0.01 fill
-  out=<file>     after timing, run once more and dump the first output as raw float32 CHW
-  warmup=<n>     warm-up iteration count (stock: 8 on CPU, 10 on Vulkan)
+  bin=<file>        load real weights instead of zeros
+  in=<file>         raw float32 CHW input instead of the constant 0.01 fill
+  out=<file>        after timing, run once more and dump the first output as raw float32 CHW
+  warmup=<n>        warm-up iteration count (stock: 8 on CPU, 10 on Vulkan)
+  affinity=inherit  keep the CPU affinity the process was started with. Stock benchncnn calls
+                    set_cpu_powersave(), which with powersave=0 re-pins every thread to all
+                    cores and so undoes an outer taskset.
 
 Usage: make_benchncnn_real.py <stock benchncnn.cpp> <output .cpp>
 """
@@ -25,7 +28,8 @@ sub("static int g_loop_count = 4;",
     "static const char* g_bin_path = 0;\n"
     "static const char* g_in_path = 0;\n"
     "static const char* g_out_path = 0;\n"
-    "static int g_warmup_override = -1;")
+    "static int g_warmup_override = -1;\n"
+    "static int g_keep_affinity = 0;")
 
 sub("    DataReaderFromEmpty dr;\n    net.load_model(dr);",
     "    if (g_bin_path)\n    {\n        if (net.load_model(g_bin_path) != 0)\n        {\n"
@@ -59,10 +63,11 @@ sub("        if (strcmp(key, \"shape\") == 0)\n            inputs = parse_shape_
     "        if (strcmp(key, \"bin\") == 0)\n            g_bin_path = value;\n"
     "        if (strcmp(key, \"in\") == 0)\n            g_in_path = value;\n"
     "        if (strcmp(key, \"out\") == 0)\n            g_out_path = value;\n"
-    "        if (strcmp(key, \"warmup\") == 0)\n            g_warmup_override = atoi(value);")
+    "        if (strcmp(key, \"warmup\") == 0)\n            g_warmup_override = atoi(value);\n"
+    "        if (strcmp(key, \"affinity\") == 0)\n            g_keep_affinity = strcmp(value, \"inherit\") == 0;")
 
 sub("    ncnn::set_cpu_powersave(powersave);",
     "    if (g_warmup_override >= 0)\n        g_warmup_loop_count = g_warmup_override;\n\n"
-    "    ncnn::set_cpu_powersave(powersave);")
+    "    if (!g_keep_affinity)\n        ncnn::set_cpu_powersave(powersave);")
 
 open(sys.argv[2], "w").write(src)

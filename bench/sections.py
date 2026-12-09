@@ -19,13 +19,13 @@ DEVICE = [
 
 METHOD = """
 <ul>
-<li><b>Same models, same weights.</b> Five CNNs are exported once from PyTorch; every framework converts those exact weights. Each framework's output on the phone is compared with the PyTorch result before any timing is trusted.</li>
+<li><b>Same models, same weights.</b> Five CNNs are exported once from PyTorch; every framework converts those exact weights. The three classifiers carry torchvision's pretrained ImageNet weights. The U-Net and the super-resolution network are untrained: seeded random weights, scaled so activations stay inside the FP16 range. Each framework's output on the phone is compared with the PyTorch result on one fixed input (seeded noise).</li>
 <li><b>Each framework's own benchmark tool</b>, built from its release tag with the same NDK, ABI, API level and build type.</li>
-<li><b>Same CPU cores.</b> Every process is pinned to the four fastest cores ({cores}).</li>
+<li><b>Same CPU cores.</b> Every benchmark process is started pinned to {cores}: {which}.{affinity} The sampling loop that reads the counters runs on the remaining cores.</li>
 <li><b>Thermal gate.</b> A run starts only when the GPU sensor is at or below {gate_gpu:.0f} °C, the AP at or below {gate_ap:.0f} °C, the skin sensor at or below {gate_skin:.0f} °C and Android reports thermal status 0.</li>
 <li><b>Randomised, interleaved order.</b> Each round runs every (configuration, model) pair once in a shuffled order, so no framework always runs first or on a warmer phone. Results are the median of the rounds.</li>
-<li><b>Equal measuring time.</b> Loop counts are set per pair so that each warms up for about {warm_s:g} s and measures for about {loop_s:g} s, long enough for the GPU frequency governor to settle. This session ran {rounds} GPU round(s) and {cpu_rounds} CPU round(s).</li>
-<li><b>Counters recorded on every run</b>, about every 100 ms: GPU clock, GPU busy %, GPU temperature and the process CPU time, all read from files the phone already exposes.</li>
+<li><b>Comparable measuring time.</b> Loop counts are set per pair from its latest measured latency, aiming at about {warm_s:g} s of warm-up and {loop_s:g} s of measurement, long enough for the GPU frequency governor to settle. The first estimate comes from a short calibration run, so loops differ in length; the session record gives the range reached. This session ran {rounds} GPU round(s) and {cpu_rounds} CPU round(s).</li>
+<li><b>Counters recorded on every run</b>, about every 150 ms: GPU clock, GPU busy %, GPU temperature, the clock of the pinned CPU cores and the process CPU time, all read from files the phone already exposes.</li>
 </ul>
 """
 
@@ -44,12 +44,16 @@ METRICS = """
 CAVEATS = """
 <ul>
 <li><b>Timed regions are close but not identical.</b> All tools time input upload, inference and a blocking GPU sync. All also time output readback, except LiteRT CompiledModel's <code>run_model</code>, which leaves the output on the GPU. Its latency is therefore slightly flattering.</li>
-<li><b>Warm-up.</b> ExecuTorch's runner has no warm-up flag, so the first iterations are dropped from its per-iteration log. LiteRT's <code>run_model</code> prints only an average, so only its first iteration can be removed.</li>
-<li><b>ncnn</b> is measured with <code>benchncnn</code> plus a small patch that loads the real weights and input; the stock tool runs with all-zero weights. Its options and timing loop are unchanged.</li>
+<li><b>Warm-up.</b> ExecuTorch's runner has no warm-up flag, so the first iterations are dropped from its per-iteration log. LiteRT's <code>run_model</code> prints only an average, so only its first iteration can be removed and its figure still contains the iterations the other tools discard as warm-up.</li>
+<li><b>Input data in timed runs.</b> ncnn and ExecuTorch are timed on the fixed validation input. LiteRT's two tools fill the input with random values and MNN's <code>benchmark.out</code> uploads an uninitialised buffer. Validation uses the same fixed input for every framework.</li>
+<li><b>Validation is one input per model.</b> It shows numerical agreement with PyTorch on that input, not accuracy on a dataset, and for the two untrained networks it says nothing about image quality.</li>
+<li><b>ncnn</b> is measured with <code>benchncnn</code> plus a small patch that loads the real weights and input and keeps the CPU mask the process was started with. The stock tool runs with all-zero weights and re-pins its threads to all cores. Its options and timing loop are unchanged.</li>
 <li><b>MNN is upstream 3.6.2</b>, not the team's fork. OpenCL uses the tool's default tuning mode (WIDE) with no cache file.</li>
-<li><b>Display state</b> was left as found and recorded per run; it was not changed by the benchmark.</li>
+<li><b>Phone state: command-line processes on an idle phone.</b> The display is left as found and its state is recorded for every run (see the session record under the latency table). The tools run as shell processes, without the scheduling boost a foreground app gets. With the screen off the GPU serves only the benchmark, which suits GPU-bound networks. Small models and CPU backends depend on the phone's power state, though: on the reference phone their latency, GPU clock and thread use changed when the screen was held on. Where that spot check was recorded for this phone it is shown under "Screen on against screen off" below.</li>
+<li><b>The GPU clock is the governor's choice.</b> No run sets it. A backend whose GPU load sits near the governor's threshold can be granted the top clock in one run and a lower one in the next, so its latency moves more than its kernels do. The GPU clock table and the range next to each median show where that happened; the spot checks below repeat some pairs under other conditions.</li>
 <li><b>One phone, one driver version.</b> Numbers describe this device, not Xclipse GPUs in general.</li>
-<li><b>Profiling runs are separate.</b> Profiler builds add overhead and their GPU clock is not controlled, so per-kernel times show the split between kernels, not latency.</li>
+<li><b>Not measured.</b> Start-up cost (model load, shader or kernel compilation, MNN's OpenCL tuning, which runs on every start here because no cache file is used), memory use, energy, quantised models and batch sizes above one. Custom-op and zero-copy entries in the feature tables come from reading the sources; none of those paths was built or run.</li>
+<li><b>Profiling runs are separate.</b> Profiler builds add overhead and their GPU clock is not controlled, so per-kernel times show the split between kernels, not latency. ncnn's profile comes from its stock <code>benchncnn</code>, which runs with all-zero weights and a constant input.</li>
 </ul>
 """
 
@@ -72,6 +76,8 @@ FILES = """
 <tr><td><code>bench/validate.py</code>, <code>profile_pass.sh</code>, <code>parse_profiles.py</code>, <code>analyze.py</code></td><td>Output validation, the built-in profiler pass and the aggregation.</td></tr>
 <tr><td><code>results/device.json</code>, <code>runs.jsonl</code>, <code>runs_cpu.jsonl</code></td><td>One record per run, with temperatures, GPU clock samples and the tool's output.</td></tr>
 <tr><td><code>results/validation.json</code>, <code>profiles.json</code>, <code>profiles/</code></td><td>Numerical comparison with PyTorch; profiler summaries and raw profiler output.</td></tr>
+<tr><td><code>bench/state_check.py</code>, <code>results/state_check.jsonl</code></td><td>Optional spot checks: a few pairs measured with the screen off, with it held on, and pinned to the four fastest cores.</td></tr>
+<tr><td><code>results/export_et.log</code>, <code>export_litert.log</code></td><td>Converter logs of the ExecuTorch and LiteRT exports: which nodes were delegated to the GPU.</td></tr>
 <tr><td><code>research/*.md</code></td><td>Source audits of MNN, ncnn, ExecuTorch, LiteRT, TNN and Arm Compute Library, with <code>file:line</code> evidence.</td></tr>
 </table></div>
 """
@@ -114,31 +120,133 @@ def validation_summary(ctx):
     val, label, info = ctx["validation"], ctx["LABEL"], ctx["MODEL_INFO"]
     if not val:
         return "<p>Validation data not available.</p>"
-    total = len(val)
-    bad = [(k, v) for k, v in val.items() if not ("cosine" in v and v["cosine"] >= 0.998 and not v.get("nan_inf"))]
-    worst_ok = min(v["cosine"] for v in val.values() if "cosine" in v and v["cosine"] >= 0.998)
-    out = [f"<p><b>{total - len(bad)} of {total}</b> (configuration, model) outputs match the PyTorch FP32 reference "
-           f"(cosine similarity ≥ 0.998, lowest passing value {worst_ok:.4f}, no NaN or Inf; classifiers agree on top-1 and top-5). "
-           f"FP16 backends differ from the reference by rounding only.</p>"]
+
+    def who(k):
+        c, m = k.split("|")
+        return f"{label.get(c, c)} on {info[m][0]}"
+
+    ref_gpu = "Xclipse 950" in C.gpu_name(ctx)  # the written diagnoses below were made on that GPU only
+    good = {k: v for k, v in val.items() if C.output_ok(v)}
+    bad = [(k, v) for k, v in val.items() if k not in good]
+    out = [f"<p><b>{len(good)} of {len(val)}</b> (configuration, model) outputs match the PyTorch FP32 reference. "
+           f"The pass line is cosine similarity ≥ {C.COS_MIN} with no NaN or Inf and, for classifiers, the same top-1 class. "
+           "Each output is checked once, on one fixed input."]
+    if good:
+        low = min(good, key=lambda k: good[k]["cosine"])
+        exact = {k: v for k, v in good.items() if v["rel_rms_err"] < 1e-3}   # FP32 paths
+        half = {k: v for k, v in good.items() if k not in exact}             # half-precision paths
+        out.append(f" The lowest passing cosine is {good[low]['cosine']:.4f} ({ctx['esc'](who(low))}).")
+        if exact:
+            out.append(f" {len(exact)} outputs come from FP32 paths and agree to a relative RMS error of "
+                       f"{max(v['rel_rms_err'] for v in exact.values()):.0e} or better.")
+        if half:
+            worst = max(half, key=lambda k: half[k]["rel_rms_err"])
+            out.append(f" {len(half)} come from half-precision paths and differ by {100 * min(v['rel_rms_err'] for v in half.values()):.1f}% "
+                       f"to {100 * half[worst]['rel_rms_err']:.1f}% relative RMS error (largest: {ctx['esc'](who(worst))}).")
+        top5 = [v["top5_overlap"] for v in good.values() if "top5_overlap" in v]
+        if top5:
+            out.append(f" Passing classifier outputs share {'all five' if min(top5) == 5 else f'{min(top5)} to 5'} of the reference top-5 classes.")
+    out.append("</p>")
     if bad:
+        def cos(v):
+            return f"✗ {v['cosine']:.4f}" if "cosine" in v else "✗ no output"
+
+        def found(k, v):
+            if "cosine" not in v:
+                return v.get("error", "no result")
+            return (C.VALIDATION_FAIL_NOTES.get(k) if ref_gpu else None) or "Output differs from the PyTorch reference; not diagnosed further."
+
         rows = "".join(
-            f"<tr><td>{ctx['esc'](label[k.split('|')[0]])}</td><td>{ctx['esc'](info[k.split('|')[1]][0])}</td>"
-            f"<td class='n'><span class='chip bad'>✗ {v.get('cosine', float('nan')):.4f}</span></td>"
-            f"<td>{ctx['esc'](C.VALIDATION_FAIL_NOTES.get(k, v.get('error', '')))}</td></tr>" for k, v in bad)
+            f"<tr><td>{ctx['esc'](label.get(k.split('|')[0], k.split('|')[0]))}</td><td>{ctx['esc'](info[k.split('|')[1]][0])}</td>"
+            f"<td class='n'><span class='chip bad'>{cos(v)}</span></td>"
+            f"<td>{ctx['esc'](found(k, v))}</td></tr>" for k, v in bad)
         out.append('<div class="scroll"><table class="data"><tr><th>Configuration</th><th>Model</th>'
                    f'<th class="n">Cosine</th><th>What was found</th></tr>{rows}</table></div>')
     return "".join(out)
 
 
-def fairness_summary(ctx):
-    s = ctx["summary"].get("fairness")
+def fairness_summary(ctx, session="summary"):
+    s = (ctx.get(session) or {}).get("fairness")
     if not s:
         return ""
-    return (f"<p class='note'>Session record: {s['runs']} runs, {s['failed']} failed, {s['gate_timeouts']} started after a gate timeout. "
+    loops = (f"Measured loops lasted {s['loop_s_min']:.1f}–{s['loop_s_max']:.1f} s (median {s['loop_s_med']:.1f} s). "
+             if s.get("loop_s_med") is not None else "")
+    return (f"<p class='note'>Session record: {s['runs']} runs, {s['failed']} failed, {s['gate_timeouts']} started after a gate timeout. {loops}"
             f"GPU temperature at run start: {s['start_min']:.0f}–{s['start_max']:.0f} °C (median {s['start_med']:.0f} °C). "
             f"Thermal status values seen: {s['status']}. Display state: {s['display']}. "
             f"Round-to-round spread of latency: median {s['spread_med']:.1f}%, worst {s['spread_max']:.1f}%. "
             f"Correlation between a run's position in its round and its relative latency: {s['order_corr']:+.2f}.</p>")
+
+
+def state_check(ctx):
+    """Spot checks from state_check.py, when it was run for this phone: screen on against screen off, and
+    pinning to the four fastest cores against the sessions' pinning."""
+    label, info, order = ctx["LABEL"], ctx["MODEL_INFO"], list(ctx["LABEL"])
+    esc = ctx["esc"]
+    by = {}
+    for r in ctx.get("state_check") or []:
+        if r.get("ok") and r.get("avg_ms"):
+            by.setdefault((r["model"], r["config"]), {})[r["state"]] = r
+
+    def pairs_with(state):
+        return sorted((k for k, d in by.items() if state in d and "off" in d),
+                      key=lambda k: (list(info).index(k[0]), order.index(k[1])))
+
+    def is_cpu(c):  # CPU backends: the GPU clock column does not apply
+        return c.endswith("_cpu") or c.endswith("xnnpack")
+
+    def duo(a, b, nd=0):
+        return "–" if a is None or b is None else f"{a:.{nd}f} → {b:.{nd}f}"
+
+    def row(m, c, other, mark="", extra=""):
+        off, alt = by[(m, c)]["off"], by[(m, c)][other]
+        return (f"<tr><td><i class='sw sw-{ctx['fam'](c)}'></i>{esc(label[c])}</td><td>{esc(info[m][0])}</td>"
+                f"<td class='n'>{off['avg_ms']:.1f}</td><td class='n'>{alt['avg_ms']:.1f}{mark}</td>"
+                f"<td class='n'>{100.0 * (alt['avg_ms'] / off['avg_ms'] - 1):+.0f}%</td>"
+                f"<td class='n'>{'–' if is_cpu(c) else duo(off.get('clk'), alt.get('clk'))}</td>"
+                f"<td class='n'>{duo(off.get('cores'), alt.get('cores'), 1)}</td>{extra}</tr>")
+
+    out = []
+    screen = pairs_with("on")
+    if screen:
+        slept = [k for k in screen if by[k]["on"].get("display_end") != "Awake" or by[k]["on"].get("display_start") != "Awake"]
+        rows = "".join(row(m, c, "on", "†" if (m, c) in slept else "",
+                           f"<td class='n'>{duo(by[(m, c)]['off'].get('cpu_clock_pct'), by[(m, c)]['on'].get('cpu_clock_pct'))}</td>")
+                       for m, c in screen)
+        out.append('<h3>Screen on against screen off</h3>'
+                   '<p>A spot check of how much the figures depend on the phone\'s power state. Each pair was measured twice in one sitting with the '
+                   'same runner, thermal gate and loop sizes: with the screen off, as in the sessions above, and with the screen held on by a wake key '
+                   'every second. Holding it on also triggers the phone\'s input boost and puts lock-screen rendering on the GPU, so the second column is '
+                   'not an in-app figure. One run per state.</p>'
+                   '<div class="scroll"><table class="data"><tr><th>Configuration</th><th>Model</th><th class="n">Screen off<br><small>ms</small></th>'
+                   '<th class="n">Screen on<br><small>ms</small></th><th class="n">Change</th><th class="n">GPU clock<br><small>MHz, off → on</small></th>'
+                   '<th class="n">CPU cores busy<br><small>off → on</small></th>'
+                   f'<th class="n">CPU clock<br><small>% of top, off → on</small></th></tr>{rows}</table></div>'
+                   '<p class="note">CPU clock is that of the core the benchmark\'s main thread ran on, as % of that core\'s top clock. '
+                   'A thread that mostly waits for the GPU keeps a low clock, which stretches the CPU share of a GPU backend\'s latency.'
+                   + (" † The screen went off again before this run ended." if slept else "") + '</p>')
+    pin = pairs_with("pin4")
+    if pin:
+        def cores_of(mask):
+            return core_list([i for i in range(64) if int(mask, 16) >> i & 1])
+
+        any_row = by[pin[0]]
+        pinned = ((ctx.get("device") or {}).get("cpu") or {}).get("pinned")
+        session = (cores_of(any_row["off"]["mask"]) if any_row["off"].get("mask") else core_list(pinned) if pinned
+                   else "all cores except the slowest cluster")
+        four = cores_of(any_row["pin4"]["mask"]) if any_row["pin4"].get("mask") else "the four fastest cores"
+        rows = "".join(row(m, c, "pin4", "", "<td>" + esc(", ".join("cpu" + a.replace("-", "–") for a in by[(m, c)]["pin4"].get("affinity") or [])
+                                                          or "–") + "</td>") for m, c in pin)
+        out.append('<h3>Four fastest cores against the sessions\' pinning</h3>'
+                   f'<p>The same spot check for CPU pinning, with the screen off. The sessions pin every process to {session}. '
+                   f'Here it is pinned to the four fastest cores only ({four}), a common choice for phone benchmarks. '
+                   'One run each; paired values read sessions\' pinning → four cores. The last column lists the cores the threads were allowed on '
+                   'in the four-core run, read back from the kernel: a tool that sets its own affinity shows other cores than the ones it was started with.</p>'
+                   '<div class="scroll"><table class="data"><tr><th>Configuration</th><th>Model</th><th class="n">Sessions<br><small>ms</small></th>'
+                   '<th class="n">Four cores<br><small>ms</small></th><th class="n">Change</th>'
+                   '<th class="n">GPU clock<br><small>MHz</small></th><th class="n">CPU cores<br><small>busy</small></th>'
+                   f'<th>Threads<br><small>allowed on</small></th></tr>{rows}</table></div>')
+    return "".join(out)
 
 
 SOC_NAMES = {"s5e9955": "Exynos 2500", "s5e9945": "Exynos 2400", "s5e9925": "Exynos 2200"}
@@ -191,10 +299,47 @@ def byline(ctx):
     return f"CNN inference on {name} ({soc}) · measured {d.get('collected', '')} · upstream releases, built from source"
 
 
+def core_list(cores):
+    """[2, 3, 4, 5, 6, 7, 8, 9] -> 'cpu2–9'; gaps are kept: 'cpu0–1, 6–9'."""
+    cores, runs = sorted(cores), []
+    for c in cores:
+        if runs and c == runs[-1][1] + 1:
+            runs[-1][1] = c
+        else:
+            runs.append([c, c])
+    return "cpu" + ", ".join(str(a) if a == b else f"{a}–{b}" for a, b in runs)
+
+
+def affinity_note(ctx, pinned):
+    """Which configurations ended up with a different thread affinity than the one they were started with."""
+    label = ctx["LABEL"]
+    want = core_list(pinned).replace("cpu", "").replace("–", "-").replace(", ", ",")
+    seen, other = False, {}
+    for session in ("summary", "cpu"):
+        for k, v in ((ctx.get(session) or {}).get("summary") or {}).items():
+            if v.get("affinity"):
+                seen = True
+                diff = [a for a in v["affinity"] if a != want]
+                if diff:
+                    other.setdefault(k.split("|")[0], set()).update(diff)
+    if not seen:
+        return ""
+    if not other:
+        return " The thread affinity of every run was read back and matched."
+    names = "; ".join(f"{label.get(c, c)} ran with cpu{', '.join(sorted(a))}" for c, a in other.items())
+    return (" The thread affinity of every run was read back: some frameworks set their own, so "
+            f"{names}. Every other configuration kept the cores it was started with.")
+
+
 def method(ctx):
     p = ctx.get("protocol") or {}
-    cores = (ctx.get("device") or {}).get("cpu", {}).get("fastest4") or [6, 7, 8, 9]
-    return METHOD.format(cores="cpu" + ", ".join(str(c) for c in cores), gate_gpu=p.get("gate_gpu_c", 36), gate_ap=p.get("gate_ap_c", 40),
+    cpu = (ctx.get("device") or {}).get("cpu", {})
+    cores = cpu.get("pinned") or cpu.get("fastest4") or [6, 7, 8, 9]
+    which = ("every core except the slowest cluster. Pinning to the fastest few is avoided: on the reference phone, with the screen off, "
+             "four threads confined to the four fastest cores got as little as one core's worth of time (see the pinning spot check "
+             "below, where it was recorded)" if cpu.get("pinned") else "the four fastest cores")
+    return METHOD.format(cores=core_list(cores), which=which, affinity=affinity_note(ctx, cores),
+                         gate_gpu=p.get("gate_gpu_c", 36), gate_ap=p.get("gate_ap_c", 40),
                          gate_skin=p.get("gate_skin_c", 36), warm_s=p.get("warm_s", 1.5), loop_s=p.get("loop_s", 4),
                          rounds=p.get("rounds", 3), cpu_rounds=p.get("cpu_rounds", 2))
 
@@ -217,13 +362,21 @@ def page(ctx):
     versions = "".join(f"<tr><td>{n}</td><td>{t}</td><td><code>{c}</code></td><td>{d}</td></tr>" for n, t, c, d in VERSIONS)
     legend = "".join(f'<span><i class="sw sw-{k}"></i>{v}</span>' for k, v in
                      [("mnn", "MNN"), ("ncnn", "ncnn"), ("et", "ExecuTorch"), ("litert", "LiteRT")])
+    cpu_clock = ""
+    if ctx["cpu_clock_matrix"]:
+        cpu_clock = ('<p class="sub">CPU clock of the core the benchmark\'s main thread ran on, as % of that core\'s top clock. '
+                     'A thread that mostly waits for the GPU gets a low clock from the CPU governor, which stretches its CPU time.</p>'
+                     + ctx["cpu_clock_matrix"])
     cpu_block = ""
     if ctx["cpu_backend_matrix"]:
         cpu_block = (f'<h2 id="cpu">CPU backends, for reference</h2>{C.cpu_notes(ctx)}'
-                     f'<p class="sub">Latency in ms, four threads on the same cores, same protocol. Bold marks the fastest per model.</p>'
+                     f'<p class="sub">Latency in ms. Every backend was asked for four threads on the same cores, same protocol. Bold marks the fastest per model.</p>'
                      f'{ctx["cpu_backend_matrix"]}'
                      f'<p class="sub">CPU cores in use during the measured loop (process CPU time ÷ wall time).</p>'
-                     f'{ctx["cpu_cores_matrix"]}')
+                     f'{ctx["cpu_cores_matrix"]}{fairness_summary(ctx, "cpu")}')
+        if ctx["cpu_backend_clock_matrix"]:
+            cpu_block += ('<p class="sub">CPU clock of the main thread\'s core, % of that core\'s top clock.</p>'
+                          + ctx["cpu_backend_clock_matrix"])
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -270,6 +423,7 @@ def page(ctx):
 {ctx["gpu999_matrix"]}
 <p class="sub">Process CPU time per inference, ms. Bold marks the lowest per model.</p>
 {ctx["cpu_matrix"]}
+{cpu_clock}
 
 <h2 id="profile">Kernel profiles from the built-in profilers</h2>
 {C.profile_notes(ctx)}
@@ -302,6 +456,7 @@ def page(ctx):
 {METRICS}
 <h3>Limits of this comparison</h3>
 {CAVEATS}
+{state_check(ctx)}
 
 <h2 id="appendix">Appendix</h2>
 <h3>Versions</h3>

@@ -4,15 +4,19 @@
 Every (framework config, model) pair is measured with the framework's own benchmark
 binary under identical conditions:
 
-  * same CPU mask for every process (the four fastest cores);
+  * every process is started with the same CPU mask (all cores but the slowest cluster),
+    and the affinity its threads really have is recorded, since some frameworks set their own;
   * a thermal gate before each run: GPU temperature, AP and skin temperature must be
     back under fixed limits and the Android thermal status must be 0; the display
     state (awake / dozing) is recorded with every run and never changed by the runner;
   * randomized order inside each round, so no config always runs first or hottest;
-  * time-targeted loop counts: every pair warms up and then measures for about the
-    same wall-clock time, so the GPU frequency governor settles for all of them;
-  * while a run executes, the phone's own counters are sampled every 100 ms: GPU
-    clock, GPU busy %, GPU temperature and the process CPU ticks.
+  * time-targeted loop counts: every pair warms up and then measures for a comparable
+    wall-clock time, so the GPU frequency governor settles for all of them. Loop counts
+    come from the pair's latest latency: the calibration run first, then each finished
+    run, because a short cold run misjudges the steady latency;
+  * while a run executes, the phone's own counters are sampled about seven times a second: GPU
+    clock, GPU busy %, GPU temperature, the clock of each pinned CPU core and the
+    process CPU ticks.
 
 Latency comes from the benchmark tool itself. CPU time per inference is the process
 CPU utilisation during the timed loop multiplied by the latency; GPU busy time per
@@ -38,7 +42,8 @@ import time
 
 # Device-specific settings come from the environment (run.sh fills them from device.json).
 D = os.environ.get("FWCMP_DEVICE_DIR", "/data/local/tmp/fwcmp")
-CPU_MASK = os.environ.get("BENCH_CPU_MASK", "3c0")                  # affinity mask of the four fastest cores
+CPU_MASK = os.environ.get("BENCH_CPU_MASK", "3fc")                  # affinity mask every benchmark process is started with
+SAMPLER_MASK = os.environ.get("BENCH_SIDE_MASK", "")                # cores outside that mask: the on-device sampling loop is kept there
 GPU_COUNTERS = os.environ.get("BENCH_GPU_COUNTERS", "1") == "1"     # /sys/kernel/gpu clock, busy and temperature readable
 GATE_GPU_C = float(os.environ.get("BENCH_GATE_GPU_C", 36.0))        # start a run only when the GPU sensor is at or below this
 GATE_AP_C = float(os.environ.get("BENCH_GATE_AP_C", 40.0))
@@ -67,7 +72,7 @@ def ncnn(gpu):
     # threads=4, powersave=0 (affinity is set from outside), cooling_down=0
     return (f"{D}/ncnn/benchncnn_real {{loops}} 4 0 {gpu} 0 "
             f"param={D}/models/{{model}}/model.ncnn.param bin={D}/models/{{model}}/model.ncnn.bin "
-            f"in={D}/models/{{model}}/input.bin warmup={{warmup}} shape={{ncnn_shape}}")
+            f"in={D}/models/{{model}}/input.bin warmup={{warmup}} shape={{ncnn_shape}} affinity=inherit")
 
 
 def et(pte):
@@ -233,7 +238,7 @@ def run_once(cfg_name, model, loops, warmup):
     total = loops + warmup if cfg["parser"] in ("et", "litert_next") else loops
     cmd = cfg["cmd"].format(model=model, loops=loops, warmup=warmup, total=total, **MODELS[model])
     t_host = time.time()
-    raw = adb(f"sh {D}/run_one.sh {CPU_MASK} {D} {cmd}", timeout=900)
+    raw = adb(f"SAMPLER_MASK={SAMPLER_MASK} sh {D}/run_one.sh {CPU_MASK} {D} {cmd}", timeout=900)
     sec = {}
     cur = "HEAD"
     for line in raw.splitlines():
@@ -247,6 +252,8 @@ def run_once(cfg_name, model, loops, warmup):
                host_wall_s=round(time.time() - t_host, 2))
     m = re.search(r"EXIT (\d+)", head)
     rec["exit"] = int(m.group(1)) if m else None
+    m = re.search(r"^AFFINITY (.*)$", head, re.M)   # core lists the threads were allowed on, about a second into the run
+    rec["affinity"] = sorted(set(m.group(1).split())) if m else None
     stats = parse_out(cfg["parser"], out_text, warmup)
     rec["ok"] = stats is not None and rec["exit"] == 0
     rec["out_tail"] = out_text[-600:]
@@ -255,11 +262,22 @@ def run_once(cfg_name, model, loops, warmup):
     rec.update({k: round(v, 4) if isinstance(v, float) else v for k, v in stats.items()})
 
     # counters sampled on the phone during the timed loop (the last loops*avg seconds)
-    samples = []
+    m = re.search(r"^CPUFREQ(.*)$", head, re.M)   # "cpu:max_khz" of every pinned core, in sample order
+    pinned = [(int(c), int(k)) for c, k in (t.split(":") for t in m.group(1).split())] if m else []
+    samples, cpu_clk = [], []   # cpu_clk: (time, khz of the core the main thread last ran on, that core's max khz, highest khz of any pinned core)
     for line in sec.get("SAMPLES", []):
         p = line.split()
-        if len(p) >= 17 and p[0] == "S":
-            samples.append((float(p[1]), int(p[2]), int(p[3]), float(p[4]), int(p[5 + 11]) + int(p[5 + 12])))
+        if len(p) < 6 or p[0] != "S":
+            continue
+        b = 6 if p[5].startswith("f") else 5           # index of /proc/<pid>/stat field 3 (state)
+        if len(p) < b + 37:
+            continue
+        # stat fields 14 and 15 are utime and stime, field 39 is the core the main thread last ran on
+        samples.append((float(p[1]), int(p[2]), int(p[3]), float(p[4]), int(p[b + 11]) + int(p[b + 12])))
+        khz = [int(v) for v in p[5][1:].split(",") if v] if b == 6 else []
+        if khz and len(khz) == len(pinned):
+            on = {c: (k, mx) for (c, mx), k in zip(pinned, khz)}.get(int(p[b + 36]))
+            cpu_clk.append((float(p[1]), on[0] if on else None, on[1] if on else None, max(khz)))
     if samples:
         t_end = samples[-1][0]
         loop_s = stats.get("n_timed", loops) * stats["avg_ms"] / 1000.0
@@ -278,6 +296,13 @@ def run_once(cfg_name, model, loops, warmup):
                 cpu_util_cores=round(ticks / 100.0 / dt, 3) if dt > 0 else None,
             )
             st = rec["steady"]
+            cw = [c for c in cpu_clk if win[0][0] <= c[0] <= win[-1][0]]
+            main = [c for c in cw if c[1]]
+            if cw:   # CPU clock: the core the main thread ran on, and the fastest clock among the pinned cores
+                st["cpu_clock_top_mhz"] = round(sum(c[3] for c in cw) / len(cw) / 1000.0, 1)
+            if main:
+                st["cpu_clock_main_mhz"] = round(sum(c[1] for c in main) / len(main) / 1000.0, 1)
+                st["cpu_clock_main_pct"] = round(100.0 * sum(c[1] / c[2] for c in main) / len(main), 1)
             if st["cpu_util_cores"] is not None:
                 st["cpu_ms_per_inf"] = round(st["cpu_util_cores"] * stats["avg_ms"], 3)
             st["gpu_busy_ms_per_inf"] = round(st["gpu_busy_mean_pct"] / 100.0 * stats["avg_ms"], 3)
@@ -324,7 +349,7 @@ def main():
         for c in configs:
             for m in models:
                 key = f"{c}|{m}"
-                if key in calib:
+                if calib.get(key):
                     continue
                 _, waited, _ = thermal_gate(last_end)
                 rec = run_once(c, m, 8, 3)
@@ -351,6 +376,9 @@ def main():
             loops, warmup = loops_for(calib[f"{c}|{m}"], args.loop_s, args.warm_s)
             rec = run_once(c, m, loops, warmup)
             last_end = time.time()
+            if rec["ok"]:   # size the next round's loops from the latency just measured
+                calib[f"{c}|{m}"] = rec["avg_ms"]
+                calib_path.write_text(json.dumps(calib, indent=1))
             rec.update(round=rnd, order=idx, ts=time.strftime("%Y-%m-%dT%H:%M:%S"), pre=pre,
                        gate_wait_s=round(waited, 1), gate_timed_out=timed_out, post_gpu_temp_c=gpu_temp())
             with results.open("a") as f:

@@ -3,7 +3,7 @@
 
 Writes a JSON file with: model, SoC, Android version, GPU name and driver, the Vulkan and OpenCL
 features that matter for inference, which GPU counters the kernel exposes, the CPU topology and
-the affinity mask of the four fastest cores. Nothing on the phone is changed. The adb serial is
+the affinity mask the benchmark processes are started with. Nothing on the phone is changed. The adb serial is
 taken from ANDROID_SERIAL and is not written to the file.
 
 Usage: device_info.py <out.json>
@@ -100,16 +100,23 @@ def cpus():
             cores.append(dict(cpu=int(p[0]), max_khz=int(p[1]) if len(p) > 1 and p[1].isdigit() else 0,
                               capacity=int(p[2]) if len(p) > 2 and p[2].isdigit() else 0))
     cores.sort(key=lambda c: c["cpu"])
-    fastest = sorted(cores, key=lambda c: (c["capacity"], c["max_khz"], c["cpu"]), reverse=True)[:4]
-    mask = 0
-    for c in fastest:
-        mask |= 1 << c["cpu"]
+    # Benchmark cores: every core except the slowest cluster (all cores when that would leave fewer than four).
+    # Pinning to just the few fastest cores is avoided on purpose: on the Exynos 2500, with the screen off, four
+    # threads confined to the big cores were packed onto one or two of them.
+    speed = lambda c: c["capacity"] or c["max_khz"]
+    slowest = min(speed(c) for c in cores)
+    pinned = [c for c in cores if speed(c) > slowest]
+    if len(pinned) < 4:
+        pinned = cores
+    mask = sum(1 << c["cpu"] for c in pinned)
+    side = sum(1 << c["cpu"] for c in cores if c not in pinned)   # left for the sampling loop
     parts = re.findall(r"CPU part\s*:\s*(0x[0-9a-f]+)", sh("cat /proc/cpuinfo"))
     counts = {}
     for part in parts:
         counts[part] = counts.get(part, 0) + 1
     desc = ", ".join(f"{n}× {CORE_NAMES.get(p, p)}" for p, n in sorted(counts.items(), key=lambda kv: -kv[1]))
-    return dict(cores=cores, fastest4=sorted(c["cpu"] for c in fastest), mask_hex=f"{mask:x}", description=desc)
+    return dict(cores=cores, pinned=sorted(c["cpu"] for c in pinned), mask_hex=f"{mask:x}",
+                side_mask_hex=f"{side:x}" if side else "", description=desc)
 
 
 def main():
@@ -127,7 +134,7 @@ def main():
     v, c = info["vulkan"], info["cpu"]
     print(f"{info['manufacturer']} {info['model']} · {info['soc']} · Android {info['android']} · GPU {v.get('device_name')} "
           f"(Vulkan {v.get('api')}) · GPU counters {'yes' if info['gpu_counters']['available'] else 'NO'} · "
-          f"fastest cores {c['fastest4']} mask {c['mask_hex']}")
+          f"benchmark cores {c['pinned']} mask {c['mask_hex']}")
 
 
 if __name__ == "__main__":

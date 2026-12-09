@@ -10,6 +10,12 @@
 #   --only STAGE     run just this stage
 #   --fresh          set this phone's earlier results aside and measure again
 #
+# Optional extra, after a full run:
+#   --only statecheck   measure a few pairs with the screen off, with it held on, and pinned to the four
+#                       fastest cores, to show how much the figures depend on the phone's power state and
+#                       on CPU pinning. About 35 min; sends wake and sleep key events to the phone. Add the
+#                       result to the report with --only report.
+#
 # Stages, in order:
 #   submodules  fetch the pinned framework sources              (host, once)
 #   python      three pinned Python environments                (host, once)
@@ -28,7 +34,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 STAGES=(submodules python models build deploy device calibrate validate profile gpu cpu report)
-usage() { sed -n '2,28p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
+usage() { sed -n '2,33p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 [ $# -ge 1 ] || usage 2
 case "$1" in -h|--help) usage;; esac
 SERIAL=$1; shift
@@ -73,8 +79,13 @@ device_env() {  # settings the runner takes from the collected device facts
   [ -f "$RES/device.json" ] || return 0
   eval "$(python3 - "$RES/device.json" <<'PY'
 import json, sys
-d = json.load(open(sys.argv[1])); g = d.get("gpu_counters", {})
-print(f"export BENCH_CPU_MASK={d['cpu']['mask_hex']} BENCH_GPU_COUNTERS={1 if g.get('available') else 0}; TOP_MHZ={g.get('freq_max_mhz') or 999}")
+d = json.load(open(sys.argv[1])); g = d.get("gpu_counters", {}); cpu = d["cpu"]
+pinned = set(cpu.get("pinned") or cpu.get("fastest4") or [])
+side = sum(1 << c["cpu"] for c in cpu["cores"] if c["cpu"] not in pinned)   # cores left for the sampling loop
+side = format(side, "x") if side else ""
+top4 = sorted(cpu["cores"], key=lambda c: (c.get("capacity") or 0, c.get("max_khz") or 0, c["cpu"]))[-4:]   # four fastest cores, for the state check
+top4 = format(sum(1 << c["cpu"] for c in top4), "x")
+print(f"export BENCH_CPU_MASK={cpu['mask_hex']} BENCH_GPU_COUNTERS={1 if g.get('available') else 0} BENCH_SIDE_MASK={side} BENCH_TOP4_MASK={top4}; TOP_MHZ={g.get('freq_max_mhz') or 999}")
 PY
 )"
 }
@@ -98,11 +109,24 @@ do_gpu()       { python3 bench/run_bench.py --rounds "$ROUNDS" --configs "$GPU_C
 do_cpu()       { python3 bench/run_bench.py --rounds "$CPU_ROUNDS" --configs "$CPU_CFGS" --calib "$RES/calibration.json" \
                    --results "$RES/runs_cpu.jsonl" --loop-s "$CPU_LOOP_S" --warm-s "$CPU_WARM_S"; }
 do_report() {
+  local l real_work
+  real_work="$(cd "$WORK" && pwd -P)"
+  for l in export_et.log export_litert.log; do  # converter logs (delegated and left-over nodes), with this machine's paths replaced
+    [ ! -f "$WORK/logs/$l" ] || sed -e "s|$real_work|\$WORK|g" -e "s|$WORK|\$WORK|g" "$WORK/logs/$l" > "$RES/$l"
+  done
   python3 bench/analyze.py "$RES/runs.jsonl" --json "$RES/summary.json" --top-mhz "${TOP_MHZ:-999}" > "$RES/summary.txt"
   [ ! -s "$RES/runs_cpu.jsonl" ] || python3 bench/analyze.py "$RES/runs_cpu.jsonl" --json "$RES/summary_cpu.json" --top-mhz "${TOP_MHZ:-999}" > "$RES/summary_cpu.txt"
   ( cd bench && python3 make_report.py "$RES" "$OUT/report/index.html" )
   sed -n '/fairness diagnostics/,$p' "$RES/summary.txt" | cut -c1-200
 }
+
+if [ "$ONLY" = statecheck ]; then  # opt-in: not part of the default stages
+  [ -f "$RES/calibration.json" ] || { echo "error: run the calibrate stage first" >&2; exit 2; }
+  device_env
+  ( cd bench && python3 state_check.py --calib "$RES/calibration.json" --out "$RES/state_check.jsonl" )
+  echo "State check written. Add it to the report with: ./run.sh $SERIAL --only report"
+  exit 0
+fi
 
 for s in "${STAGES[@]}"; do
   [ -z "$ONLY" ] || [ "$s" = "$ONLY" ] || continue
@@ -112,7 +136,8 @@ for s in "${STAGES[@]}"; do
 import json, os, sys
 json.dump(dict(gate_gpu_c=float(os.environ.get("BENCH_GATE_GPU_C", 36)), gate_ap_c=float(os.environ.get("BENCH_GATE_AP_C", 40)),
                gate_skin_c=float(os.environ.get("BENCH_GATE_SKIN_C", 36)), rounds=$ROUNDS, cpu_rounds=$CPU_ROUNDS,
-               loop_s=$LOOP_S, warm_s=$WARM_S, quick=("$QUICK" == "true")), open(sys.argv[1], "w"))
+               loop_s=$LOOP_S, warm_s=$WARM_S, quick=("$QUICK" == "true"),
+               gpu_configs="$GPU_CFGS".split(","), cpu_configs="$CPU_CFGS".split(",")), open(sys.argv[1], "w"))
 PY
   fi
   if [ -f "$(stamp "$s")" ]; then echo "== $s: done earlier, skipping"; continue; fi

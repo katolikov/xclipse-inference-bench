@@ -1,6 +1,9 @@
-"""Prose, feature matrices and page template for the report. Measured numbers are injected by
-make_report.py; nothing here restates a measurement by hand except inside VERDICT, which is
-written last, from the generated tables."""
+"""Prose, feature matrices and page template for the report.
+
+Every measured figure in the prose is computed from the result files by make_report.py and the
+functions below. The verdict's recommendation is printed only when the results have the shape it
+was written for (see verdict()); otherwise a neutral comparison is printed. The feature matrices
+are static text from the source audits in research/."""
 
 def gpu_name(ctx):
     """GPU name without the manufacturer prefix, e.g. 'Xclipse 950'."""
@@ -12,6 +15,16 @@ def gpu_name(ctx):
 
 def title(ctx):
     return f"MNN vs alternatives on {gpu_name(ctx)}"
+
+# ---- output validation: one rule, used by every table, chart and conclusion -------------
+COS_MIN = 0.998  # half-precision inference against an FP32 reference
+
+
+def output_ok(v):
+    """True when a validation record matches the PyTorch reference: cosine similarity at or above
+    COS_MIN, no NaN or Inf and, for classifiers, the same top-1 class."""
+    return bool(v) and "cosine" in v and v["cosine"] >= COS_MIN and not v.get("nan_inf") and v.get("top1_match") is not False
+
 
 # ---- conclusions: every figure below is computed from the result files -----------------
 MNN_CFGS = ["mnn_vulkan_image", "mnn_vulkan_buffer", "mnn_opencl_buffer", "mnn_opencl_image"]
@@ -32,6 +45,7 @@ class Facts:
         self.cpu = (ctx.get("cpu") or {}).get("summary", {})
         self.name = lambda m: ctx["MODEL_INFO"][m][0]
         self.label = ctx["LABEL"]
+        self.configs = ctx["summary"]["configs"]
 
     def lat(self, c, m):
         return self.s.get(f"{c}|{m}", {}).get("latency_ms")
@@ -48,7 +62,7 @@ class Facts:
 
     def valid(self, c, m):
         v = self.val.get(f"{c}|{m}")
-        return v is None or ("cosine" in v and v["cosine"] >= 0.998)
+        return v is None or output_ok(v)
 
     def best_mnn(self, m):
         cands = [(self.lat(c, m), c) for c in MNN_CFGS if self.lat(c, m) is not None and self.valid(c, m)]
@@ -76,42 +90,240 @@ def _join(names):
     return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1] if names else "no model"
 
 
-def verdict(ctx):
-    f = Facts(ctx)
-    g = f.ratios("litert_gpu_legacy")      # timed like MNN: upload + run + sync + readback
-    n = f.ratios("ncnn_vulkan")
-    e = f.ratios("et_vulkan_fp16")
-    small_models = ("mobilenet_v2", "mobilenet_v3_large")
-    small = [g[m] for m in small_models]
-    sr, unet, r50, m2 = "srx2_360p", "unet16_512", "resnet50", "mobilenet_v2"
-    mnn_sr, leg_sr = f.best_mnn(sr)[0], f.lat("litert_gpu_legacy", sr)
-    sr_txt = (f"MNN is ahead on the super-resolution network ({mnn_sr:.1f} ms against {leg_sr:.1f} ms)" if g[sr] < 1
-              else f"it is {x(g[sr])} faster on the super-resolution network")
-    gain = max(g[unet], g[sr], 1.0)
-    vk = [f.lat("mnn_vulkan_image", m) / f.lat("mnn_opencl_image", m) for m in (unet, sr)]
-    cpu_mnn, cpu_lite = f.get("mnn_opencl_image", m2, "cpu_ms"), f.get("litert_next_gpu", m2, "cpu_ms")
-    et_slower = sum(1 for v in e.values() if v < 1)
-    cpu_txt, where = "", "Run it on OpenCL with image memory."
-    c = [f.cpu_lat("mnn_cpu", m) for m in small_models]
-    bg = [f.best_gpu(m) for m in small_models]
-    # small-model GPU latency moves by about 15% between sessions, so only claim parity, with both numbers shown
-    if all(c) and all(c[i] <= 1.15 * bg[i] for i in range(len(c))):
-        where = "Run large networks on its OpenCL backend with image memory; small ones can stay on its CPU backend."
-        cpu_txt = (f" MNN's CPU backend closes that gap: at {c[0]:.1f} and {c[1]:.1f} ms on four cores it is on a par with or faster than "
-                   f"the fastest GPU configuration on both MobileNets ({bg[0]:.1f} and {bg[1]:.1f} ms), at a cost of about "
-                   f"{f.cpu_lat('mnn_cpu', m2, 'cpu_ms'):.0f} ms of CPU time per inference.")
+MIGRATE_X = 1.5  # a like-for-like speed-up below this is treated as not worth a migration
+FAMILY = {"mnn": "MNN", "ncnn": "ncnn", "et": "ExecuTorch", "litert": "LiteRT"}
+MNN_OPTION = {"mnn_cpu": "its CPU backend", "mnn_vulkan_image": "Vulkan with image memory", "mnn_vulkan_buffer": "Vulkan with buffer memory",
+              "mnn_opencl_image": "OpenCL with image memory", "mnn_opencl_buffer": "OpenCL with buffer memory"}
+STATE_TEXT = {"on": "with the screen held on", "pin4": "when pinned to the four fastest cores"}
+
+
+def _vulkan_leader(f):
+    """(family, wins, exceptions) for the Vulkan backend that is fastest on the most models."""
+    wins = {}
+    for m in f.models:
+        cands = [(f.lat(c, m), c) for c in f.configs if "vulkan" in c and f.lat(c, m) is not None and f.valid(c, m)]
+        if cands:
+            wins.setdefault(min(cands)[1].split("_")[0], []).append(m)
+    if not wins:
+        return None, [], []
+    fam = max(wins, key=lambda k: len(wins[k]))
+    return fam, wins[fam], [m for k, v in wins.items() if k != fam for m in v]
+
+
+def _mnn_options(f, m):
+    """Valid MNN options on model m as (latency, config), fastest first. The CPU backend counts."""
+    opts = [(f.lat(c, m), c) for c in MNN_CFGS if f.lat(c, m) is not None and f.valid(c, m)]
+    if f.cpu_lat("mnn_cpu", m) and f.valid("mnn_cpu", m):
+        opts.append((f.cpu_lat("mnn_cpu", m), "mnn_cpu"))
+    return sorted(opts)
+
+
+def _alternatives(f, m):
+    """Valid options of the other frameworks on model m that are timed like MNN (so not CompiledModel), as
+    (latency, config), fastest first. Their CPU backends count."""
+    gpu = [(f.lat(c, m), c) for c in f.configs if not c.startswith("mnn") and c != "litert_next_gpu"
+           and f.lat(c, m) is not None and f.valid(c, m)]
+    cpu = [(v["latency_ms"], k.split("|")[0]) for k, v in f.cpu.items() if k.endswith("|" + m) and not k.startswith("mnn")
+           and v.get("latency_ms") and f.valid(k.split("|")[0], m)]
+    return sorted(gpu + cpu)
+
+
+def _like_timed_gain(f, m):
+    """(ratio, config): the fastest like-timed option of another framework against the best MNN has on
+    that model, GPU or CPU. Above 1 the alternative is faster."""
+    alts, mnn = _alternatives(f, m), _mnn_options(f, m)
+    if not alts or not mnn:
+        return None, None
+    return mnn[0][0] / alts[0][0], alts[0][1]
+
+
+def _spot_rows(ctx, f):
+    """Valid spot-check runs by (state, model): [(latency, config)], CompiledModel left out as above."""
+    rows = {}
+    for r in ctx.get("state_check") or []:
+        if r.get("ok") and r.get("avg_ms") and r["config"] != "litert_next_gpu" and f.valid(r["config"], r["model"]):
+            rows.setdefault((r["state"], r["model"]), []).append((r["avg_ms"], r["config"]))
+    return rows
+
+
+def _spot_gains(ctx, f):
+    """Largest like-timed gain over MNN in each extra state of the spot check: {state: (gain, model)}."""
+    best = {}
+    for (state, m), lst in _spot_rows(ctx, f).items():
+        mnn = sorted(v for v in lst if v[1].startswith("mnn"))
+        alt = sorted(v for v in lst if not v[1].startswith("mnn"))
+        if state != "off" and mnn and alt and (state not in best or mnn[0][0] / alt[0][0] > best[state][0]):
+            best[state] = (mnn[0][0] / alt[0][0], m)
+    return best
+
+
+def _spot_shifts(ctx, c, m, limit=0.2):
+    """Spot-check runs of (c, m) whose latency differs from the screen-off run by more than `limit`:
+    [(state, latency, GPU clock)]."""
+    rs = {r["state"]: r for r in ctx.get("state_check") or []
+          if r.get("ok") and r.get("avg_ms") and r["config"] == c and r["model"] == m}
+    if "off" not in rs:
+        return []
+    return [(s, r["avg_ms"], r.get("clk")) for s, r in sorted(rs.items())
+            if s != "off" and abs(r["avg_ms"] / rs["off"]["avg_ms"] - 1) > limit]
+
+
+def _neutral_verdict(f, why):
+    rows = []
+    for m in f.models:
+        alts, mnn = _alternatives(f, m), _mnn_options(f, m)
+        if alts and mnn:
+            rows.append(f"{f.name(m)}: {f.label[alts[0][1]]} {alts[0][0]:.1f} ms against {f.label[mnn[0][1]]} {mnn[0][0]:.1f} ms")
     return f"""
-<p><b>Stay on MNN.</b> {where}
-One framework is faster on the GPU, LiteRT on OpenCL, but not by enough to pay for a migration.
-Timed the same way as MNN, LiteRT's GPU delegate is {x(g[unet])} faster on the U-Net and {x(g[r50])} on ResNet-50, while {sr_txt}.</p>
-<p>On the MobileNets LiteRT's GPU path is {x(min(small))} to {x(max(small))} faster than MNN's, because MNN loses to host-side CPU overhead there
-({cpu_mnn:.1f} ms of CPU per MobileNetV2 inference against {cpu_lite:.1f} ms), not to slower kernels.{cpu_txt}</p>
-<p>If a {(gain - 1) * 100:.0f}% gain on U-Net-class networks, or running small models on the GPU with little CPU, is worth a migration,
-the framework to prototype is LiteRT CompiledModel: as fast as the GPU delegate, actively developed, with a documented route for custom GPU ops and an external-buffer API.
-That migration would redo the zero-copy and custom-op work already in MNN.</p>
-<p>Two MNN paths should be avoided on this GPU: the Vulkan backend ({x(min(vk))} to {x(max(vk))} slower than OpenCL on the imaging networks) and OpenCL buffer memory (wrong MobileNetV3 output).
-ncnn is the best Vulkan option and the easiest to extend; it is faster than MNN's GPU paths on {_join(f.name(m) for m, v in n.items() if v > 1.05)} and slower on {_join(f.name(m) for m, v in n.items() if v < 0.95)}.
-ExecuTorch Vulkan is slower than MNN on {et_slower} of {len(e)} models and has no zero-copy path. TNN and Arm Compute Library cannot run a PyTorch model.</p>
+<p><b>No automatic recommendation for this run:</b> {why}. Draw the conclusion from the tables below.</p>
+<p>Fastest valid option of another framework that is timed like MNN, against MNN's best: {"; ".join(rows) or "no complete pair"}.</p>
+"""
+
+
+def verdict(ctx):
+    """The recommendation and the reasons for it. One rule decides: stay on MNN unless another framework's
+    fastest like-timed option is at least MIGRATE_X times faster than MNN's best on some model. Every
+    sentence is either computed from the results or printed only when its condition holds."""
+    f = Facts(ctx)
+    rows = {}
+    for m in f.models:
+        alts, mnn = _alternatives(f, m), _mnn_options(f, m)
+        if not alts or not mnn:
+            return _neutral_verdict(f, f"{f.name(m)} has no valid result for MNN or for the other frameworks")
+        rows[m] = dict(gain=mnn[0][0] / alts[0][0], alt=alts[0][1], alt_ms=alts[0][0], mnn=mnn[0][1], mnn_ms=mnn[0][0], mnn_all=mnn)
+    n = len(rows)
+    top_m = max(rows, key=lambda m: rows[m]["gain"])
+    top = rows[top_m]
+    big = [m for m in rows if rows[m]["gain"] >= MIGRATE_X]
+    behind = [m for m in rows if rows[m]["gain"] > 1.05]   # another framework is clearly ahead
+    ahead = [m for m in rows if rows[m]["gain"] < 0.95]    # MNN is clearly ahead
+    level = n - len(behind) - len(ahead)
+
+    # ---- the decision ----
+    spot = _spot_gains(ctx, f)
+    spot_txt = ""
+    if spot and not big:
+        parts = [f"{x(g)} {STATE_TEXT.get(s, s)} ({f.name(m)})" for s, (g, m) in sorted(spot.items())]
+        spot_txt = (f" The spot checks under Method agree: the largest gain is {_join(parts)}." if all(g < MIGRATE_X for g, _ in spot.values())
+                    else f" The spot checks under Method do not all agree: the largest gain is {_join(parts)}.")
+    cost = "would redo the zero-copy and custom-op work already in MNN"
+    if big:
+        fam = FAMILY[max((rows[m]["alt"].split("_")[0] for m in big), key=[rows[m]["alt"].split("_")[0] for m in big].count)]
+        cases = "; ".join(f"{f.name(m)}: {f.label[rows[m]['alt']]} {rows[m]['alt_ms']:.1f} ms against {rows[m]['mnn_ms']:.1f} ms "
+                          f"for {f.label[rows[m]['mnn']]} ({x(rows[m]['gain'])})" for m in big)
+        decision = (f"<p><b>Another framework is at least {MIGRATE_X}× faster than MNN on {len(big)} of {n} models.</b> {cases}. "
+                    f"This report treats a like-for-like gain of {MIGRATE_X}× or more as enough to justify a prototype, here of {fam}. "
+                    f"Weigh it against the feature comparison below: a migration {cost}.</p>")
+    else:
+        if top["gain"] > 1.05:
+            lead = (f"The largest gain is {x(top['gain'])}: {f.label[top['alt']]} on {f.name(top_m)}, {top['alt_ms']:.1f} ms against "
+                    f"{top['mnn_ms']:.1f} ms for {f.label[top['mnn']]}. MNN is ahead on {len(ahead)} of {n} models"
+                    + (f" and level (within 5%) on {level}." if level else "."))
+        else:
+            lead = f"MNN's best option is ahead on {len(ahead)} of {n} models" + (f" and level (within 5%) on {level}." if level else ".")
+        decision = (f"<p><b>Stay on MNN.</b> Timed the same way, no other framework is {MIGRATE_X}× faster than MNN's best option "
+                    f"on any of the {n} models. {lead}{spot_txt} "
+                    f"This report treats a like-for-like gain under {MIGRATE_X}× as too small to pay for a migration, which {cost}.</p>")
+
+    # ---- which MNN backend, and how stable that choice is ----
+    groups = {}
+    for m in rows:
+        groups.setdefault(rows[m]["mnn"], []).append(m)
+    which = _join(f"{MNN_OPTION[c]} on {_join(f.name(m) for m in ms)} ({_join(format(rows[m]['mnn_ms'], '.1f') for m in ms)} ms)"
+                  for c, ms in groups.items())
+    shaky = []
+    for m in rows:
+        shifts = _spot_shifts(ctx, rows[m]["mnn"], m)
+        if shifts:
+            runs = _join(f"{ms:.1f} ms {STATE_TEXT.get(s, s)}" + (f" (GPU at {clk:.0f} MHz)" if clk else "") for s, ms, clk in shifts)
+            api = rows[m]["mnn"].split("_")[1]   # cpu, vulkan or opencl: the fallback named is on another backend
+            nxt = next((o for o in rows[m]["mnn_all"][1:] if o[1].split("_")[1] != api), None)
+            shaky.append(f"{f.label[rows[m]['mnn']]} on {f.name(m)} took {runs}"
+                         + (f"; MNN's next option on another backend is {MNN_OPTION[nxt[1]]} at {nxt[0]:.1f} ms" if nxt else ""))
+    shaky_txt = (" Not all of these are equally stable. In the spot checks " + "; ".join(shaky) + "." if shaky else "")
+    backend = f"<p><b>Which MNN backend.</b> MNN's fastest option is {which}.{shaky_txt}</p>"
+
+    # ---- GPU against GPU on the small models ----
+    small_models = [m for m in ("mobilenet_v2", "mobilenet_v3_large") if m in rows]
+    m2, top_clock = "mobilenet_v2", ((ctx.get("device") or {}).get("gpu_counters") or {}).get("freq_max_mhz") or 999
+    g = f.ratios("litert_gpu_legacy")      # against MNN's best GPU configuration
+    small_txt, small_gpu_lead = "", False
+    if len(small_models) == 2 and all(g.get(m, 0) >= MIGRATE_X for m in small_models):
+        small_gpu_lead = True
+        small = [g[m] for m in small_models]
+        why = []
+        cpu_mnn, cpu_lite = f.get("mnn_opencl_image", m2, "cpu_ms"), f.get("litert_gpu_legacy", m2, "cpu_ms")
+        if cpu_mnn and cpu_lite and cpu_mnn > 2 * cpu_lite:
+            why.append(f"MNN OpenCL spends {cpu_mnn:.1f} ms of CPU per MobileNetV2 inference against {cpu_lite:.1f} ms")
+        vk_clk = f.get("mnn_vulkan_image", m2, "gpu_clock_mhz")
+        if vk_clk and vk_clk < 0.6 * top_clock:
+            why.append(f"the GPU governor leaves MNN Vulkan at {vk_clk:.0f} of {top_clock} MHz")
+        why_txt = f" Most of that gap is not kernel time: {_join(why)}." if why else ""
+        cpu_txt = ""
+        c = [f.cpu_lat("mnn_cpu", m) for m in small_models]
+        bg = [f.best_gpu(m) for m in small_models]
+        # small-model GPU latency moves by about 15% between sessions, so claim "faster" only beyond that
+        if all(c) and all(c[i] <= 1.15 * bg[i] for i in range(2)):
+            rel = "faster than" if all(c[i] < bg[i] for i in range(2)) else "on a par with or faster than"
+            cpu_txt = (f" MNN's CPU backend avoids both: at {c[0]:.1f} and {c[1]:.1f} ms with four threads it is {rel} "
+                       f"the fastest GPU configuration on both MobileNets ({bg[0]:.1f} and {bg[1]:.1f} ms), at a cost of about "
+                       f"{f.cpu_lat('mnn_cpu', m2, 'cpu_ms'):.0f} ms of CPU time per inference.")
+        # small models are the ones whose latency follows the phone's power state: say which state this was
+        shown = {d.strip() for d in str((ctx["summary"].get("fairness") or {}).get("display", "")).split(",")} - {"", "None"}
+        screen = ("with the screen off" if shown and shown <= {"Dozing", "Asleep"} else "with the screen on" if shown == {"Awake"}
+                  else "in mixed display states" if shown else "on an idle phone")
+        small_txt = (f"<p>GPU against GPU, LiteRT's delegate is {x(min(small))} to {x(max(small))} faster than MNN on the MobileNets.{why_txt}{cpu_txt} "
+                     f"Small-model figures depend on the phone's power state and were measured {screen}; see the limits under Method.</p>")
+
+    # ---- where another framework is ahead, and what to prototype ----
+    proto = ""
+    lite_behind = [m for m in behind if rows[m]["alt"].startswith("litert")]
+    nxt_dev = [abs(f.lat("litert_next_gpu", m) / f.lat("litert_gpu_legacy", m) - 1) for m in rows
+               if f.lat("litert_next_gpu", m) and f.lat("litert_gpu_legacy", m)]
+    if behind:
+        cases = _join(f"{f.name(m)} ({f.label[rows[m]['alt']]}, {x(rows[m]['gain'])})" for m in behind)
+        proto = f"Another framework is ahead of MNN's best option on {len(behind)} of {n} models: {cases}."
+    if nxt_dev and (lite_behind or small_gpu_lead):
+        reasons = ([f"{'that gain' if len(lite_behind) == 1 and len(behind) == 1 else 'such a gain'} on {_join(f.name(m) for m in lite_behind)}"]
+                   if lite_behind else []) + (["running small models on the GPU with little CPU"] if small_gpu_lead else [])
+        close = (f"its latency is within {max(nxt_dev) * 100:.0f}% of the GPU delegate's on every model (its tool does not time output readback), "
+                 if max(nxt_dev) <= 0.25 else "")
+        proto += (f" If {', or '.join(reasons)}{',' if len(reasons) > 1 else ''} is worth a migration, the framework to prototype is LiteRT CompiledModel: "
+                  f"{close}it is actively developed, and it has a documented route for custom GPU ops and an external-buffer API.")
+    proto = f"<p>{proto.strip()}</p>" if proto else ""
+
+    # ---- MNN paths to avoid, and the other frameworks ----
+    avoid = []
+    buf_bad = [f.name(m) for m in f.models if not f.valid("mnn_opencl_buffer", m)]
+    if buf_bad:
+        avoid.append(f"OpenCL buffer memory (wrong output on {_join(buf_bad)})")
+    vk = {m: f.lat("mnn_vulkan_image", m) / f.lat("mnn_opencl_image", m) for m in f.models
+          if f.lat("mnn_vulkan_image", m) and f.lat("mnn_opencl_image", m)}
+    vk_slow = [m for m, v in vk.items() if v > 1.2]
+    if vk_slow:
+        r = [vk[m] for m in vk_slow]
+        avoid.append(f"the Vulkan backend on {_join(f.name(m) for m in vk_slow)} "
+                     f"({x(min(r)) + ' to ' + x(max(r)) if len(r) > 1 else x(r[0])} slower than OpenCL)")
+    avoid_txt = (f"{['One', 'Two', 'Three'][len(avoid) - 1]} MNN path{'s' if len(avoid) > 1 else ''} should be avoided on this GPU: "
+                 f"{_join(avoid)}. " if avoid else "")
+    nc, et = f.ratios("ncnn_vulkan"), f.ratios("et_vulkan_fp16")
+    vk_fam, vk_wins, _ = _vulkan_leader(f)
+    others = []
+    if nc:
+        faster, slower = [f.name(m) for m, v in nc.items() if v > 1.05], [f.name(m) for m, v in nc.items() if v < 0.95]
+        cmp_txt = " and ".join(t for t in ([f"faster than MNN's GPU paths on {_join(faster)}"] if faster else [])
+                               + ([f"slower on {_join(slower)}"] if slower else []))
+        others.append((f"ncnn is the fastest Vulkan framework on {len(vk_wins)} of {n} models and the easiest to extend"
+                       if vk_fam == "ncnn" else "ncnn is the easiest framework to extend") + (f"; it is {cmp_txt}." if cmp_txt else "."))
+    if et:
+        others.append(f"ExecuTorch Vulkan is slower than MNN's GPU paths on {sum(1 for v in et.values() if v < 1)} of {len(et)} models and has no zero-copy path.")
+    others.append("TNN and Arm Compute Library were not benchmarked: neither has a usable route from a PyTorch model.")
+    return f"""
+{decision}
+{backend}
+{small_txt}
+{proto}
+<p>{avoid_txt}{" ".join(others)}</p>
 """
 
 
@@ -119,15 +331,42 @@ def findings(ctx):
     f = Facts(ctx)
     cfgs = ctx["summary"]["configs"]
     m2, sr = "mobilenet_v2", "srx2_360p"
+    ref_gpu = "Xclipse 950" in gpu_name(ctx)  # statements checked by hand in the reference session only
 
     def cell(c, m):
-        return f"<td class='n'>{f.lat(c, m):.1f} <small>{x(f.ratio(c, m))}</small></td>"
+        return f"<td class='n'>{f.lat(c, m):.1f} <small>{x(f.ratio(c, m))}</small></td>" if f.ratio(c, m) else "<td class='n'>–</td>"
 
-    rows = []
+    rows, best_cfg = [], {}
     for m in f.models:
         base, bc = f.best_mnn(m)
+        if base is None:
+            continue
+        best_cfg.setdefault(bc, []).append(f.name(m))
+        cpu = f.cpu_lat("mnn_cpu", m)
         rows.append(f"<tr><td>{f.name(m)}</td><td>{f.label[bc].replace('MNN ', '', 1)}</td><td class='n'><b>{base:.1f}</b></td>"
+                    + (f"<td class='n'>{cpu:.1f}</td>" if cpu else "<td class='n'>–</td>")
                     + "".join(cell(c, m) for c in ("litert_gpu_legacy", "litert_next_gpu", "ncnn_vulkan", "et_vulkan_fp16")) + "</tr>")
+
+    def fastest_gpu(m):  # fastest valid GPU configuration among those timed alike (so not CompiledModel)
+        c = [(f.lat(c, m), c) for c in cfgs if c != "litert_next_gpu" and f.lat(c, m) is not None and f.valid(c, m)]
+        return min(c)[1] if c else None
+
+    # speed: every count below is taken from the latency table
+    lead = [m for m in f.models if fastest_gpu(m) == "litert_gpu_legacy"]
+    speed = (f"Timed like the other tools, LiteRT's GPU delegate is the fastest GPU configuration on {len(lead)} of {len(f.models)} models."
+             if lead else "No LiteRT configuration that is timed like the other tools is the fastest GPU configuration on any model.")
+    trio = [f.lat(c, sr) for c in ("mnn_opencl_image", "litert_gpu_legacy", "litert_next_gpu")]
+    if all(trio) and sr not in lead:
+        speed += (f" On the super-resolution network MNN OpenCL and the two LiteRT paths are within {(max(trio) / min(trio) - 1) * 100:.0f}% of each other.")
+    vk_fam, vk_wins, vk_rest = _vulkan_leader(f)
+    if vk_fam:
+        fam_name = {"mnn": "MNN", "ncnn": "ncnn", "et": "ExecuTorch", "litert": "LiteRT"}[vk_fam]
+        speed += (f" Among the Vulkan backends {fam_name} is the fastest on {len(vk_wins)} of {len(vk_wins) + len(vk_rest)} models"
+                  + (f" (not on {_join(f.name(m) for m in vk_rest)})." if vk_rest else "."))
+    if best_cfg:
+        speed += " MNN's best GPU configuration is " + _join(f"{f.label[c].replace('MNN ', '', 1)} on {_join(ms)}" for c, ms in best_cfg.items()) + "."
+    if ref_gpu:
+        speed += " MNN's automatic memory mode produced the same output as image memory, so it appears to be the default on this GPU."
     low = [(c, f.get(c, m2, "gpu_clock_mhz")) for c in cfgs if (f.get(c, m2, "gpu_clock_mhz") or 999) < 600]
     full = [f.label[c] for c in cfgs if (f.get(c, m2, "gpu_clock_mhz") or 0) > 950]
     dev = ctx.get("device") or {}
@@ -159,24 +398,48 @@ def findings(ctx):
     zero = (f"<li><b>Zero-copy on this driver.</b> {vk_ahb} {cl_txt} ncnn ships an AHardwareBuffer input path over the Vulkan extension; "
             "it was not exercised in this study.</li>")
     a, b = "mnn_opencl_image", "litert_next_gpu"
-    sr_gpu = sorted((f.get(c, sr, "gpu_ms_at_999"), c) for c in cfgs if f.get(c, sr, "gpu_ms_at_999"))
-    trio = [f.lat(c, sr) for c in ("mnn_opencl_image", "litert_gpu_legacy", "litert_next_gpu")]
-    sr_span = (max(trio) / min(trio) - 1) * 100
+    items = []
+    if all(f.get(c, m2, k) is not None for c in (a, b) for k in ("latency_ms", "cpu_ms", "gpu_ms_at_999")) and f.get(a, m2, "gpu_busy_pct") is not None:
+        head = ("MNN's gap on small models is CPU overhead." if f.get(a, m2, "cpu_ms") > 2 * f.get(b, m2, "cpu_ms") and f.lat(a, m2) > 1.5 * f.lat(b, m2)
+                else "Where the time goes on a small model.")
+        items.append(f"<li><b>{head}</b> On MobileNetV2, MNN OpenCL takes {f.lat(a, m2):.1f} ms per inference with the GPU busy only "
+                     f"{f.get(a, m2, 'gpu_busy_pct'):.0f}% of the time and {f.get(a, m2, 'cpu_ms'):.1f} ms of CPU. LiteRT CompiledModel takes "
+                     f"{f.lat(b, m2):.1f} ms with {f.get(b, m2, 'cpu_ms'):.1f} ms of CPU. Scaled to the same clock, the GPU work is "
+                     f"{f.get(a, m2, 'gpu_ms_at_999'):.1f} ms against {f.get(b, m2, 'gpu_ms_at_999'):.1f} ms.</li>")
+    sr_gpu = sorted((f.get(c, sr, "gpu_ms_at_999"), c) for c in cfgs if f.get(c, sr, "gpu_ms_at_999") and f.valid(c, sr))
+    if len(sr_gpu) >= 3:
+        head = ("MNN's OpenCL kernels are competitive at full resolution." if sr_gpu[0][1].startswith("mnn_opencl")
+                else "GPU kernel cost at full resolution.")
+        items.append(f"<li><b>{head}</b> On the super-resolution network the lowest GPU time at the top clock belongs to {f.label[sr_gpu[0][1]]} "
+                     f"({sr_gpu[0][0]:.1f} ms), ahead of {f.label[sr_gpu[1][1]]} ({sr_gpu[1][0]:.1f} ms) and {f.label[sr_gpu[2][1]]} ({sr_gpu[2][0]:.1f} ms).</li>")
+    vkc = [f.get(c, sr, "cpu_ms") for c in ("mnn_vulkan_image", "mnn_vulkan_buffer", a)]
+    if all(v is not None for v in vkc):
+        head = ("MNN's Vulkan backends are CPU-bound on large outputs." if min(vkc[0], vkc[1]) > 3 * vkc[2]
+                else "CPU cost of MNN's backends on large outputs.")
+        items.append(f"<li><b>{head}</b> Per super-resolution inference they use {vkc[0]:.0f} ms (image) and {vkc[1]:.0f} ms (buffer) of CPU, "
+                     f"against {vkc[2]:.1f} ms for MNN OpenCL.</li>")
+    bad = [k for k, v in f.val.items() if not output_ok(v)]
+    if not f.val:
+        items.append("<li><b>Output validation.</b> No validation data in this run.</li>")
+    elif bad:
+        what = "; ".join(f"{f.label.get(k.split('|')[0], k.split('|')[0])} on {f.name(k.split('|')[1])} "
+                         f"{'returns wrong values' if 'cosine' in f.val[k] else 'wrote no output to check'}" for k in bad)
+        items.append(f"<li><b>{'One correctness failure' if len(bad) == 1 else f'{len(bad)} correctness failures'}.</b> {what} "
+                     "on this driver (details under Output validation). Every other configuration matches PyTorch.</li>")
+    else:
+        items.append("<li><b>No correctness failure.</b> Every configuration matches the PyTorch output.</li>")
     return f"""
-<p class="sub">Latency in ms, with the speed relative to the best MNN configuration in small type (above 1× is faster than MNN).</p>
+<p class="sub">Latency in ms, with the speed relative to MNN's best GPU configuration in small type (above 1× is faster than MNN's GPU path).</p>
 <div class="scroll"><table class="data">
-<tr><th>Model</th><th>Best MNN configuration</th><th class="n">MNN</th><th class="n">LiteRT GPU delegate</th>
+<tr><th>Model</th><th>Best MNN GPU configuration</th><th class="n">MNN GPU</th><th class="n">MNN CPU<br><small>4 threads</small></th><th class="n">LiteRT GPU delegate</th>
 <th class="n">LiteRT CompiledModel*</th><th class="n">ncnn Vulkan</th><th class="n">ExecuTorch Vulkan FP16</th></tr>
 {"".join(rows)}
 </table></div>
 <p class="note">* CompiledModel's tool does not time output readback; the others do. This matters most on the super-resolution network, whose output is a 720p image.</p>
 <ol>
-<li><b>Speed.</b> LiteRT on OpenCL leads on four of five models; on the super-resolution network MNN OpenCL and the two LiteRT paths are within {sr_span:.0f}% of each other. ncnn is the fastest Vulkan framework. MNN's best configuration is OpenCL with image memory on every model except ResNet-50; MNN's automatic memory mode produced the same output as image memory, so it appears to be the default on this GPU.</li>
+<li><b>Speed.</b> {speed}</li>
 {clock}
-<li><b>MNN's gap on small models is CPU overhead.</b> On MobileNetV2, MNN OpenCL takes {f.lat(a, m2):.1f} ms per inference with the GPU busy only {f.get(a, m2, "gpu_busy_pct"):.0f}% of the time and {f.get(a, m2, "cpu_ms"):.1f} ms of CPU. LiteRT CompiledModel takes {f.lat(b, m2):.1f} ms with {f.get(b, m2, "cpu_ms"):.1f} ms of CPU. Scaled to the same clock, the GPU work is {f.get(a, m2, "gpu_ms_at_999"):.1f} ms against {f.get(b, m2, "gpu_ms_at_999"):.1f} ms.</li>
-<li><b>MNN's OpenCL kernels are competitive at full resolution.</b> On the super-resolution network the lowest GPU time at the top clock belongs to {f.label[sr_gpu[0][1]]} ({sr_gpu[0][0]:.1f} ms), ahead of {f.label[sr_gpu[1][1]]} ({sr_gpu[1][0]:.1f} ms) and {f.label[sr_gpu[2][1]]} ({sr_gpu[2][0]:.1f} ms).</li>
-<li><b>MNN's Vulkan backends are CPU-bound on large outputs.</b> Per super-resolution inference they use {f.get("mnn_vulkan_image", sr, "cpu_ms"):.0f} ms (image) and {f.get("mnn_vulkan_buffer", sr, "cpu_ms"):.0f} ms (buffer) of CPU, against {f.get(a, sr, "cpu_ms"):.1f} ms for MNN OpenCL.</li>
-<li><b>One correctness failure.</b> MNN with OpenCL buffer memory returns wrong values for MobileNetV3-Large on this driver. Every other configuration matches PyTorch.</li>
+{"".join(items)}
 {coop}
 <li><b>Profiling.</b> MNN, ncnn, ExecuTorch and LiteRT each ship a per-kernel GPU profiler. None reports CPU time per inference; this report takes it from the operating system.</li>
 {zero}
@@ -199,14 +462,40 @@ def profile_notes(ctx):
 
 def cpu_notes(ctx):
     f = Facts(ctx)
-    lone = [f"{ctx['LABEL'][c]} on {f.name(m)}" for c in ("litert_cpu", "et_xnnpack") for m in f.models
-            if (f.cpu_lat(c, m, "cpu_cores") or 9) < 1.3 and (f.cpu_lat(c, m) or 0) > 20]
-    note = ""
-    if lone:
-        note = (f" In these runs the XNNPACK backends used about one core on the larger models ({_join(lone)}), "
-                "so their figures reflect how the stock tools threaded here rather than XNNPACK's kernel speed.")
-    return ("<p>CPU backends matter because every GPU framework falls back to CPU for unsupported ops, and because small models "
-            f"can be faster on CPU. MNN's CPU backend was the fastest on every model.{note}</p>")
+    cfgs = (ctx.get("cpu") or {}).get("configs", [])
+    label = ctx["LABEL"]
+
+    def leads(m):  # MNN is the fastest, or within 2% of the fastest
+        lat = [f.cpu_lat(c, m) for c in cfgs if f.cpu_lat(c, m) is not None]
+        return bool(lat) and f.cpu_lat("mnn_cpu", m) is not None and f.cpu_lat("mnn_cpu", m) <= 1.02 * min(lat)
+
+    measured = [m for m in f.models if any(f.cpu_lat(c, m) is not None for c in cfgs)]
+    wins = [m for m in measured if leads(m)]
+    notes = []
+    # threads: compare the cores actually used with the four requested
+    cores = {c: [v for v in (f.cpu_lat(c, m, "cpu_cores") for m in f.models) if v is not None] for c in cfgs}
+    starved = [c for c in cfgs if cores[c] and min(cores[c]) < 3.0]
+    if starved:
+        notes.append(f"{_join(label[c] for c in starved)} did not use the four threads they were given: between "
+                     f"{min(min(cores[c]) for c in starved):.1f} and {max(max(cores[c]) for c in starved):.1f} cores were busy "
+                     "(second table). How many of their threads run depends on the phone's power state and on the pinning, "
+                     "so these figures understate those backends.")
+    # precision: half-precision arithmetic shows as an error of 0.1% or more against the FP32 reference
+    err = {c: [v["rel_rms_err"] for m in f.models for v in [f.val.get(f"{c}|{m}")] if v and "rel_rms_err" in v] for c in cfgs}
+    half = [label[c] for c in cfgs if err[c] and max(err[c]) > 1e-3]
+    full = [label[c] for c in cfgs if err[c] and max(err[c]) <= 1e-3]
+    if half and full:
+        notes.append(f"Precision differs: judged by their error against the FP32 reference, {_join(half)} "
+                     f"compute in half precision on this CPU and {_join(full)} in FP32.")
+    out = ["<p>CPU backends matter because every GPU framework falls back to CPU for unsupported ops, and because small models can be faster on CPU."]
+    if measured:
+        out.append(f" MNN's CPU backend was the fastest, or within 2% of the fastest, on {len(wins)} of {len(measured)} models"
+                   + {0: ".", 1: ", with one reservation.", 2: ", with two reservations."}[len(notes)])
+    out.extend(" " + t for t in notes)
+    if cores and not starved:
+        out.append(" Every backend kept at least three of its four threads busy (second table).")
+    out.append("</p>")
+    return "".join(out)
 
 
 # ---- feature matrices (from the source audits in research/*.md) ------------------------
@@ -358,7 +647,7 @@ PROFILING = [
     ]),
     ("Benchmark tool", [
         (YES, "<code>benchmark.out</code>: times upload + run + sync + readback."),
-        (PART, "<code>benchncnn</code>: same region, but runs with zero weights and cannot load a <code>.bin</code>."),
+        (PART, "<code>benchncnn</code>: same region, but runs with zero weights, cannot load a <code>.bin</code> and re-pins its threads to all cores."),
         (PART, "<code>executor_runner</code>: times <code>execute()</code>; no warm-up flag."),
         (YES, "<code>benchmark_model</code>: times upload + run + download + finish."),
         (PART, "<code>run_model</code>: times run + GPU completion, <em>without</em> output readback; no warm-up flag."),

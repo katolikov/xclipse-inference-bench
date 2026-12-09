@@ -46,19 +46,30 @@ def sh(script, timeout=600):
     return subprocess.run(["adb", "shell", script], capture_output=True, text=True, timeout=timeout).stdout
 
 
-def pull(remote, local):
-    subprocess.run(["adb", "pull", remote, str(local)], capture_output=True, timeout=300)
+class NoOutput(RuntimeError):
+    """The tool ran but left no output file: a crash or a refused model, not a wrong result."""
+
+
+def pull(remote, local, log=""):
+    """Fetch one output file. The local copy of the previous run is removed first and a missing or
+    empty remote file is an error, so a failed run can never be compared using an older run's output."""
+    local.unlink(missing_ok=True)
+    p = subprocess.run(["adb", "pull", remote, str(local)], capture_output=True, text=True, timeout=300)
+    if p.returncode != 0 or not local.exists() or local.stat().st_size == 0:
+        raise NoOutput("tool wrote no output; last lines: " + " | ".join(log.strip().splitlines()[-3:])[-220:])
 
 
 def push(local, remote):
-    subprocess.run(["adb", "push", str(local), remote], capture_output=True, timeout=300)
+    p = subprocess.run(["adb", "push", str(local), remote], capture_output=True, text=True, timeout=300)
+    if p.returncode != 0:
+        raise RuntimeError(f"adb push failed: {p.stderr.strip()[-200:]}")
 
 
 def run_config(name, model, mdir, tmp):
     """Run one config on the device; return the output as a flat float32 array in NCHW order."""
     family, args = CONFIGS[name]
     ref = np.load(mdir / "ref.npy")
-    sh(f"mkdir -p {D}/out && rm -f {D}/out/val*")
+    sh(f"mkdir -p {D}/out && rm -rf {D}/out/val*")
     if family == "mnn":
         build, forward, mode = args
         txt = tmp / "input_0.txt"
@@ -67,21 +78,21 @@ def run_config(name, model, mdir, tmp):
         log = sh(f"cd {D}/{build} && rm -f output.txt && LD_LIBRARY_PATH=. ./MNNV2Basic.out "
                  f"{D}/models/{model}/model.mnn 1 0 {forward} {mode} 2 > {D}/out/val.log 2>&1; tail -3 {D}/out/val.log")
         local = tmp / "out.txt"
-        pull(f"{D}/{build}/output.txt", local)
+        pull(f"{D}/{build}/output.txt", local, log)
         return np.loadtxt(local, dtype=np.float32).ravel(), log
     if family == "ncnn":
         log = sh(f"{D}/ncnn/benchncnn_real 1 4 0 {args[0]} 0 param={D}/models/{model}/model.ncnn.param "
                  f"bin={D}/models/{model}/model.ncnn.bin in={D}/models/{model}/input.bin "
-                 f"out={D}/out/val.bin warmup=1 shape={MODELS[model]} 2>&1 | tail -2")
+                 f"out={D}/out/val.bin warmup=1 shape={MODELS[model]} affinity=inherit 2>&1 | tail -2")
         local = tmp / "out.bin"
-        pull(f"{D}/out/val.bin", local)
+        pull(f"{D}/out/val.bin", local, log)
         return np.fromfile(local, dtype=np.float32), log
     if family == "et":
         log = sh(f"{D}/et/executor_runner --model_path {D}/models/{model}/{args[0]} "
                  f"--inputs {D}/models/{model}/input.bin --output_file {D}/out/val --num_executions 1 "
                  f"--print_output none 2>&1 | tail -2")
         local = tmp / "out.bin"
-        pull(f"{D}/out/val-0.bin", local)
+        pull(f"{D}/out/val-0.bin", local, log)
         return np.fromfile(local, dtype=np.float32), log
     if family == "tflite":
         shape = np.load(mdir / "input.npy").shape
@@ -93,7 +104,7 @@ def run_config(name, model, mdir, tmp):
                  f"--input_layer_value_files=serving_default_args_0:{D}/models/{model}/input_nhwc.bin "
                  f"--output_filepath={D}/out/val.bin 2>&1 | grep -E 'Replacing|applied|rror' | tail -3")
         local = tmp / "out.bin"
-        pull(f"{D}/out/val.bin", local)
+        pull(f"{D}/out/val.bin", local, log)
         out = np.fromfile(local, dtype=np.float32)
         if ref.ndim == 4:  # NHWC -> NCHW
             out = out.reshape(ref.shape[0], ref.shape[2], ref.shape[3], ref.shape[1]).transpose(0, 3, 1, 2).ravel()
@@ -105,7 +116,9 @@ def run_config(name, model, mdir, tmp):
                  f"ls {D}/out/val_out")
         local = tmp / "out.bin"
         name = sh(f"ls {D}/out/val_out | head -1").strip()
-        pull(f"{D}/out/val_out/{name}", local)
+        if not name:
+            raise NoOutput("tool wrote no output; last lines: " + " | ".join(log.strip().splitlines()[-3:])[-220:])
+        pull(f"{D}/out/val_out/{name}", local, log)
         out = np.fromfile(local, dtype=np.float32)
         if ref.ndim == 4:
             out = out.reshape(ref.shape[0], ref.shape[2], ref.shape[3], ref.shape[1]).transpose(0, 3, 1, 2).ravel()
