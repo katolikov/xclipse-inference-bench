@@ -1,0 +1,189 @@
+$WORK/venvs/et/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1542: SyntaxWarning: invalid escape sequence '\.'
+  """Configuration class for applying different quantization configs to modules or parameters based on their fully qualified names (FQNs).
+W1209 09:15:56.321000 90019 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1209 09:15:56.384000 90019 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+INFO:root:Found 1 Vulkan subgraphs to be partitioned.
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_view_copy_default : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.view_copy.default](args = (%aten_mean_dim, [1, 1280]), kwargs = {}):
+INFO:root:   arg 0 (aten_mean_dim): (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_WIDTH_PACKED))
+INFO:root:Operators included in this Vulkan partition: 
+INFO:root:    aten.linear.default
+INFO:root:    aten.add.Tensor
+INFO:root:    et_vk.conv_with_clamp.default
+INFO:root:    aten.view_copy.default
+INFO:root:    aten.mean.dim
+INFO:root:    aten.clone.default
+INFO:root:    aten.convolution.default
+INFO:root:Found 1 Vulkan subgraphs to be partitioned.
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_view_copy_default : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.view_copy.default](args = (%aten_mean_dim, [1, 1280]), kwargs = {}):
+INFO:root:   arg 0 (aten_mean_dim): (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_WIDTH_PACKED))
+INFO:root:Operators included in this Vulkan partition: 
+INFO:root:    aten.linear.default
+INFO:root:    aten.add.Tensor
+INFO:root:    et_vk.conv_with_clamp.default
+INFO:root:    aten.view_copy.default
+INFO:root:    aten.mean.dim
+INFO:root:    aten.clone.default
+INFO:root:    aten.convolution.default
+INFO:root:Found 1 Vulkan subgraphs to be partitioned.
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_add_tensor_2 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.add.Tensor](args = (%aten_convolution_default_4, %dim_order_ops__to_dim_order_copy_default), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_div_tensor : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.div.Tensor](args = (%aten_clamp_default_1, %dim_order_ops__to_dim_order_copy_default_1), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_1): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_add_tensor_3 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.add.Tensor](args = (%aten_convolution_default_6, %dim_order_ops__to_dim_order_copy_default_2), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_2): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_div_tensor_1 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.div.Tensor](args = (%aten_clamp_default_3, %dim_order_ops__to_dim_order_copy_default_3), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_3): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_add_tensor_5 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.add.Tensor](args = (%aten_convolution_default_8, %dim_order_ops__to_dim_order_copy_default_4), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_4): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_div_tensor_2 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.div.Tensor](args = (%aten_clamp_default_5, %dim_order_ops__to_dim_order_copy_default_5), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_5): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_add_tensor_10 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.add.Tensor](args = (%aten_convolution_default_24, %dim_order_ops__to_dim_order_copy_default_6), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_6): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_div_tensor_3 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.div.Tensor](args = (%aten_clamp_default_7, %dim_order_ops__to_dim_order_copy_default_7), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_7): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_add_tensor_11 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.add.Tensor](args = (%aten_convolution_default_28, %dim_order_ops__to_dim_order_copy_default_8), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_8): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_div_tensor_4 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.div.Tensor](args = (%aten_clamp_default_9, %dim_order_ops__to_dim_order_copy_default_9), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_9): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_add_tensor_13 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.add.Tensor](args = (%aten_convolution_default_32, %dim_order_ops__to_dim_order_copy_default_10), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_10): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_div_tensor_5 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.div.Tensor](args = (%aten_clamp_default_11, %dim_order_ops__to_dim_order_copy_default_11), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_11): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_add_tensor_14 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.add.Tensor](args = (%aten_convolution_default_36, %dim_order_ops__to_dim_order_copy_default_12), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_12): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_div_tensor_6 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.div.Tensor](args = (%aten_clamp_default_13, %dim_order_ops__to_dim_order_copy_default_13), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_13): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_add_tensor_16 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.add.Tensor](args = (%aten_convolution_default_40, %dim_order_ops__to_dim_order_copy_default_14), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_14): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_div_tensor_7 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.div.Tensor](args = (%aten_clamp_default_15, %dim_order_ops__to_dim_order_copy_default_15), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_15): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_view_copy_default : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.view_copy.default](args = (%aten_mean_dim_8, [1, 960]), kwargs = {}):
+INFO:root:   arg 0 (aten_mean_dim_8): (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_WIDTH_PACKED))
+INFO:root:Operators included in this Vulkan partition: 
+INFO:root:    dim_order_ops._to_dim_order_copy.default
+INFO:root:    aten.clone.default
+INFO:root:    aten.div.Tensor
+INFO:root:    aten.mul.Tensor
+INFO:root:    aten.linear.default
+INFO:root:    aten.clamp.default
+INFO:root:    aten.add.Tensor
+INFO:root:    et_vk.prepack.default
+INFO:root:    et_vk.conv_with_clamp.default
+INFO:root:    aten.view_copy.default
+INFO:root:    aten.hardswish.default
+INFO:root:    aten.mean.dim
+INFO:root:    aten.convolution.default
+INFO:root:Found 1 Vulkan subgraphs to be partitioned.
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_add_tensor_2 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.add.Tensor](args = (%aten_convolution_default_4, %dim_order_ops__to_dim_order_copy_default), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_div_tensor : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.div.Tensor](args = (%aten_clamp_default_1, %dim_order_ops__to_dim_order_copy_default_1), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_1): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_add_tensor_3 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.add.Tensor](args = (%aten_convolution_default_6, %dim_order_ops__to_dim_order_copy_default_2), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_2): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_div_tensor_1 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.div.Tensor](args = (%aten_clamp_default_3, %dim_order_ops__to_dim_order_copy_default_3), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_3): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_add_tensor_5 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.add.Tensor](args = (%aten_convolution_default_8, %dim_order_ops__to_dim_order_copy_default_4), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_4): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_div_tensor_2 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.div.Tensor](args = (%aten_clamp_default_5, %dim_order_ops__to_dim_order_copy_default_5), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_5): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_add_tensor_10 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.add.Tensor](args = (%aten_convolution_default_24, %dim_order_ops__to_dim_order_copy_default_6), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_6): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_div_tensor_3 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.div.Tensor](args = (%aten_clamp_default_7, %dim_order_ops__to_dim_order_copy_default_7), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_7): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_add_tensor_11 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.add.Tensor](args = (%aten_convolution_default_28, %dim_order_ops__to_dim_order_copy_default_8), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_8): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_div_tensor_4 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.div.Tensor](args = (%aten_clamp_default_9, %dim_order_ops__to_dim_order_copy_default_9), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_9): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_add_tensor_13 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.add.Tensor](args = (%aten_convolution_default_32, %dim_order_ops__to_dim_order_copy_default_10), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_10): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_div_tensor_5 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.div.Tensor](args = (%aten_clamp_default_11, %dim_order_ops__to_dim_order_copy_default_11), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_11): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_add_tensor_14 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.add.Tensor](args = (%aten_convolution_default_36, %dim_order_ops__to_dim_order_copy_default_12), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_12): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_div_tensor_6 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.div.Tensor](args = (%aten_clamp_default_13, %dim_order_ops__to_dim_order_copy_default_13), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_13): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_add_tensor_16 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.add.Tensor](args = (%aten_convolution_default_40, %dim_order_ops__to_dim_order_copy_default_14), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_14): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_div_tensor_7 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.div.Tensor](args = (%aten_clamp_default_15, %dim_order_ops__to_dim_order_copy_default_15), kwargs = {}):
+INFO:root:   arg 1 (dim_order_ops__to_dim_order_copy_default_15): (TensorRepr(BUFFER, TENSOR_WIDTH_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED))
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_view_copy_default : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.view_copy.default](args = (%aten_mean_dim_8, [1, 960]), kwargs = {}):
+INFO:root:   arg 0 (aten_mean_dim_8): (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_WIDTH_PACKED))
+INFO:root:Operators included in this Vulkan partition: 
+INFO:root:    dim_order_ops._to_dim_order_copy.default
+INFO:root:    aten.clone.default
+INFO:root:    aten.div.Tensor
+INFO:root:    aten.mul.Tensor
+INFO:root:    aten.linear.default
+INFO:root:    aten.clamp.default
+INFO:root:    aten.add.Tensor
+INFO:root:    et_vk.prepack.default
+INFO:root:    et_vk.conv_with_clamp.default
+INFO:root:    aten.view_copy.default
+INFO:root:    aten.hardswish.default
+INFO:root:    aten.mean.dim
+INFO:root:    aten.convolution.default
+INFO:root:Found 1 Vulkan subgraphs to be partitioned.
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_view_copy_default : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.view_copy.default](args = (%aten_mean_dim, [1, 2048]), kwargs = {}):
+INFO:root:   arg 0 (aten_mean_dim): (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_WIDTH_PACKED))
+INFO:root:Operators included in this Vulkan partition: 
+INFO:root:    aten.max_pool2d_with_indices.default
+INFO:root:    aten.linear.default
+INFO:root:    aten.add.Tensor
+INFO:root:    et_vk.conv_with_clamp.default
+INFO:root:    aten.view_copy.default
+INFO:root:    aten.mean.dim
+INFO:root:    aten.clone.default
+INFO:root:    aten.convolution.default
+INFO:root:    aten.relu.default
+INFO:root:Found 1 Vulkan subgraphs to be partitioned.
+INFO:root:[Vulkan Delegate] Inserting transition(s) for %aten_view_copy_default : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.view_copy.default](args = (%aten_mean_dim, [1, 2048]), kwargs = {}):
+INFO:root:   arg 0 (aten_mean_dim): (TensorRepr(TEXTURE_3D, TENSOR_CHANNELS_PACKED)) -> (TensorRepr(TEXTURE_3D, TENSOR_WIDTH_PACKED))
+INFO:root:Operators included in this Vulkan partition: 
+INFO:root:    aten.max_pool2d_with_indices.default
+INFO:root:    aten.linear.default
+INFO:root:    aten.add.Tensor
+INFO:root:    et_vk.conv_with_clamp.default
+INFO:root:    aten.view_copy.default
+INFO:root:    aten.mean.dim
+INFO:root:    aten.clone.default
+INFO:root:    aten.convolution.default
+INFO:root:    aten.relu.default
+INFO:root:Found 1 Vulkan subgraphs to be partitioned.
+INFO:root:Operators included in this Vulkan partition: 
+INFO:root:    aten.cat.default
+INFO:root:    aten.max_pool2d_with_indices.default
+INFO:root:    aten.convolution.default
+INFO:root:    et_vk.conv_with_clamp.default
+INFO:root:Found 1 Vulkan subgraphs to be partitioned.
+INFO:root:Operators included in this Vulkan partition: 
+INFO:root:    aten.cat.default
+INFO:root:    aten.max_pool2d_with_indices.default
+INFO:root:    aten.convolution.default
+INFO:root:    et_vk.conv_with_clamp.default
+INFO:root:Found 1 Vulkan subgraphs to be partitioned.
+INFO:root:Operators included in this Vulkan partition: 
+INFO:root:    aten.pixel_shuffle.default
+INFO:root:    aten.convolution.default
+INFO:root:    aten.add.Tensor
+INFO:root:    et_vk.conv_with_clamp.default
+INFO:root:Found 1 Vulkan subgraphs to be partitioned.
+INFO:root:Operators included in this Vulkan partition: 
+INFO:root:    aten.pixel_shuffle.default
+INFO:root:    aten.convolution.default
+INFO:root:    aten.add.Tensor
+INFO:root:    et_vk.conv_with_clamp.default
+mobilenet_v2/et_vulkan_fp32.pte: subgraphs=1 delegated_nodes=205 non_delegated_nodes=1 not_delegated_ops={'getitem': 1} size=14.0MB
+mobilenet_v2/et_vulkan_fp16.pte: subgraphs=1 delegated_nodes=205 non_delegated_nodes=1 not_delegated_ops={'getitem': 1} size=7.0MB
+mobilenet_v2/et_xnnpack.pte: subgraphs=1 delegated_nodes=204 non_delegated_nodes=1 not_delegated_ops={'getitem': 1} size=14.0MB
+mobilenet_v3_large/et_vulkan_fp32.pte: subgraphs=1 delegated_nodes=274 non_delegated_nodes=1 not_delegated_ops={'getitem': 1} size=22.0MB
+mobilenet_v3_large/et_vulkan_fp16.pte: subgraphs=1 delegated_nodes=274 non_delegated_nodes=1 not_delegated_ops={'getitem': 1} size=11.0MB
+mobilenet_v3_large/et_xnnpack.pte: subgraphs=1 delegated_nodes=256 non_delegated_nodes=17 not_delegated_ops={'dim_order_ops__to_dim_order_copy_default': 16, 'getitem': 1} size=21.9MB
+resnet50/et_vulkan_fp32.pte: subgraphs=1 delegated_nodes=230 non_delegated_nodes=1 not_delegated_ops={'getitem': 1} size=102.2MB
+resnet50/et_vulkan_fp16.pte: subgraphs=1 delegated_nodes=230 non_delegated_nodes=1 not_delegated_ops={'getitem': 1} size=51.1MB
+resnet50/et_xnnpack.pte: subgraphs=1 delegated_nodes=228 non_delegated_nodes=1 not_delegated_ops={'getitem': 1} size=102.2MB
+unet16_512/et_vulkan_fp32.pte: subgraphs=1 delegated_nodes=41 non_delegated_nodes=1 not_delegated_ops={'getitem': 1} size=1.9MB
+unet16_512/et_vulkan_fp16.pte: subgraphs=1 delegated_nodes=41 non_delegated_nodes=1 not_delegated_ops={'getitem': 1} size=1.0MB
+unet16_512/et_xnnpack.pte: subgraphs=1 delegated_nodes=38 non_delegated_nodes=1 not_delegated_ops={'getitem': 1} size=1.9MB
+srx2_360p/et_vulkan_fp32.pte: subgraphs=1 delegated_nodes=20 non_delegated_nodes=1 not_delegated_ops={'getitem': 1} size=0.1MB
+srx2_360p/et_vulkan_fp16.pte: subgraphs=1 delegated_nodes=20 non_delegated_nodes=1 not_delegated_ops={'getitem': 1} size=0.1MB
+srx2_360p/et_xnnpack.pte: subgraphs=1 delegated_nodes=24 non_delegated_nodes=1 not_delegated_ops={'getitem': 1} size=0.1MB

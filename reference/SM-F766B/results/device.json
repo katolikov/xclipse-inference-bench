@@ -1,8 +1,8 @@
 {
- "collected": "2026-12-08",
+ "collected": "2026-12-09",
  "manufacturer": "samsung",
  "model": "SM-F766B",
- "market_name": "Galaxy Z Flip7",
+ "market_name": null,
  "soc": "s5e9955",
  "soc_manufacturer": "Samsung",
  "android": "17",
@@ -112,13 +112,18 @@
     "capacity": 1024
    }
   ],
-  "fastest4": [
+  "pinned": [
+   2,
+   3,
+   4,
+   5,
    6,
    7,
    8,
    9
   ],
-  "mask_hex": "3c0",
+  "mask_hex": "3fc",
+  "side_mask_hex": "3",
   "description": "7\u00d7 Cortex-A725, 2\u00d7 Cortex-A520, 1\u00d7 Cortex-X925"
  }
 }

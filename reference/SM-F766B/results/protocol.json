@@ -1,1 +1,1 @@
-{"gate_gpu_c": 36.0, "gate_ap_c": 40.0, "gate_skin_c": 36.0, "rounds": 3, "cpu_rounds": 2, "loop_s": 4.0, "warm_s": 1.5, "quick": false}
+{"gate_gpu_c": 36.0, "gate_ap_c": 40.0, "gate_skin_c": 36.0, "rounds": 3, "cpu_rounds": 2, "loop_s": 4, "warm_s": 1.5, "quick": false, "gpu_configs": ["mnn_vulkan_image", "mnn_vulkan_buffer", "mnn_opencl_buffer", "mnn_opencl_image", "ncnn_vulkan", "et_vulkan_fp16", "et_vulkan_fp32", "litert_gpu_legacy", "litert_next_gpu"], "cpu_configs": ["mnn_cpu", "ncnn_cpu", "et_xnnpack", "litert_cpu"]}

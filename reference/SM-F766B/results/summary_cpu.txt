@@ -1,0 +1,64 @@
+
+== latency, ms (median of per-round averages) ==
+config                      mobilenet_v2  mobilenet_v3_large            resnet50          unet16_512           srx2_360p
+mnn_cpu                             2.79                2.65               22.59               35.23               33.40
+litert_cpu                          3.95                3.48               50.16              123.31               68.49
+ncnn_cpu                            3.10                2.65               24.91               52.35               51.55
+et_xnnpack                          4.18                3.62               48.05              122.83               68.61
+
+== fastest single iteration, ms ==
+config                      mobilenet_v2  mobilenet_v3_large            resnet50          unet16_512           srx2_360p
+mnn_cpu                             2.56                2.50               20.99               34.45               31.64
+litert_cpu                          3.80                3.33               45.90              110.84               58.73
+ncnn_cpu                            3.02                2.57               24.78               51.70               50.61
+et_xnnpack                          3.77                3.42               45.63              109.10               61.23
+
+== GPU clock during timed loop, MHz ==
+config                      mobilenet_v2  mobilenet_v3_large            resnet50          unet16_512           srx2_360p
+mnn_cpu                                0                   0                   0                   0                   0
+litert_cpu                             0                   0                   0                   0                   0
+ncnn_cpu                               0                   0                   0                   0                   0
+et_xnnpack                             0                   0                   0                   0                   0
+
+== GPU busy, % ==
+config                      mobilenet_v2  mobilenet_v3_large            resnet50          unet16_512           srx2_360p
+mnn_cpu                                0                   0                   0                   0                   0
+litert_cpu                             0                   0                   0                   0                   0
+ncnn_cpu                               0                   0                   0                   0                   0
+et_xnnpack                             0                   0                   0                   0                   0
+
+== GPU busy time per inference, ms ==
+config                      mobilenet_v2  mobilenet_v3_large            resnet50          unet16_512           srx2_360p
+mnn_cpu                             0.00                0.00                0.00                0.00                0.00
+litert_cpu                          0.00                0.00                0.00                0.00                0.00
+ncnn_cpu                            0.00                0.00                0.00                0.00                0.00
+et_xnnpack                          0.00                0.00                0.00                0.00                0.00
+
+== GPU busy time per inference scaled to 999 MHz, ms ==
+config                      mobilenet_v2  mobilenet_v3_large            resnet50          unet16_512           srx2_360p
+mnn_cpu                                -                   -                   -                   -                   -
+litert_cpu                             -                   -                   -                   -                   -
+ncnn_cpu                               -                   -                   -                   -                   -
+et_xnnpack                             -                   -                   -                   -                   -
+
+== process CPU time per inference, ms ==
+config                      mobilenet_v2  mobilenet_v3_large            resnet50          unet16_512           srx2_360p
+mnn_cpu                            10.73               10.13               88.91              135.08              120.81
+litert_cpu                         15.62               13.78              194.49              462.74              256.30
+ncnn_cpu                           12.29               10.47               98.55              207.22              204.55
+et_xnnpack                         15.95               13.73              187.23              456.32              252.62
+
+== CPU clock on the main thread's core, % of its maximum ==
+config                      mobilenet_v2  mobilenet_v3_large            resnet50          unet16_512           srx2_360p
+mnn_cpu                               89                  89                  84                  89                  92
+litert_cpu                            79                  80                  82                  81                  80
+ncnn_cpu                              84                  84                  84                  83                  83
+et_xnnpack                            82                  83                  81                  80                  82
+
+== fairness diagnostics ==
+runs: 40 ok: 40 failed: 0 gate timeouts: 0
+start GPU temp C: min 36.0 median 36.0 max 36.0
+thermal status values seen: [0] | display states: ['Dozing']
+mean start GPU temp per config: {'mnn_cpu': 36.0, 'litert_cpu': 36.0, 'ncnn_cpu': 36.0, 'et_xnnpack': 36.0}
+round-to-round latency spread (max-min)/median: median 0.9%, worst 10.7%
+correlation(run position in round, relative latency): -0.027

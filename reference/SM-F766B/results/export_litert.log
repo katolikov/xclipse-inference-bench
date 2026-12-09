@@ -1,0 +1,227 @@
+$WORK/venvs/litert/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1542: SyntaxWarning: invalid escape sequence '\.'
+  """Configuration class for applying different quantization configs to modules or parameters based on their fully qualified names (FQNs).
+W1209 09:17:43.692000 92675 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1209 09:17:43.753000 92675 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+(00:00) [START] LiteRT-Torch Convert
+WARNING:root:Your model is converted in training mode. Please set the module in evaluation mode with `module.eval()` for better on-device performance and compatibility.
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions
+(00:01) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:01) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default (+00:01)
+(00:01) [START] LiteRT-Torch Convert > Run FX Passes
+(00:05) [START] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions
+(00:06) [ DONE] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions (+00:00)
+(00:06) [ DONE] LiteRT-Torch Convert > Run FX Passes (+00:04)
+(00:06) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default
+(00:06) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+(00:07) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:01)
+(00:07) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+(00:07) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:07) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module
+(00:08) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module (+00:00)
+(00:08) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default (+00:02)
+(00:08) [START] LiteRT-Torch Convert > Merge MLIR Modules
+(00:08) [ DONE] LiteRT-Torch Convert > Merge MLIR Modules (+00:00)
+(00:08) [START] LiteRT-Torch Convert > Run LiteRT Converter Passes
+(00:08) [ DONE] LiteRT-Torch Convert > Run LiteRT Converter Passes (+00:00)
+(00:08) [ DONE] LiteRT-Torch Convert (+00:08)
+(00:00) [START] Write Model to 
+$WORK/models/mobilenet_v2
+/model.tflite
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796800677.411300 15551297 flatbuffer_export.cc:4410] Estimated count of arithmetic ops: 608.444 M  ops, equivalently 304.222 M  MACs
+(00:00) [ DONE] Write Model to 
+$WORK/models/mobilenet_v2
+/model.tflite (+00:00)
+(00:00) [START] Write Model to Bytes
+I0000 00:00:1796800677.417896 15551297 flatbuffer_export.cc:4410] Estimated count of arithmetic ops: 608.444 M  ops, equivalently 304.222 M  MACs
+(00:00) [ DONE] Write Model to Bytes (+00:00)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+ERROR: Subgraph reshaping is enabled by default, TFLITE_XNNPACK_DELEGATE_FLAG_ENABLE_SUBGRAPH_RESHAPING is deprecated and will be removed in the future.
+mobilenet_v2: model.tflite size=14.1MB host_vs_torch_maxabs=1.26e-05
+(00:00) [START] LiteRT-Torch Convert
+WARNING:root:Your model is converted in training mode. Please set the module in evaluation mode with `module.eval()` for better on-device performance and compatibility.
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions
+(00:01) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:01) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default (+00:01)
+(00:01) [START] LiteRT-Torch Convert > Run FX Passes
+(00:01) [START] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions
+(00:02) [ DONE] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions (+00:01)
+(00:02) [ DONE] LiteRT-Torch Convert > Run FX Passes (+00:01)
+(00:02) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default
+(00:02) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+(00:03) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:01)
+(00:03) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+(00:03) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:03) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module
+(00:05) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module (+00:01)
+(00:05) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default (+00:02)
+(00:05) [START] LiteRT-Torch Convert > Merge MLIR Modules
+(00:05) [ DONE] LiteRT-Torch Convert > Merge MLIR Modules (+00:00)
+(00:05) [START] LiteRT-Torch Convert > Run LiteRT Converter Passes
+(00:05) [ DONE] LiteRT-Torch Convert > Run LiteRT Converter Passes (+00:00)
+(00:05) [ DONE] LiteRT-Torch Convert (+00:05)
+(00:00) [START] Write Model to 
+$WORK/models/mobilenet_v3
+_large/model.tflite
+I0000 00:00:1796800682.975323 15551297 flatbuffer_export.cc:4410] Estimated count of arithmetic ops: 438.612 M  ops, equivalently 219.306 M  MACs
+(00:00) [ DONE] Write Model to 
+$WORK/models/mobilenet_v3
+_large/model.tflite (+00:00)
+(00:00) [START] Write Model to Bytes
+I0000 00:00:1796800682.984189 15551297 flatbuffer_export.cc:4410] Estimated count of arithmetic ops: 438.612 M  ops, equivalently 219.306 M  MACs
+(00:00) [ DONE] Write Model to Bytes (+00:00)
+mobilenet_v3_large: model.tflite size=22.1MB host_vs_torch_maxabs=1.24e-05
+(00:00) [START] LiteRT-Torch Convert
+WARNING:root:Your model is converted in training mode. Please set the module in evaluation mode with `module.eval()` for better on-device performance and compatibility.
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions
+(00:00) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:00) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default (+00:00)
+(00:00) [START] LiteRT-Torch Convert > Run FX Passes
+(00:00) [START] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions
+(00:01) [ DONE] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions (+00:01)
+(00:02) [ DONE] LiteRT-Torch Convert > Run FX Passes (+00:01)
+(00:02) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default
+(00:02) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+(00:03) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:01)
+(00:03) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+(00:03) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:03) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module
+(00:03) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module (+00:00)
+(00:03) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default (+00:01)
+(00:03) [START] LiteRT-Torch Convert > Merge MLIR Modules
+(00:03) [ DONE] LiteRT-Torch Convert > Merge MLIR Modules (+00:00)
+(00:03) [START] LiteRT-Torch Convert > Run LiteRT Converter Passes
+(00:04) [ DONE] LiteRT-Torch Convert > Run LiteRT Converter Passes (+00:00)
+(00:04) [ DONE] LiteRT-Torch Convert (+00:04)
+(00:00) [START] Write Model to 
+$WORK/models/resnet50/mod
+el.tflite
+I0000 00:00:1796800687.710062 15551297 flatbuffer_export.cc:4410] Estimated count of arithmetic ops: 8.197 G  ops, equivalently 4.098 G  MACs
+(00:00) [ DONE] Write Model to 
+$WORK/models/resnet50/mod
+el.tflite (+00:00)
+(00:00) [START] Write Model to Bytes
+I0000 00:00:1796800687.770453 15551297 flatbuffer_export.cc:4410] Estimated count of arithmetic ops: 8.197 G  ops, equivalently 4.098 G  MACs
+(00:00) [ DONE] Write Model to Bytes (+00:00)
+resnet50: model.tflite size=102.3MB host_vs_torch_maxabs=3.52e-06
+(00:00) [START] LiteRT-Torch Convert
+WARNING:root:Your model is converted in training mode. Please set the module in evaluation mode with `module.eval()` for better on-device performance and compatibility.
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions
+(00:00) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:00) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default (+00:00)
+(00:00) [START] LiteRT-Torch Convert > Run FX Passes
+(00:00) [START] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions
+(00:00) [ DONE] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions (+00:00)
+(00:00) [ DONE] LiteRT-Torch Convert > Run FX Passes (+00:00)
+(00:00) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default
+(00:00) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+(00:00) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:00) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+(00:00) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:00) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module
+(00:01) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module (+00:00)
+(00:01) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default (+00:00)
+(00:01) [START] LiteRT-Torch Convert > Merge MLIR Modules
+(00:01) [ DONE] LiteRT-Torch Convert > Merge MLIR Modules (+00:00)
+(00:01) [START] LiteRT-Torch Convert > Run LiteRT Converter Passes
+(00:01) [ DONE] LiteRT-Torch Convert > Run LiteRT Converter Passes (+00:00)
+(00:01) [ DONE] LiteRT-Torch Convert (+00:01)
+(00:00) [START] Write Model to 
+$WORK/models/unet16_512/m
+odel.tflite
+I0000 00:00:1796800689.118343 15551297 flatbuffer_export.cc:4410] Estimated count of arithmetic ops: 18.602 G  ops, equivalently 9.301 G  MACs
+(00:00) [ DONE] Write Model to 
+$WORK/models/unet16_512/m
+odel.tflite (+00:00)
+(00:00) [START] Write Model to Bytes
+I0000 00:00:1796800689.119708 15551297 flatbuffer_export.cc:4410] Estimated count of arithmetic ops: 18.602 G  ops, equivalently 9.301 G  MACs
+(00:00) [ DONE] Write Model to Bytes (+00:00)
+unet16_512: model.tflite size=1.9MB host_vs_torch_maxabs=1.59e-05
+(00:00) [START] LiteRT-Torch Convert
+WARNING:root:Your model is converted in training mode. Please set the module in evaluation mode with `module.eval()` for better on-device performance and compatibility.
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions
+(00:00) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:00) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default (+00:00)
+(00:00) [START] LiteRT-Torch Convert > Run FX Passes
+(00:00) [START] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions
+(00:00) [ DONE] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions (+00:00)
+(00:00) [ DONE] LiteRT-Torch Convert > Run FX Passes (+00:00)
+(00:00) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default
+(00:00) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+(00:00) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:00) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+(00:00) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:00) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module
+(00:00) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module (+00:00)
+(00:00) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default (+00:00)
+(00:00) [START] LiteRT-Torch Convert > Merge MLIR Modules
+(00:00) [ DONE] LiteRT-Torch Convert > Merge MLIR Modules (+00:00)
+(00:00) [START] LiteRT-Torch Convert > Run LiteRT Converter Passes
+(00:00) [ DONE] LiteRT-Torch Convert > Run LiteRT Converter Passes (+00:00)
+(00:00) [ DONE] LiteRT-Torch Convert (+00:00)
+(00:00) [START] Write Model to 
+$WORK/models/srx2_360p/mo
+del.tflite
+I0000 00:00:1796800690.198302 15551297 flatbuffer_export.cc:4410] Estimated count of arithmetic ops: 9.543 G  ops, equivalently 4.772 G  MACs
+(00:00) [ DONE] Write Model to 
+$WORK/models/srx2_360p/mo
+del.tflite (+00:00)
+(00:00) [START] Write Model to Bytes
+I0000 00:00:1796800690.199204 15551297 flatbuffer_export.cc:4410] Estimated count of arithmetic ops: 9.543 G  ops, equivalently 4.772 G  MACs
+(00:00) [ DONE] Write Model to Bytes (+00:00)
+srx2_360p: model.tflite size=0.1MB host_vs_torch_maxabs=3.81e-06
